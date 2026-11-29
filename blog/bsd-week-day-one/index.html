@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BSD week, day one · daeese</title>
+    <meta name="description" content="Ginrose builds untouched on OpenBSD, Ginrose Studio opens on FreeBSD, and a first ARM64 build is out for testers." />
+    <link rel="canonical" href="https://daeese.me/blog/bsd-week-day-one/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="daeese.me" />
+    <meta property="og:title" content="BSD week, day one · daeese" />
+    <meta property="og:description" content="Ginrose builds untouched on OpenBSD, Ginrose Studio opens on FreeBSD, and a first ARM64 build is out for testers." />
+    <meta property="og:url" content="https://daeese.me/blog/bsd-week-day-one/" />
+    <meta property="og:image" content="https://daeese.me/filearchive/og-banner.png?v=5" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ff2d62" />
+    <link rel="icon" type="image/svg+xml" href="../../filearchive/brand/favicon.svg?v=20261015" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../filearchive/favicon-180.png?v=20261015" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../filearchive/i18n/i18n.css" />
+    <link rel="stylesheet" href="../blog.css?v=20261129-4" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-brand" href="../../">daeese<span>.</span></a>
+      <div class="nav-end">
+        <nav class="nav-links" aria-label="Sections" data-i18n-attr="aria-label:blog.nav.label">
+          <a href="../../#work" data-i18n="blog.nav.work">Work</a>
+          <a href="../" data-i18n="blog.nav.blog">Blog</a>
+        </nav>
+        <div data-i18n-switcher></div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <article class="post">
+        <a class="post-back" href="../" data-i18n="blog.allPosts">← All posts</a>
+        <div class="meta">
+          <time datetime="2026-11-29" data-i18n="blog.week1.date">November 29, 2026</time>
+          <ul class="tags"><li data-i18n="blog.tag.ginrose">Ginrose</li><li data-i18n="blog.tag.freebsd">FreeBSD</li><li data-i18n="blog.tag.openbsd">OpenBSD</li><li data-i18n="blog.tag.arm64">ARM64</li></ul>
+        </div>
+        <h1 data-i18n="blog.week1.title">BSD week, day one</h1>
+        <p class="dek" data-i18n="blog.week1.dek">Ginrose builds untouched on OpenBSD, Ginrose Studio opens on FreeBSD, and a first ARM64 build is out for testers.</p>
+
+        <div class="post-body">
+          <p data-i18n="blog.week1.p0">This week Ginrose goes after three things it doesn't do yet: OpenBSD, Ginrose Studio on FreeBSD, and ARM64. Day one already has something to show for each of them.</p>
+          <h2 data-i18n="blog.week1.h0">An ARM64 build to try</h2>
+          <p data-i18n="blog.week1.p1">There's a new pre-release for ARM64 Linux only: a tarball, .deb and .rpm packages, an aarch64 Flatpak and Rosemary built for aarch64. Everything is compiled natively on GitHub's ARM machines, with no cross-compiling. It hasn't run on ARM hardware yet, so it's for anyone who wants to try it and report back. The regular release, the one marked Latest, is still 26.0.5.1.</p>
+          <p data-i18n="blog.week1.p2">Building it turned up a surprise. The Mac client Roblox publishes at its usual address is x86_64 only. The client for Macs with Apple chips lives at a separate path, under mac/arm64. Rosemary already picks the arm64 code by the machine's CPU, so the next ARM build will download that client and check its signature. That change isn't in this pre-release yet.</p>
+          <h2 data-i18n="blog.week1.h1">OpenBSD, with no GPU at all</h2>
+          <p data-i18n="blog.week1.p3">The test machine is a virtual machine with OpenBSD 8.0 and the niri compositor, without a graphics card. X draws to the firmware's framebuffer, niri runs inside it, and every frame is drawn by the CPU through Mesa's llvmpipe. Getting there took a few fixes: OpenBSD's Xorg isn't setuid, so the console devices have to be handed to the user; X has to be pinned to the fifth virtual terminal; the boot loader picked the largest resolution it could find, 2048 by 2048; and the notification daemon the setup expected, mako, doesn't exist on OpenBSD, so fnott took its place.</p>
+          <p data-i18n="blog.week1.p4">Then the good part: Ginrose and Ginrose Studio compile on OpenBSD without changing a single line of code, with Rust 1.98 and GTK 4.22 from the packages, and the launcher opens. The only snag was memory. OpenBSD limits each process to 1.5 GiB by default, and the compiler ran out while building the GTK bindings; a login class without that limit fixed it. Running Roblox there isn't the goal yet, because Rosemary doesn't run on OpenBSD. Looking into that comes later this week.</p>
+          <figure><img src="openbsd-ginrose.webp" width="1280" height="800" loading="lazy" alt="Ginrose's setup window open on OpenBSD 8.0, in niri with no GPU." data-i18n-attr="alt:blog.week1.fig0alt" /><figcaption data-i18n="blog.week1.fig0">Ginrose's setup on OpenBSD 8.0, drawn entirely by the CPU. Wallpaper art ©BanG Dream!</figcaption></figure>
+          <h2 data-i18n="blog.week1.h2">Ginrose Studio opens on FreeBSD</h2>
+          <p data-i18n="blog.week1.p5">FreeBSD got the same treatment, niri with no GPU, and two snags of its own. The NVIDIA driver, installed in the same virtual machine for the variant that does have a graphics card, was picked as the OpenGL library and took X down with it; the fix was forcing Mesa and turning off X's GLX module. There's also a terminal-only variant just for builds. And turning on TRIM shrank the virtual disk from 38.8 to 17.2 GiB.</p>
+          <p data-i18n="blog.week1.p6b">The news here: Ginrose Studio compiles and opens on FreeBSD, with WebKitGTK 6.0 for its login page, and it installed Roblox Studio 0.748 on its own.</p>
+          <figure><img src="freebsd-ginrose-studio.webp" width="1280" height="800" loading="lazy" alt="Ginrose Studio's main window on FreeBSD, with Roblox Studio 0.748 installed." data-i18n-attr="alt:blog.week1.fig1alt" /><figcaption data-i18n="blog.week1.fig1">Ginrose Studio on FreeBSD, with Roblox Studio 0.748 installed by Ginrose Studio itself. Wallpaper art ©BanG Dream!</figcaption></figure>
+          <p data-i18n="blog.week1.p6c">Then Roblox Studio itself opened on FreeBSD through Rosemary, all the way to its login screen. With no GPU, Rosemary's Vulkan renderer couldn't start, so Studio fell back to OpenGL on the CPU, and the parts of the window it doesn't draw show noise. That's the next thing to look into. There's no FreeBSD build of Studio to download yet.</p>
+          <p data-i18n="blog.week1.p7">More as the week goes on.</p>
+          <p><a href="https://github.com/nunreasonable/ginrose/releases/tag/ginrose-arm64-26.0.1.0" data-i18n="blog.week1.link">ARM64 pre-release ↗</a></p>
+          <p class="post-sign">daeese</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>daeese.me</span>
+        <a href="../../" data-i18n="blog.backHome">Back to daeese.me</a>
+      </div>
+    </footer>
+
+    <script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/blog.js?v=20261129-4"></script>
+  </body>
+</html>
