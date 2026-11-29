@@ -119,11 +119,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-lit); ou
   margin: 0;
   font-family: "Bebas Neue", "Space Grotesk", sans-serif;
   font-weight: 400;
-  font-size: clamp(4.5rem, 16vw, 9rem);
+  font-size: clamp(3rem, 9vw, 4.6rem);
   line-height: 0.85;
   letter-spacing: 0.01em;
 }
 .blog-head h1 span { color: var(--accent-lit); }
+.blog-title { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 22px); }
+.blog-mark { width: clamp(64px, 11vw, 96px); height: auto; flex: none; filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent-lit) 35%, transparent)); }
 .blog-head p { margin: 18px 0 0; max-width: 56ch; color: var(--soft-text); font-size: 1.12rem; }
 
 .posts { list-style: none; margin: 0 0 clamp(48px, 8vw, 96px); padding: 0; display: grid; gap: 14px; }
