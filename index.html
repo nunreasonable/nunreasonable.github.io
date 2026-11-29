@@ -3228,7 +3228,7 @@
 
         <div class="hero-about reveal">
           <h2 class="hero-about-title" data-i18n="home.about">About</h2>
-          <p class="bio" id="bio" data-i18n="home.bioRust"></p>
+          <p class="bio" id="bio" data-i18n="home.bio2"></p>
           <ul class="badges" id="badges"></ul>
         </div>
       </section>
@@ -3404,7 +3404,7 @@
             // lugares sempre que o dicionario mudar - o GitHub Pages guarda o
             // arquivo em cache por 10 minutos, e um dicionario velho com o
             // HTML novo trocava legendas de lugar.
-            pagePt = (await import("./filearchive/i18n/dict/home.js?v=20261128-2")).pt;
+            pagePt = (await import("./filearchive/i18n/dict/home.js?v=20261129-1")).pt;
           } catch (error) {
             pagePt = null;
           }
@@ -3588,7 +3588,7 @@
       const profileData = {
         name: "daeese",
         handle: "@daeese",
-          bio: "I work with Rust, C#, JS, HTML & CSS. Main timezone is UTC-3, sometimes UTC 0.\nFullstack Developer @ Vltra Entertainment.",
+          bio: "I work with Rust, C#, JS, HTML & CSS. Main timezone is UTC-3, sometimes UTC 0.",
         avatar: "./filearchive/pfp22.jpeg",
             badges: ["Rust", "C#", ".NET", "Luau", "C++", "Qt", "Tauri", "JavaScript", "Web Development", "Linux", "Git", "UTC-3"],
         // Botao "Get in touch" do hero.
@@ -3792,24 +3792,6 @@
               { label: "View on GitHub", href: "https://github.com/nunreasonable/rosemary-gentoo-overlay", primary: true },
               { label: "Rosemary", href: "https://github.com/microlift/rosemary" }
             ]
-          },
-          {
-            slug: "vltra",
-            title: "VLTRA Entertainment",
-            tagline: "Fullstack developer at VLTRA Entertainment.",
-            format: "Studio work",
-            tags: ["Fullstack"],
-            image: "./filearchive/icons/vltra-256.webp",
-            details: [
-              "I work as a fullstack developer at VLTRA Entertainment.",
-              "The studio's community lives on Discord, and that's the place to follow what it's working on."
-            ],
-            images: [
-              { src: "./filearchive/icons/vltra-800.webp", thumb: "./filearchive/icons/vltra.thumb.webp", w: 800, h: 800, alt: "VLTRA Entertainment logo", caption: "VLTRA Entertainment" }
-            ],
-            links: [
-              { label: "Join the VLTRA Discord", href: "https://discord.gg/3qdvhkNSS8", primary: true }
-            ]
           }
         ],
         socials: [
@@ -3819,10 +3801,9 @@
         policyLinks: [
           { label: "Terms of Service", href: "https://ccore.daeese.me/termsofservice/", tag: "ccore", i18n: "home.policy.tos" },
             { label: "Privacy Policy", href: "https://ccore.daeese.me/privacypolicy/", tag: "ccore", i18n: "home.policy.privacy" },
-            { label: "VLTRA INVITE", href: "https://discord.gg/3qdvhkNSS8", tag: "Vltra", i18n: "home.policy.vltra" },
             { label: "BLOOD OATH INVITE", href: "https://discord.com/invite/fdD6Mc6CAw", tag: "Blood Oath", i18n: "home.policy.bloodOath" }
         ],
-        footer: "Last updated November 26, 2026"
+        footer: "Last updated November 29, 2026"
       };
 
       // Capa local: a URL do Spotify que estava aqui passou a devolver 404.
@@ -5835,6 +5816,6 @@
     <!-- Seletor EN/PT, o mesmo modulo das paginas do Sollarety e do ccore. Roda
          depois do script acima (modulo e sempre adiado), entao os cards de
          projeto ja existem quando ele le o ingles do DOM. -->
-    <script type="module" src="./filearchive/i18n/i18n.js" data-dict="dict/home.js?v=20261128-2"></script>
+    <script type="module" src="./filearchive/i18n/i18n.js" data-dict="dict/home.js?v=20261129-1"></script>
   </body>
 </html>

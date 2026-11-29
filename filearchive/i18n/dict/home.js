@@ -50,8 +50,8 @@ export const pt = {
   "home.nav.contact": "Contato",
   "home.avatarAlt": "Foto de perfil",
   "home.devRole": "Desenvolvedor fullstack",
-  "home.bioRust":
-    "Trabalho com Rust, C#, JS, HTML e CSS. Meu fuso principal é UTC-3, às vezes UTC 0.\nDesenvolvedor fullstack na Vltra Entertainment.",
+  "home.bio2":
+    "Trabalho com Rust, C#, JS, HTML e CSS. Meu fuso principal é UTC-3, às vezes UTC 0.",
   "home.link.contactTag": "E-mail",
   "home.stat.releases": "Lançamentos",
   "home.stat.latest": "Último lançamento",
@@ -67,9 +67,8 @@ export const pt = {
   "home.links.lede": "Políticas e convites das comunidades.",
   "home.policy.tos": "Termos de Serviço",
   "home.policy.privacy": "Política de Privacidade",
-  "home.policy.vltra": "CONVITE VLTRA",
   "home.policy.bloodOath": "CONVITE BLOOD OATH",
-  "home.footer": "Atualizado em 26 de novembro de 2026",
+  "home.footer": "Atualizado em 29 de novembro de 2026",
   "home.backToTop": "Voltar ao topo ↑",
 
   // --- Cards (partes comuns) ------------------------------------------------
@@ -205,13 +204,5 @@ export const pt = {
   "p.rosemary-overlay.tagline": "Overlay não oficial do Portage que compila o Rosemary, a camada de compatibilidade com macOS por trás do Ginrose, no Gentoo.",
   "p.rosemary-overlay.d0": "O Rosemary roda aplicativos de macOS no Linux. Este overlay não oficial, de terceiros, empacota a release upstream dele para o Gentoo, para instalar com emerge como qualquer outra coisa. Também oferece Ginrose e Ginrose Studio pelo pacote games-util/ginrose: a USE flag player instala o Ginrose e studio instala o Ginrose Studio.",
   "p.rosemary-overlay.d1": "O ebuild compila o Rosemary do código com o cargo.eclass do Gentoo, offline depois que o Portage baixa as fontes, com as dependências Git fixadas no lockfile do upstream. As USE flags escolhem os backends de OpenGL, Vulkan e WebKit. Precisa do Rust 1.99 e do SDL 3.4, e é testado num contêiner limpo do Gentoo. Não tem vínculo com o Rosemary: eu mantenho o ebuild, não o software.",
-  "p.rosemary-overlay.link0": "Ver no GitHub",
-
-  // --- VLTRA -------------------------------------------------------------------
-  "p.vltra.format": "Trabalho no estúdio",
-  "p.vltra.tagline": "Desenvolvedor fullstack na VLTRA Entertainment.",
-  "p.vltra.d0": "Trabalho como desenvolvedor fullstack na VLTRA Entertainment.",
-  "p.vltra.d1": "A comunidade do estúdio fica no Discord, e é lá que dá para acompanhar no que ele está trabalhando.",
-  "p.vltra.link0": "Entre no Discord da VLTRA",
-  "p.vltra.alt0": "Logo da VLTRA Entertainment"
+  "p.rosemary-overlay.link0": "Ver no GitHub"
 };
