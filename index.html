@@ -3160,6 +3160,7 @@
           <a href="#work" data-i18n="home.nav.work">Work</a>
           <a href="#links" data-i18n="home.nav.links">Links</a>
           <a href="#contact" data-i18n="home.nav.contact">Contact</a>
+          <a href="blog/" data-i18n="home.nav.blog">Blog</a>
         </nav>
         <!-- Mesmo seletor da pagina do Sollarety (filearchive/i18n), so que
              encaixado na barra em vez de flutuando: flutuando ele cairia em
@@ -3404,7 +3405,7 @@
             // lugares sempre que o dicionario mudar - o GitHub Pages guarda o
             // arquivo em cache por 10 minutos, e um dicionario velho com o
             // HTML novo trocava legendas de lugar.
-            pagePt = (await import("./filearchive/i18n/dict/home.js?v=20261129-1")).pt;
+            pagePt = (await import("./filearchive/i18n/dict/home.js?v=20261129-2")).pt;
           } catch (error) {
             pagePt = null;
           }
@@ -5816,6 +5817,6 @@
     <!-- Seletor EN/PT, o mesmo modulo das paginas do Sollarety e do ccore. Roda
          depois do script acima (modulo e sempre adiado), entao os cards de
          projeto ja existem quando ele le o ingles do DOM. -->
-    <script type="module" src="./filearchive/i18n/i18n.js" data-dict="dict/home.js?v=20261129-1"></script>
+    <script type="module" src="./filearchive/i18n/i18n.js" data-dict="dict/home.js?v=20261129-2"></script>
   </body>
 </html>

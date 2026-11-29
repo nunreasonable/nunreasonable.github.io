@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blog · daeese</title>
+    <meta name="description" content="What's new and what I'm researching on Ginrose, Sollarety, ccore, Illogical Windows and my other projects." />
+    <link rel="canonical" href="https://daeese.me/blog/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="daeese.me" />
+    <meta property="og:title" content="Blog · daeese" />
+    <meta property="og:description" content="What's new and what I'm researching on Ginrose, Sollarety, ccore, Illogical Windows and my other projects." />
+    <meta property="og:url" content="https://daeese.me/blog/" />
+    <meta property="og:image" content="https://daeese.me/filearchive/og-banner.png?v=5" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ff2d62" />
+    <link rel="icon" type="image/svg+xml" href="../filearchive/brand/favicon.svg?v=20261015" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../filearchive/favicon-180.png?v=20261015" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../filearchive/i18n/i18n.css" />
+    <link rel="stylesheet" href="blog.css?v=20261129-2" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-brand" href="../">daeese<span>.</span></a>
+      <div class="nav-end">
+        <nav class="nav-links" aria-label="Sections" data-i18n-attr="aria-label:blog.nav.label">
+          <a href="../#work" data-i18n="blog.nav.work">Work</a>
+          <a href="./" aria-current="page" data-i18n="blog.nav.blog">Blog</a>
+        </nav>
+        <div data-i18n-switcher></div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <header class="blog-head">
+        <h1>Blog<span>.</span></h1>
+        <p data-i18n="blog.lead">What's new and what I'm researching on Ginrose, Sollarety, ccore, Illogical Windows and the rest. Release notes say what changed; posts here say why.</p>
+      </header>
+
+      <!-- Post novo vai no topo. Post sobre o Sollarety: data-project="sollarety"
+           no card e na etiqueta, e data-theme="sollarety" no <html> do post. -->
+      <ol class="posts" reversed>
+        <li class="post-card">
+          <div class="meta"><time datetime="2026-11-29" data-i18n="blog.bsd.date">November 29, 2026</time></div>
+          <h2><a href="ginrose-freebsd/" data-i18n="blog.bsd.title">Roblox on FreeBSD, the long way round</a></h2>
+          <p data-i18n="blog.bsd.excerpt">No /proc, a core dump that failed the integrity check, a window with no words and a crash that only happened on FreeBSD.</p>
+          <ul class="tags"><li data-i18n="blog.tag.ginrose">Ginrose</li><li data-i18n="blog.tag.freebsd">FreeBSD</li></ul>
+        </li>
+        <li class="post-card">
+          <div class="meta"><time datetime="2026-11-29" data-i18n="blog.first.date">November 29, 2026</time></div>
+          <h2><a href="first-post/" data-i18n="blog.first.title">First post</a></h2>
+          <p data-i18n="blog.first.excerpt">What this blog is for, what's coming, and where every project stands today.</p>
+          <ul class="tags"><li data-i18n="blog.tag.meta">About the blog</li></ul>
+        </li>
+      </ol>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>daeese.me</span>
+        <a href="../" data-i18n="blog.backHome">Back to daeese.me</a>
+      </div>
+    </footer>
+
+    <script type="module" src="../filearchive/i18n/i18n.js" data-dict="dict/blog.js?v=20261129-2"></script>
+  </body>
+</html>

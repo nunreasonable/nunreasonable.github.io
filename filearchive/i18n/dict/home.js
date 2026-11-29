@@ -48,6 +48,7 @@ export const pt = {
   "home.nav.work": "Projetos",
   "home.nav.links": "Links",
   "home.nav.contact": "Contato",
+  "home.nav.blog": "Blog",
   "home.avatarAlt": "Foto de perfil",
   "home.devRole": "Desenvolvedor fullstack",
   "home.bio2":

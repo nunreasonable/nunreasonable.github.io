@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roblox on FreeBSD, the long way round · daeese</title>
+    <meta name="description" content="How a launcher built for Linux learned to run Roblox's Mac client natively on FreeBSD and GhostBSD, one strange crash at a time." />
+    <link rel="canonical" href="https://daeese.me/blog/ginrose-freebsd/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="daeese.me" />
+    <meta property="og:title" content="Roblox on FreeBSD, the long way round · daeese" />
+    <meta property="og:description" content="How a launcher built for Linux learned to run Roblox's Mac client natively on FreeBSD and GhostBSD, one strange crash at a time." />
+    <meta property="og:url" content="https://daeese.me/blog/ginrose-freebsd/" />
+    <meta property="og:image" content="https://daeese.me/filearchive/og-banner.png?v=5" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ff2d62" />
+    <link rel="icon" type="image/svg+xml" href="../../filearchive/brand/favicon.svg?v=20261015" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../filearchive/favicon-180.png?v=20261015" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../filearchive/i18n/i18n.css" />
+    <link rel="stylesheet" href="../blog.css?v=20261129-2" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-brand" href="../../">daeese<span>.</span></a>
+      <div class="nav-end">
+        <nav class="nav-links" aria-label="Sections" data-i18n-attr="aria-label:blog.nav.label">
+          <a href="../../#work" data-i18n="blog.nav.work">Work</a>
+          <a href="../" data-i18n="blog.nav.blog">Blog</a>
+        </nav>
+        <div data-i18n-switcher></div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <article class="post">
+        <a class="post-back" href="../" data-i18n="blog.allPosts">← All posts</a>
+        <div class="meta">
+          <time datetime="2026-11-29" data-i18n="blog.bsd.date">November 29, 2026</time>
+          <ul class="tags"><li data-i18n="blog.tag.ginrose">Ginrose</li><li data-i18n="blog.tag.freebsd">FreeBSD</li></ul>
+        </div>
+        <h1 data-i18n="blog.bsd.title">Roblox on FreeBSD, the long way round</h1>
+        <p class="dek" data-i18n="blog.bsd.dek">How a launcher built for Linux learned to run Roblox's Mac client natively on FreeBSD and GhostBSD, one strange crash at a time.</p>
+
+        <div class="post-body">
+          <p data-i18n="blog.bsd.p0">On November 19, Ginrose 0.3.9 shipped something it had never had: a FreeBSD build. Not Linux emulation, and not a Flatpak, which doesn't run on FreeBSD at all. A native binary that downloads the official Roblox client for macOS and runs it on a system Roblox has never heard of. A week and three releases later, it also opens without crashing. Here's how it got there.</p>
+          <h2 data-i18n="blog.bsd.h0">The stack, in one paragraph</h2>
+          <p data-i18n="blog.bsd.p1">Ginrose is a launcher written in Rust with GTK 4 and libadwaita. It downloads Roblox's Mac client straight from Roblox, checks Apple's code signature and the client's files, and starts it under Rosemary, a compatibility layer that runs macOS apps on other systems. The Mac client draws with Metal; Rosemary answers those calls with Vulkan or OpenGL. On Linux all of this was already working. On FreeBSD, almost every layer had an assumption to break.</p>
+          <h2 data-i18n="blog.bsd.h1">Rosemary went first</h2>
+          <p data-i18n="blog.bsd.p2">Before Ginrose could do anything, Rosemary had to speak FreeBSD. Its upstream gained support for kqueue events, the BSD way of waiting on many things at once, plus shared memory and thread information, keyboard input in popup windows and faster OpenGL calls. Ginrose 0.3.9 shipped that work in its own Rosemary build, with the prefix, the fake macOS system folder Roblox lives in, on MiniDarwin 21. Later, a setting called ROSEMARY_REGION_COUNT_REUSE joined Ginrose's allowlist because it helps games run on FreeBSD.</p>
+          <h2 data-i18n="blog.bsd.h2">No /proc? No problem</h2>
+          <p data-i18n="blog.bsd.p3">Ginrose needs to see other processes: to stop a running Roblox before an update, and to warn you when a video wallpaper is decoding behind the game. On Linux that means reading /proc. FreeBSD doesn't mount /proc by default, and its procfs has no comm file anyway. So a new process module asks the kernel directly, through sysctl, for kinfo_proc records and each program's arguments. The first version read those records at hard-coded byte offsets; it now uses the libc crate's definitions of the structure, which is the kind of change you're glad to make before a kernel update does it for you.</p>
+          <h2 data-i18n="blog.bsd.h3">The core dump that failed the integrity check</h2>
+          <p data-i18n="blog.bsd.p4">This one is a small detective story. Under Rosemary on FreeBSD, Roblox's crash handler aborts at every launch, harmlessly. But FreeBSD writes a core file named after the program into the crashing process's working folder, and that folder is inside Roblox.app. On the next launch, Ginrose's integrity check found a file Roblox never signed and refused to start. The fix: run Rosemary with a core size limit of zero on FreeBSD, so nothing gets written there.</p>
+          <h2 data-i18n="blog.bsd.h4">Where's the GPU driver?</h2>
+          <p data-i18n="blog.bsd.p5">Ginrose can pin the game to an NVIDIA card by pointing Vulkan at NVIDIA's driver manifest. On Linux those manifests live under /usr/share. FreeBSD's nvidia-driver package puts its own under /usr/local/share/vulkan/icd.d, where Ginrose wasn't looking. Now it does. The Linux-only downloads in the setup, Rosemary's AppImage among them, are hidden on FreeBSD, where Ginrose offers its own FreeBSD build of Rosemary instead.</p>
+          <h2 data-i18n="blog.bsd.h5">A window with no words</h2>
+          <p data-i18n="blog.bsd.p6">The first report from a FreeBSD user described a launcher with no text at all: buttons, but blank. The cause turned out to be almost funny. FreeBSD's gtk4 package doesn't install a single font, and GTK without a font draws its windows with nothing written in them. Installing any font fixes it, and since 26.0.4.0 the install script checks for one and asks you to add DejaVu.</p>
+          <h2 data-i18n="blog.bsd.h6">The crash that only happened on FreeBSD</h2>
+          <p data-i18n="blog.bsd.p7">The same report had a second problem: the launcher's window crashed as soon as it opened. It took a while to see why. To check whether Ginrose handles Roblox links, the settings page asks a helper program, xdg-mime. Rust started it by name, which goes through posix_spawnp. On FreeBSD, that call searches PATH inside the child process, and the child shares the parent's memory until it runs the new program. Searching allocates memory, the parent was a busy GTK process, and the heap got corrupted. GTK crashed a moment later in its keymap handling, far from the real culprit.</p>
+          <p data-i18n="blog.bsd.p8">The fix is two lines of idea: look the program up on PATH in the parent first, then spawn it by its full path, which goes through posix_spawn and doesn't search. Every helper program Ginrose starts now goes through that path. That became 26.0.5.1 on November 26. Nothing changes on Linux.</p>
+          <h2 data-i18n="blog.bsd.h7">Shipping it</h2>
+          <p data-i18n="blog.bsd.p9">The FreeBSD builds are made on FreeBSD 14.5, the oldest release still supported, so they run on 14.5 and everything after it; 15.1 was checked too. Even the packaging script had to learn BSD manners: FreeBSD's sed doesn't take GNU's address tricks, and install doesn't have GNU's -D. GhostBSD is built on FreeBSD and runs the same builds, and I've tested it on real hardware. GhostBSD's ports tree already has games/ginrose, and the FreeBSD ports, games/ginrose and two Rosemary builds, are waiting for review.</p>
+          <pre tabindex="0"><code>sudo pkg install gtk4 libadwaita sdl3 curl mesa-libs dejavu
+fetch -o - https://raw.githubusercontent.com/nunreasonable/ginrose/main/install.sh | sh -s -- --with-rosemary</code></pre>
+          <h2 data-i18n="blog.bsd.h8">Still rough</h2>
+          <p data-i18n="blog.bsd.p10">It isn't finished. FreeBSD's sdl3 package is built without PulseAudio, so Rosemary records the microphone from /dev/dsp, which may not be the input you picked. On one machine with NVIDIA, X11 and two monitors, the game synced to the other monitor's refresh rate; an immediate presentation mode helped there. And Ginrose Studio has no FreeBSD build yet. FreeBSD support is newer than Linux's in both Rosemary and Ginrose, so expect rough edges, and please report them.</p>
+          <p data-i18n="blog.bsd.links">Downloads for every system and a page of common problems are on Ginrose's site.</p>
+          <p><a href="https://apps.daeese.me/ginrose/#bsd-downloads" data-i18n="blog.bsd.linkDl">Ginrose for FreeBSD ↗</a></p>
+          <p class="post-sign">daeese</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>daeese.me</span>
+        <a href="../../" data-i18n="blog.backHome">Back to daeese.me</a>
+      </div>
+    </footer>
+
+    <script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/blog.js?v=20261129-2"></script>
+  </body>
+</html>
