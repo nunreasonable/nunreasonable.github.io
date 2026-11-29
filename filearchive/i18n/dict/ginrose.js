@@ -83,7 +83,7 @@ export const pt = {
   "ginrose.seeStudio": "Ginrose Studio, o launcher do Roblox Studio.",
   "ginrose.seeRosemary": "Rosemary, o projeto upstream pelo qual o Ginrose roda o cliente do Roblox.",
   "ginrose.seeSource": "Código-fonte, issues e receitas de empacotamento.",
-  "ginrose.manDate": "26 de novembro de 2026",
+  "ginrose.manDate": "29 de novembro de 2026",
   "ginrose.downloadNav": "Baixar",
   "ginrose.heroDownload": "Baixar",
   "ginrose.heroLinux": "Baixar para Linux",
@@ -163,4 +163,7 @@ export const pt = {
   "ginrose.troubleFixes": "Problemas e soluções",
   "ginrose.troubleBack": "Documentação do Ginrose",
   "ginrose.oneLineAlt": "Ou deixe o instalador fazer isso: ele baixa a última release, confere com o SHA256SUMS e instala o Ginrose para o seu usuário, sem root:",
+  "ginrose.currentSummary26060": "Lançada em 29 de novembro de 2026. Uma página Advanced nova na configuração liga opções do Rosemary que vêm desligadas, e é a primeira release compilada pelo GitHub Actions direto da tag.",
+  "ginrose.release26060": "26.0.6.0 · 29 de novembro de 2026 — A configuração ganhou uma página Advanced, com chaves para opções do Rosemary que vêm desligadas: Ctrl+clique como clique esquerdo normal, para jogos em que o Ctrl agacha; manter o ponteiro dentro da janela; e deixar a barra de título com o desktop. Um botão abre o arquivo de configurações para pôr qualquer outra variável que o Rosemary permite em extra_env; a configuração relê o arquivo antes de salvar e não sobrescreve um arquivo com JSON inválido. Numa instalação existente, rode ginrose setup. O Rosemary é o mesmo do Ginrose Studio 26.0.6.0. É a primeira release compilada pelo GitHub Actions direto da tag, e a build publicada pode ser recompilada e conferida com ela.",
+  "ginrose.fixEnv0b": "A página Advanced da configuração tem chaves para algumas opções do Rosemary que vêm desligadas, e um botão que abre o arquivo de configurações. Qualquer outra variável vai em extra_env nesse arquivo, o config.json em ~/.config/ginrose (Flatpak: ~/.var/app/me.daeese.apps.ginrose/config/ginrose):"
 };

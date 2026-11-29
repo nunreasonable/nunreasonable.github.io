@@ -243,7 +243,7 @@ flatpak run me.daeese.apps.ginrose status   # Flatpak</code></pre></div></detail
 ginrose update</code></pre></div></details>
             <details><summary><span data-i18n="ginrose.fixVideo">Videos in experiences stay blank</span></summary><div class="fix"><p data-i18n="ginrose.fixVideo0">Video playback needs FFmpeg 8 (libavcodec.so.62). The Flatpak gets it from the runtime’s codecs extension; on a native install, install FFmpeg 8 from your distribution. Without it, videos stay blank instead of crashing the game.</p></div></details>
             <details><summary><span data-i18n="ginrose.fixPrefix">Rosemary refuses the prefix after a downgrade</span></summary><div class="fix"><p data-i18n="ginrose.fixPrefix0">Each Rosemary upgrades the prefix it runs, and an older Rosemary then refuses it. Don’t go back to an older Rosemary: run ginrose setup and choose Download Ginrose’s Rosemary to get the current one.</p></div></details>
-            <details><summary><span data-i18n="ginrose.fixEnv">Setting a Rosemary or GPU environment variable</span></summary><div class="fix"><p data-i18n="ginrose.fixEnv0">Ginrose has no field for this in its window. Add the variables under extra_env in config.json, in ~/.config/ginrose (Flatpak: ~/.var/app/me.daeese.apps.ginrose/config/ginrose):</p><p data-i18n="ginrose.fixEnv1">Variables that load code (LD_*, DYLD_*, Vulkan layers and ICD files) are refused, and so are ROSEMARY_* settings outside an allowlist. The allowlist includes ROSEMARY_METAL_PRESENTATION_MODE, ROSEMARY_FRAME_INTERVAL, ROSEMARY_GUI_SCALE, ROSEMARY_WINDOW_SIZE, ROSEMARY_METAL_MAP_MIX_TO_FMIX (faster, less precise shader math) and ROSEMARY_REGION_COUNT_REUSE (helps on FreeBSD).</p><pre tabindex="0"><code>"extra_env": {
+            <details><summary><span data-i18n="ginrose.fixEnv">Setting a Rosemary or GPU environment variable</span></summary><div class="fix"><p data-i18n="ginrose.fixEnv0b">The setup’s Advanced page has switches for a few Rosemary settings that are off by default, and a button that opens the settings file. Any other variable goes under extra_env in that file, config.json in ~/.config/ginrose (Flatpak: ~/.var/app/me.daeese.apps.ginrose/config/ginrose):</p><p data-i18n="ginrose.fixEnv1">Variables that load code (LD_*, DYLD_*, Vulkan layers and ICD files) are refused, and so are ROSEMARY_* settings outside an allowlist. The allowlist includes ROSEMARY_METAL_PRESENTATION_MODE, ROSEMARY_FRAME_INTERVAL, ROSEMARY_GUI_SCALE, ROSEMARY_WINDOW_SIZE, ROSEMARY_METAL_MAP_MIX_TO_FMIX (faster, less precise shader math) and ROSEMARY_REGION_COUNT_REUSE (helps on FreeBSD).</p><pre tabindex="0"><code>"extra_env": {
   "ROSEMARY_METAL_PRESENTATION_MODE": "immediate"
 }</code></pre></div></details>
             <details><summary><span data-i18n="ginrose.fixVsync">FPS stuck at another monitor’s refresh rate</span><span class="sys-tag">NVIDIA, X11</span></summary><div class="fix"><p data-i18n="ginrose.fixVsync0">Seen with NVIDIA on X11 and two monitors: Vulkan syncs to one display. Setting the presentation mode to immediate and pointing NVIDIA’s sync at your main output in extra_env helped there. It’s a tip from one machine, not a guaranteed fix.</p><pre tabindex="0"><code>"extra_env": {
@@ -277,7 +277,7 @@ ginrose update</code></pre></div></details>
         </div>
       </section>
 
-      <p class="man-foot"><span>ginrose 26.0.5.1</span><span data-i18n="ginrose.manDate">November 26, 2026</span><span>GINROSE(1)</span></p>
+      <p class="man-foot"><span>ginrose 26.0.6.0</span><span data-i18n="ginrose.manDate">November 29, 2026</span><span>GINROSE(1)</span></p>
     </div>
   </section>
 </main>
@@ -289,6 +289,6 @@ ginrose update</code></pre></div></details>
   </div>
 </footer>
 
-<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261129-2"></script>
+<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261129-3"></script>
 </body>
 </html>
