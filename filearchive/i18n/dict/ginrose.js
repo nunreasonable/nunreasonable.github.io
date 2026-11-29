@@ -162,4 +162,5 @@ export const pt = {
   "ginrose.troublePointer": "Links que abrem outro app, cliente que o Ginrose recusa, vídeos em branco, a fonte que falta no FreeBSD e mais, cada um com a solução, além de onde ficam os logs.",
   "ginrose.troubleFixes": "Problemas e soluções",
   "ginrose.troubleBack": "Documentação do Ginrose",
+  "ginrose.oneLineAlt": "Ou deixe o instalador fazer isso: ele baixa a última release, confere com o SHA256SUMS e instala o Ginrose para o seu usuário, sem root:",
 };
