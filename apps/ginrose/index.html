@@ -435,7 +435,7 @@ sudo zypper install ./ginrose-26.0.6.0-1.x86_64.rpm        # openSUSE</code></pr
           <p data-i18n="ginrose.freebsdText">Flatpak doesn’t run on FreeBSD, so Ginrose is installed natively there, for your user. Each release has FreeBSD builds of Ginrose and of Ginrose’s Rosemary, built on FreeBSD 14.5 for 14.5 and later:</p>
 <pre tabindex="0"><code>sudo pkg install gtk4 libadwaita sdl3 curl mesa-libs dejavu
 fetch -o - https://raw.githubusercontent.com/nunreasonable/ginrose/main/install.sh | sh -s -- --with-rosemary</code></pre>
-          <p data-i18n="ginrose.freebsdNote">Vulkan needs the GPU’s driver: nvidia-driver with an NVIDIA card, or mesa-dri with AMD or Intel. GTK needs at least one font, which FreeBSD’s gtk4 package doesn’t bring: without one, Ginrose’s window has no text at all, and dejavu is enough. FreeBSD support is new in both Rosemary and Ginrose, so expect rough edges. Ginrose Studio has no FreeBSD build yet.</p>
+          <p data-i18n="ginrose.freebsdNote2">Vulkan needs the GPU’s driver: nvidia-driver with an NVIDIA card, or mesa-dri with AMD or Intel. GTK needs at least one font, which FreeBSD’s gtk4 package doesn’t bring: without one, Ginrose’s window has no text at all, and dejavu is enough. FreeBSD support is new in both Rosemary and Ginrose, so expect rough edges. Ginrose Studio has FreeBSD builds too, since 26.0.6.1.</p>
           <p data-i18n="ginrose.ghostbsd">GhostBSD is built on FreeBSD, so the same builds and the same commands work there.</p>
         </div>
       </section>
@@ -560,6 +560,6 @@ ginrose rosemary rosemary-ginrose-x86_64</code></pre>
   }
 })();
 </script>
-<script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261129-3"></script>
+<script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261130-1"></script>
 </body>
 </html>
