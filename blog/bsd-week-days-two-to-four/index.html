@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BSD week, days two to four · daeese</title>
+    <meta name="description" content="Ginrose Studio ships for FreeBSD, OpenBSD's test desktop learns to take input, and niri trips over its own event loop." />
+    <link rel="canonical" href="https://daeese.me/blog/bsd-week-days-two-to-four/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="daeese.me" />
+    <meta property="og:title" content="BSD week, days two to four · daeese" />
+    <meta property="og:description" content="Ginrose Studio ships for FreeBSD, OpenBSD's test desktop learns to take input, and niri trips over its own event loop." />
+    <meta property="og:url" content="https://daeese.me/blog/bsd-week-days-two-to-four/" />
+    <meta property="og:image" content="https://daeese.me/filearchive/og-banner.png?v=5" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ff2d62" />
+    <link rel="icon" type="image/svg+xml" href="../../filearchive/brand/favicon.svg?v=20261015" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../filearchive/favicon-180.png?v=20261015" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../filearchive/i18n/i18n.css" />
+    <link rel="stylesheet" href="../blog.css?v=20261129-4" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-brand" href="../../">daeese<span>.</span></a>
+      <div class="nav-end">
+        <nav class="nav-links" aria-label="Sections" data-i18n-attr="aria-label:blog.nav.label">
+          <a href="../../#work" data-i18n="blog.nav.work">Work</a>
+          <a href="../" data-i18n="blog.nav.blog">Blog</a>
+        </nav>
+        <div data-i18n-switcher></div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <article class="post">
+        <a class="post-back" href="../" data-i18n="blog.allPosts">← All posts</a>
+        <div class="meta">
+          <time datetime="2026-11-30" data-i18n="blog.week2.date">November 30, 2026</time>
+          <ul class="tags"><li data-i18n="blog.tag.ginrose">Ginrose</li><li data-i18n="blog.tag.studio">Ginrose Studio</li><li data-i18n="blog.tag.freebsd">FreeBSD</li><li data-i18n="blog.tag.openbsd">OpenBSD</li><li data-i18n="blog.tag.arm64">ARM64</li></ul>
+        </div>
+        <h1 data-i18n="blog.week2.title">BSD week, days two to four</h1>
+        <p class="dek" data-i18n="blog.week2.dek">Ginrose Studio ships for FreeBSD, OpenBSD's test desktop learns to take input, and niri trips over its own event loop.</p>
+
+        <div class="post-body">
+          <p data-i18n="blog.week2.p0">Days two to four of BSD week ended with a release: Ginrose Studio now has a FreeBSD build. Along the way, the OpenBSD test desktop learned to take input, an option meant for NVIDIA cards turned out to hide the GPU, and the compositor used for testing on FreeBSD started losing track of its own events.</p>
+          <h2 data-i18n="blog.week2.h0">Ginrose Studio for FreeBSD</h2>
+          <p data-i18n="blog.week2.p1">Ginrose Studio 26.0.6.1 is the first Studio release with a FreeBSD build, now compiled by the CI alongside the Linux one. On FreeBSD it logs in and opens places; its start page and login need WebKitGTK 6. It was tested in a virtual machine with no GPU, where everything is drawn by the CPU.</p>
+          <p data-i18n="blog.week2.p2">That virtual machine has 4 GiB of memory, so Studio shows its own Low System Resources warning and waits for you to press Continue. What looked like Studio freezing a few seconds in was most likely that warning, waiting on a window that never made it to the screen.</p>
+          <h2 data-i18n="blog.week2.h1">The option that hid the GPU</h2>
+          <p data-i18n="blog.week2.p3">The best bug of day three was in Ginrose itself. Studio was drawing through OpenGL on the CPU, with noise wherever the window wasn't painted, because Vulkan had no driver at all. The culprit was the NVIDIA only option: it limited Vulkan to NVIDIA's driver whenever that driver was installed, even on a machine with no NVIDIA card. Now it only does that when an NVIDIA card is actually there. The fix is out in Ginrose Studio 26.0.6.1 and goes into the next Ginrose release.</p>
+          <h2 data-i18n="blog.week2.h2">niri loses its events on FreeBSD</h2>
+          <p data-i18n="blog.week2.p4">On FreeBSD, niri 26.04 started failing to register file descriptors and timers in its event loop, with AlreadyExists errors. That took the graphical session down once, broke niri msg, and made clicks go missing on title bar buttons and in Studio's dialogs. Under sway, running inside X with no GPU, everything worked. It hasn't been dug into or reported to niri yet.</p>
+          <h2 data-i18n="blog.week2.h3">OpenBSD takes input</h2>
+          <p data-i18n="blog.week2.p5">On OpenBSD 8.0, Ginrose and Ginrose Studio still compile without changing any code, and the launcher opens. The desktop around them needed three fixes in the virtual machine: giving keyboard focus to niri's window, since with no window manager in X nobody did; pointing at the cursor theme, which OpenBSD keeps under /usr/local; and reading QEMU's USB tablet directly, because through the wscons mux its absolute positions arrived scrambled.</p>
+          <h2 data-i18n="blog.week2.h4">ARM64, next step</h2>
+          <p data-i18n="blog.week2.p6">The next ARM build will download the Mac client made for Apple chips, which lives under mac/arm64 on Roblox's servers, and check its signature like any other. That change is ready in a branch but not released yet; the ARM64 pre-release 26.0.1.0 stays as it is.</p>
+          <p data-i18n="blog.week2.p7">Everything this week was drawn by the CPU in virtual machines, which is very slow. A test with a real graphics card passed through to a virtual machine is still to come.</p>
+          <p><a href="https://apps.daeese.me/ginrose-studio/#bsd-downloads" data-i18n="blog.week2.link0">Ginrose Studio for FreeBSD ↗</a></p>
+          <p><a href="https://github.com/nunreasonable/ginrose/releases/tag/studio-v26.0.6.1" data-i18n="blog.week2.link1">Ginrose Studio 26.0.6.1 release notes ↗</a></p>
+          <p class="post-sign">daeese</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>daeese.me</span>
+        <a href="../../" data-i18n="blog.backHome">Back to daeese.me</a>
+      </div>
+    </footer>
+
+    <script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/blog.js?v=20261130-1"></script>
+  </body>
+</html>

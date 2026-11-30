@@ -74,5 +74,26 @@ export const pt = {
   "blog.week1.fig1alt": "A janela principal do Ginrose Studio no FreeBSD, com o Roblox Studio 0.748 instalado.",
   "blog.week1.fig1": "O Ginrose Studio no FreeBSD, com o Roblox Studio 0.748 instalado pelo próprio Ginrose Studio. Arte do wallpaper ©BanG Dream!",
   "blog.week1.p6b": "A novidade aqui: o Ginrose Studio compila e abre no FreeBSD, com o WebKitGTK 6.0 para a página de login, e instalou sozinho o Roblox Studio 0.748.",
-  "blog.week1.p6c": "Depois, o próprio Roblox Studio abriu no FreeBSD pelo Rosemary, até a tela de login. Sem GPU, o renderizador Vulkan do Rosemary não conseguiu iniciar, então o Studio caiu para o OpenGL pela CPU, e as partes da janela que ele não desenha mostram ruído. Esse é o próximo ponto a investigar. Ainda não há build de FreeBSD do Studio para baixar."
+  "blog.week1.p6c": "Depois, o próprio Roblox Studio abriu no FreeBSD pelo Rosemary, até a tela de login. Sem GPU, o renderizador Vulkan do Rosemary não conseguiu iniciar, então o Studio caiu para o OpenGL pela CPU, e as partes da janela que ele não desenha mostram ruído. Esse é o próximo ponto a investigar. Ainda não há build de FreeBSD do Studio para baixar.",
+
+  "blog.week2.date": "30 de novembro de 2026",
+  "blog.week2.title": "Semana BSD, do segundo ao quarto dia",
+  "blog.week2.dek": "O Ginrose Studio sai para FreeBSD, o desktop de teste do OpenBSD aprende a receber entrada e o niri tropeça no próprio laço de eventos.",
+  "blog.week2.excerpt": "O primeiro Ginrose Studio para FreeBSD, uma opção da NVIDIA que escondia a GPU, ajustes de entrada no OpenBSD e um bug do niri no FreeBSD.",
+  "blog.week2.p0": "Do segundo ao quarto dia da semana BSD, tudo terminou numa release: o Ginrose Studio agora tem build para FreeBSD. No caminho, o desktop de teste do OpenBSD aprendeu a receber entrada, uma opção feita para placas NVIDIA acabou escondendo a GPU, e o compositor usado nos testes no FreeBSD começou a perder o controle dos próprios eventos.",
+  "blog.week2.h0": "Ginrose Studio para FreeBSD",
+  "blog.week2.p1": "O Ginrose Studio 26.0.6.1 é a primeira release do Studio com build para FreeBSD, agora compilada pelo CI junto com a de Linux. No FreeBSD ele faz login e abre places; a página inicial e o login precisam do WebKitGTK 6. Foi testado numa máquina virtual sem GPU, onde tudo é desenhado pela CPU.",
+  "blog.week2.p2": "Essa máquina virtual tem 4 GiB de memória, então o Studio mostra o próprio aviso Low System Resources e espera você apertar Continue. O que parecia o Studio travando poucos segundos depois de abrir era, muito provavelmente, esse aviso, esperando numa janela que nunca apareceu na tela.",
+  "blog.week2.h1": "A opção que escondia a GPU",
+  "blog.week2.p3": "O melhor bug do terceiro dia estava no próprio Ginrose. O Studio desenhava pelo OpenGL na CPU, com ruído onde a janela não era pintada, porque o Vulkan ficava sem driver nenhum. A culpada era a opção NVIDIA only: ela restringia o Vulkan ao driver da NVIDIA sempre que esse driver estava instalado, mesmo numa máquina sem placa NVIDIA. Agora ela só faz isso quando existe de fato uma placa NVIDIA. A correção saiu no Ginrose Studio 26.0.6.1 e entra na próxima release do Ginrose.",
+  "blog.week2.h2": "O niri perde os eventos no FreeBSD",
+  "blog.week2.p4": "No FreeBSD, o niri 26.04 começou a falhar ao registrar descritores de arquivo e timers no laço de eventos, com erros AlreadyExists. Isso derrubou a sessão gráfica uma vez, quebrou o niri msg e fez cliques se perderem nos botões da barra de título e nos diálogos do Studio. No sway, rodando dentro do X sem GPU, tudo funcionou. Ainda não foi investigado a fundo nem relatado ao niri.",
+  "blog.week2.h3": "O OpenBSD recebe entrada",
+  "blog.week2.p5": "No OpenBSD 8.0, o Ginrose e o Ginrose Studio continuam compilando sem mudar código, e o launcher abre. O desktop em volta precisou de três ajustes na máquina virtual: dar o foco do teclado à janela do niri, já que sem gerenciador de janelas no X ninguém dava; apontar o tema de cursor, que o OpenBSD guarda em /usr/local; e ler a mesa digitalizadora USB do QEMU direto, porque pelo mux do wscons as posições absolutas chegavam embaralhadas.",
+  "blog.week2.h4": "ARM64, próximo passo",
+  "blog.week2.p6": "A próxima build ARM vai baixar o cliente de Mac feito para chips da Apple, que fica em mac/arm64 nos servidores da Roblox, e conferir a assinatura dele como qualquer outro. Essa mudança está pronta numa branch, mas ainda não saiu; a pre-release ARM64 26.0.1.0 continua como está.",
+  "blog.week2.p7": "Tudo desta semana foi desenhado pela CPU em máquinas virtuais, o que é bem lento. Um teste com uma placa de vídeo de verdade passada para uma máquina virtual ainda vem por aí.",
+  "blog.week2.link0": "Ginrose Studio para FreeBSD ↗",
+  "blog.week2.link1": "Notas da release do Ginrose Studio 26.0.6.1 ↗",
+  "blog.tag.studio": "Ginrose Studio"
 };
