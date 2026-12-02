@@ -95,5 +95,24 @@ export const pt = {
   "blog.week2.p7": "Tudo desta semana foi desenhado pela CPU em máquinas virtuais, o que é bem lento. Um teste com uma placa de vídeo de verdade passada para uma máquina virtual ainda vem por aí.",
   "blog.week2.link0": "Ginrose Studio para FreeBSD ↗",
   "blog.week2.link1": "Notas da release do Ginrose Studio 26.0.6.1 ↗",
-  "blog.tag.studio": "Ginrose Studio"
+  "blog.tag.studio": "Ginrose Studio",
+
+  "blog.week3.date": "2 de dezembro de 2026",
+  "blog.week3.title": "Semana BSD, quinto e sexto dia",
+  "blog.week3.dek": "O Rosemary encontra o compilador do OpenBSD pela primeira vez, e o CI do Ginrose compila para ARM64 em máquinas ARM de verdade.",
+  "blog.week3.excerpt": "Um levantamento do que falta para portar o Rosemary para o OpenBSD, os primeiros pacotes aarch64 saindo do CI do Ginrose e uma thread de gravação do Metal opcional.",
+  "blog.week3.p0": "O quinto dia foi um levantamento, não um lançamento. O objetivo para o OpenBSD nesta semana nunca foi rodar um jogo lá, só descobrir a que distância o Rosemary está de compilar nele. O sexto dia foi no sentido contrário: o CI do Ginrose gerou o primeiro conjunto completo de pacotes ARM64.",
+  "blog.week3.h0": "O Rosemary no OpenBSD 8.0",
+  "blog.week3.p1": "Ainda não compila. O primeiro muro é o próprio compilador: o crate darwin do Rosemary pede o Rust 1.99, e o OpenBSD traz o 1.98.1. Pulando essa trava, uns 90 crates de terceiros compilam sem reclamar de nada, então as dependências não são o problema.",
+  "blog.week3.p2": "A compilação para no primeiro crate do próprio Rosemary, o starnix, com cinco erros. Todos estão no código genérico \"outros Unix\", que é onde o OpenBSD cai porque nada no Rosemary tem um caminho próprio para ele: uma constante que a libc do OpenBSD não tem (RLIMIT_AS), um símbolo que falta nesse caminho, uma função que no OpenBSD se chama __errno e não __error, e um bug de sintaxe antigo que nenhuma plataforma tinha alcançado. Todos consertos pequenos. O que vem depois deles ainda não foi visto.",
+  "blog.week3.p3": "Depois vêm as duas travas clássicas do OpenBSD. O W^X, que proíbe memória gravável e executável ao mesmo tempo, não aparece fora do código de macOS, já que o Rosemary escreve o código primeiro e só depois troca para execução. O JIT alternando uma página entre gravar e executar ainda pode esbarrar nele; isso não foi testado. E as chamadas de sistema diretas, que o OpenBSD restringe, ficam todas em código só de Linux, então no OpenBSD tudo já passa pela libc.",
+  "blog.week3.p4": "A leitura do código mostrou os trabalhos maiores. A fila de eventos genérica usa o eventfd, que só o Linux tem; o OpenBSD deveria usar o kqueue, como o FreeBSD e o macOS. Não existe caminho de thread-local storage para o OpenBSD. E 74 arquivos têm código feito especificamente para Linux ou FreeBSD. A estimativa: um porte de médio a grande.",
+  "blog.week3.h1": "ARM64 no CI do Ginrose",
+  "blog.week3.p5": "O suporte a ARM64 foi juntado ao código atual do Ginrose, e os instaladores passaram a aceitar computadores aarch64. O do FreeBSD continua só x86_64.",
+  "blog.week3.p6": "Uma execução completa do CI, com a publicação desligada, gerou os 14 arquivos de uma release, e pela primeira vez os de aarch64 estavam entre eles: um tarball, um pacote Debian (_arm64.deb), um RPM (.aarch64.rpm), um Flatpak (.aarch64.flatpak) e o Rosemary do próprio Ginrose para aarch64. Tudo é compilado nas máquinas ARM do GitHub, sem cross-compile.",
+  "blog.week3.p7": "Num computador ARM, o Ginrose vai baixar o cliente do Roblox feito para Macs com chip da Apple, de mac/arm64 nos servidores da Roblox, e conferir a assinatura dele como qualquer outro. Nada disso foi lançado ainda: não está na branch principal nem numa release, e nada foi testado em hardware ARM de verdade.",
+  "blog.week3.h2": "Uma thread de gravação do Metal, desligada por padrão",
+  "blog.week3.p8": "Mais uma coisa desses dois dias. O Rosemary do Ginrose agora pode traduzir o Metal numa thread própria em vez da thread do jogo, como uma opção desligada por padrão. Medido, ela custa mais por draw do que gravar direto (0,65 contra 0,21 µs) e só ganha em compute (0,33 contra 1,03 µs), então a maioria dos jogos fica igual ou mais lenta. Ela está lá para quem quiser comparar, na pre-release dev-production do fork.",
+  "blog.week3.link0": "Pre-release dev-production do Rosemary ↗",
+  "blog.tag.rosemary": "Rosemary"
 };

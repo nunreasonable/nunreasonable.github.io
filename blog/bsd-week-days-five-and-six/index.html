@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BSD week, days five and six · daeese</title>
+    <meta name="description" content="Rosemary meets OpenBSD&#x27;s compiler for the first time, and Ginrose&#x27;s CI builds for ARM64 on real ARM machines." />
+    <link rel="canonical" href="https://daeese.me/blog/bsd-week-days-five-and-six/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="daeese.me" />
+    <meta property="og:title" content="BSD week, days five and six · daeese" />
+    <meta property="og:description" content="Rosemary meets OpenBSD&#x27;s compiler for the first time, and Ginrose&#x27;s CI builds for ARM64 on real ARM machines." />
+    <meta property="og:url" content="https://daeese.me/blog/bsd-week-days-five-and-six/" />
+    <meta property="og:image" content="https://daeese.me/filearchive/og-banner.png?v=5" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ff2d62" />
+    <link rel="icon" type="image/svg+xml" href="../../filearchive/brand/favicon.svg?v=20261015" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../filearchive/favicon-180.png?v=20261015" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../filearchive/i18n/i18n.css" />
+    <link rel="stylesheet" href="../blog.css?v=20261129-4" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-brand" href="../../">daeese<span>.</span></a>
+      <div class="nav-end">
+        <nav class="nav-links" aria-label="Sections" data-i18n-attr="aria-label:blog.nav.label">
+          <a href="../../#work" data-i18n="blog.nav.work">Work</a>
+          <a href="../" data-i18n="blog.nav.blog">Blog</a>
+        </nav>
+        <div data-i18n-switcher></div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <article class="post">
+        <a class="post-back" href="../" data-i18n="blog.allPosts">← All posts</a>
+        <div class="meta">
+          <time datetime="2026-12-02" data-i18n="blog.week3.date">December 2, 2026</time>
+          <ul class="tags"><li data-i18n="blog.tag.ginrose">Ginrose</li><li data-i18n="blog.tag.openbsd">OpenBSD</li><li data-i18n="blog.tag.arm64">ARM64</li><li data-i18n="blog.tag.rosemary">Rosemary</li></ul>
+        </div>
+        <h1 data-i18n="blog.week3.title">BSD week, days five and six</h1>
+        <p class="dek" data-i18n="blog.week3.dek">Rosemary meets OpenBSD's compiler for the first time, and Ginrose's CI builds for ARM64 on real ARM machines.</p>
+
+        <div class="post-body">
+          <p data-i18n="blog.week3.p0">Day five was a survey, not a launch. The goal for OpenBSD this week was never to run a game there, only to find out how far Rosemary is from building on it. Day six went the other way: Ginrose's CI produced its first full set of ARM64 packages.</p>
+          <h2 data-i18n="blog.week3.h0">Rosemary on OpenBSD 8.0</h2>
+          <p data-i18n="blog.week3.p1">It doesn't build yet. The first wall is the compiler itself: Rosemary's darwin crate asks for Rust 1.99, and OpenBSD ships 1.98.1. Skipping that check, about 90 third-party crates compile without a single complaint, so the dependencies are not the problem.</p>
+          <p data-i18n="blog.week3.p2">The build stops at Rosemary's first own crate, starnix, with five errors. All of them are in the generic "other Unix" code, which is where OpenBSD lands because nothing in Rosemary has a path of its own for it: a constant OpenBSD's libc doesn't have (RLIMIT_AS), a symbol missing on that path, a function OpenBSD calls __errno instead of __error, and an old syntax bug no platform had ever reached. All small fixes. What comes after them hasn't been seen yet.</p>
+          <p data-i18n="blog.week3.p3">Then there are OpenBSD's two classic guards. W^X, which forbids memory that is writable and executable at once, doesn't show up outside the macOS code, since Rosemary writes code first and only then flips it to executable. The JIT switching a page between writing and running might still run into it; that is untested. And direct system calls, which OpenBSD restricts, all live in Linux-only code, so on OpenBSD everything already goes through libc.</p>
+          <p data-i18n="blog.week3.p4">Reading the code turned up the bigger jobs. The generic event queue uses eventfd, which only Linux has; OpenBSD should use kqueue like FreeBSD and macOS do. There is no thread-local storage path for OpenBSD. And 74 files have code written specifically for Linux or FreeBSD. The estimate: a medium to large port.</p>
+          <h2 data-i18n="blog.week3.h1">ARM64 in Ginrose's CI</h2>
+          <p data-i18n="blog.week3.p5">ARM64 support is now merged into Ginrose's current code, and the installers accept aarch64 computers. The FreeBSD one stays x86_64 only.</p>
+          <p data-i18n="blog.week3.p6">A full CI run, with publishing turned off, produced all 14 files of a release, and for the first time the aarch64 ones were among them: a tarball, a Debian package (_arm64.deb), an RPM (.aarch64.rpm), a Flatpak (.aarch64.flatpak) and Ginrose's own Rosemary build for aarch64. Everything is compiled on GitHub's ARM machines, with no cross-compiling.</p>
+          <p data-i18n="blog.week3.p7">On an ARM computer, Ginrose will download the Roblox client made for Macs with Apple chips, from mac/arm64 on Roblox's servers, and check its signature like any other. None of this is released yet: it isn't in the main branch or in a release, and nothing has been tested on real ARM hardware.</p>
+          <h2 data-i18n="blog.week3.h2">A Metal recording thread, off by default</h2>
+          <p data-i18n="blog.week3.p8">One more thing from these two days. Ginrose's Rosemary build can now translate Metal on a thread of its own instead of the game's thread, as an option that is off by default. Measured, it costs more per draw than recording directly (0.65 against 0.21 µs) and only wins on compute (0.33 against 1.03 µs), so most games stay the same or get slower. It's there for anyone who wants to compare, in the fork's dev-production pre-release.</p>
+          <p><a href="https://github.com/nunreasonable/rosemary/releases/tag/dev-production" data-i18n="blog.week3.link0">Rosemary dev-production pre-release ↗</a></p>
+          <p class="post-sign">daeese</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>daeese.me</span>
+        <a href="../../" data-i18n="blog.backHome">Back to daeese.me</a>
+      </div>
+    </footer>
+
+    <script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/blog.js?v=20261202-1"></script>
+  </body>
+</html>
