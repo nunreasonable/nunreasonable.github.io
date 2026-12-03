@@ -12,7 +12,7 @@ export const pt = {
 
   "sol_pp.terms_of_service": "Termos de Serviço",
   "sol_pp.privacy_policy": "Política de Privacidade",
-  "sol_pp.last_updated_november_22_2026": "Última atualização: 22 de novembro de 2026",
+  "sol_pp.last_updated_december_3_2026": "Última atualização: 3 de dezembro de 2026",
 
   "sol_pp.the_bot_reads_only_mentions_translate": "O Bot só lê as mensagens que o mencionam e as que você escolhe com o Translate.",
   "sol_pp.it_does_not_request_message_content_translate": "Ele não pede o intent de Message Content do Discord, então o Discord só lhe envia o texto de uma mensagem quando ela menciona o Bot ou quando você a escolhe com o Translate. Todo o resto ele não tem como guardar, pesquisar ou repassar, porque nunca recebe.",
@@ -131,11 +131,17 @@ export const pt = {
   "sol_pp.a_short_lived_signed_cookie":
     "Entre os dois logins, a página mantém um cookie assinado no seu navegador por até dez minutos, para saber que os dois logins vieram do mesmo lugar. Ele não contém senha nem token, e é apagado quando a verificação termina.",
 
-  "sol_pp.13_changes": "13. Alterações",
+  "sol_pp.13_ginrose_forum": "13. O fórum do Ginrose",
+  "sol_pp.forum_sign_in": "O fórum do Ginrose, em apps.daeese.me/ginrose/forum, usa o app do Bot no Discord para o login. O login pede só o seu nome de usuário. O fórum guarda seu ID de usuário do Discord, nome de exibição, nome de usuário e avatar, para os posts mostrarem quem os escreveu. O token do Discord é usado uma vez para ler esses dados e revogado na hora.",
+  "sol_pp.forum_cookie": "Entrar cria um cookie que mantém você conectado por até 30 dias. Ele guarda um valor aleatório; o fórum guarda só uma impressão digital dele, e sair apaga os dois.",
+  "sol_pp.forum_posts": "Tópicos, respostas, edições e denúncias que você envia ficam guardados e, fora as denúncias, aparecem em público. Apagar um post o esconde de todo mundo; o fórum o mantém para a moderação. Também fica um registro das ações de moderação. A idade da sua conta do Discord, que os IDs de usuário do Discord carregam, é conferida para que contas com menos de sete dias possam ler mas não postar.",
+  "sol_pp.forum_review": "Os posts novos são lidos pelo Bot para pegar spam, golpes e abuso: uma lista de palavras bloqueadas e um modelo de linguagem que roda na própria máquina do Bot, não num serviço de IA de fora. Só o veredito e um motivo curto ficam guardados, junto do post. Seu endereço IP é usado na borda da rede para limitar a velocidade dos pedidos e não é guardado.",
+  "sol_pp.forum_storage": "Os dados do fórum ficam guardados na Cloudflare. Para remover sua conta e seus posts de vez, use o contato da seção 15. A aba Atividade do fórum mostra informações públicas de repositórios do GitHub, como mensagens de commit e títulos de issues, como o GitHub as publica.",
+  "sol_pp.13_changes": "14. Alterações",
   "sol_pp.this_policy_may_change_material":
     'Esta política pode mudar. Alterações relevantes serão refletidas aqui com uma nova data de "última atualização".',
 
-  "sol_pp.14_contact": "14. Contato",
+  "sol_pp.14_contact": "15. Contato",
   "sol_pp.questions_about_this_policy_or":
     "Dúvidas sobre esta política, ou pedidos relativos aos seus dados, podem ser levados aos administradores do Bot pelos canais oficiais do servidor do Discord.",
 

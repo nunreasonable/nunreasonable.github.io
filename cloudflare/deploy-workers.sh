@@ -30,6 +30,12 @@
 #   npx wrangler secret put ROBLOX_CLIENT_SECRET    # daeese-roblox-verify
 #   npx wrangler secret put SESSION_KEY             # daeese-roblox-verify
 #   npx wrangler secret put BOT_API_SECRET          # daeese-roblox-verify (= robloxVerify.apiSecret do bot)
+#   npx wrangler secret put FORUM_BOT_SECRET        # daeese-ginrose-forum (= forum.apiSecret do bot)
+#   npx wrangler secret put GITHUB_WEBHOOK_SECRET   # daeese-ginrose-forum (= segredo dos webhooks dos repos)
+#
+# O daeese-ginrose-forum tambem precisa do banco D1 "ginrose-forum" (o id vai
+# no wrangler.toml) e das migracoes: npx wrangler d1 migrations apply
+# ginrose-forum --remote, de dentro da pasta dele, a cada migracao nova.
 #
 # Os do daeese-roblox-verify rodam de dentro de cloudflare/roblox-verify-worker.
 # Sem eles o Worker sobe mesmo assim e responde "Verification is not set up yet":
@@ -52,7 +58,7 @@ WRANGLER_VERSION="${WRANGLER_VERSION:-4.125.0}"
 
 cd "$(dirname "$0")"
 
-WORKERS=(api-proxy-worker site-router-worker fun-oauth-worker roblox-verify-worker)
+WORKERS=(api-proxy-worker site-router-worker ginrose-forum-worker fun-oauth-worker roblox-verify-worker)
 FORCE=0
 if [[ "${1:-}" == "--force" ]]; then
   FORCE=1

@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ginrose Forum</title>
+<meta name="description" content="Questions, bug reports and ideas for Ginrose and Ginrose Studio, the community Roblox launchers for Linux and FreeBSD. Sign in with Discord to post.">
+<meta name="theme-color" content="#0F1012">
+<link rel="icon" href="../assets/icon.png">
+<link rel="canonical" href="https://apps.daeese.me/ginrose/forum/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400..600&amp;display=swap">
+<style>
+:root{
+  --brand:#F2789F;--brand-hover:#F79BB8;--brand-deep:#A3124A;--on-brand:#14121A;
+  --a-bg:#14121A;--a-text:#CFC6D4;--a-strong:#ECE6EE;--a-muted:#A69BAD;--a-line:rgba(236,230,238,.14);--a-line-strong:rgba(236,230,238,.32);
+  --b-bg:#0F1012;--b-raise:#141518;--b-text:#E4E2DE;--b-muted:#A9A6A0;--b-line:#26272B;--b-line-strong:#3A3B40;--b-code-bg:#17181B;--b-code:#F5A6BF;--b-warn-bg:rgba(242,120,159,.07);
+  --ok:#7BC8A4;--ok-bg:rgba(123,200,164,.1);--warn:#E9B26A;--warn-bg:rgba(233,178,106,.1);--bad:#F08A8A;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--b-bg);color:var(--b-text);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-optical-sizing:auto;font-size:16px;line-height:1.55;overflow-wrap:break-word}
+img{max-width:100%;height:auto}
+a{color:var(--brand);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+code,pre,.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-80px;z-index:10;background:var(--a-strong);color:var(--a-bg);padding:8px 14px;border-radius:6px;font-weight:600}
+.skip:focus{top:12px}
+
+/* Header, the same as the rest of Ginrose's site */
+.site-header{background:var(--a-bg);color:var(--a-text)}
+.site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding-block:20px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--a-strong);font-weight:700;font-size:18px;text-decoration:none}
+.site-header nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-left:auto}
+.site-header nav a{color:var(--a-text);font-size:15px;text-decoration:none;padding-block:4px}
+.site-header nav a:hover,.site-header nav a[aria-current]{color:var(--a-strong);text-decoration:underline}
+.languages{display:flex;gap:2px}
+.languages button{font-size:13px;color:var(--a-text);background:transparent;border:1px solid transparent;padding:5px 9px;border-radius:6px;cursor:pointer}
+.languages button[aria-pressed=true]{color:var(--a-strong);border-color:var(--a-line)}
+
+/* Masthead: the manual-page head line, then the title and the account */
+.man-head{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;color:var(--b-muted);padding-block:16px;border-bottom:1px solid var(--b-line)}
+.masthead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;padding-block:clamp(28px,4vw,44px) 22px}
+.masthead h1{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(36px,4.6vw,54px);line-height:1.05;letter-spacing:-.015em}
+.masthead h1 a{color:inherit;text-decoration:none}
+.masthead p{margin:8px 0 0;font-family:"Newsreader",Georgia,serif;font-size:19px;color:var(--b-muted);max-width:52ch}
+.account{display:flex;align-items:center;gap:12px;font-size:15px}
+.account img{width:32px;height:32px;border-radius:50%}
+.account .who{display:flex;flex-direction:column;line-height:1.25}
+.account .who small{color:var(--b-muted);font-size:13px}
+.mod-flag{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--brand);border:1px solid var(--brand);border-radius:3px;padding:0 4px;margin-left:6px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:7px;font-weight:650;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;background:transparent;transition:background-color .15s,border-color .15s;white-space:nowrap}
+.btn-primary{background:var(--brand);color:var(--on-brand)}
+.btn-primary:hover{background:var(--brand-hover)}
+.btn-primary:disabled{opacity:.55;cursor:progress}
+.btn-line{border-color:var(--b-line-strong);color:var(--b-text)}
+.btn-line:hover{border-color:var(--b-text)}
+.btn-quiet{color:var(--b-muted);padding-inline:8px;min-height:32px;font-weight:500;font-size:14px}
+.btn-quiet:hover{color:var(--b-text)}
+.btn-danger{color:var(--bad)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* Tabs */
+.tabs{display:flex;gap:4px;box-shadow:inset 0 -1px var(--b-line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.tabs a{padding:10px 14px;color:var(--b-muted);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.tabs a:hover{color:var(--b-text)}
+.tabs a[aria-current=page]{color:var(--b-text);box-shadow:inset 0 -2px var(--brand)}
+.tabs .count{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--brand);margin-left:4px}
+
+main{padding-block:22px clamp(48px,7vw,80px);min-height:60vh}
+.notice{margin:0 0 20px;padding:12px 16px;border-left:3px solid var(--brand);background:var(--b-warn-bg);font-size:15px;max-width:760px}
+.notice.is-ok{border-color:var(--ok);background:var(--ok-bg)}
+
+/* Filters */
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--b-line-strong);border-radius:7px;overflow:hidden}
+.seg a{padding:6px 12px;font-size:14px;color:var(--b-muted);text-decoration:none;font-weight:600}
+.seg a+a{border-left:1px solid var(--b-line-strong)}
+.seg a[aria-current=true]{background:var(--b-text);color:var(--b-bg)}
+.kinds{display:flex;flex-wrap:wrap;gap:4px}
+.kinds a{font-family:"IBM Plex Mono",monospace;font-size:13px;padding:4px 9px;border-radius:4px;color:var(--b-muted);text-decoration:none;border:1px solid transparent}
+.kinds a:hover{color:var(--b-text)}
+.kinds a[aria-current=true]{color:var(--b-text);border-color:var(--b-line-strong)}
+.search{display:flex;gap:8px;margin-left:auto;flex:1 1 220px;max-width:340px}
+.search input{flex:1;min-width:0}
+input[type=text],input[type=search],select,textarea{background:var(--b-code-bg);border:1px solid var(--b-line-strong);border-radius:6px;padding:8px 10px;font-size:15px}
+textarea{width:100%;min-height:140px;resize:vertical;line-height:1.55;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:0;border-color:transparent}
+
+/* Topic index, read like a mailing-list index */
+.index{list-style:none;margin:0;padding:0;border-top:1px solid var(--b-line)}
+.index li{display:grid;grid-template-columns:96px minmax(0,1fr) 64px 120px;gap:4px 18px;align-items:baseline;padding:14px 4px;border-bottom:1px solid var(--b-line)}
+.index li.is-pinned{background:linear-gradient(90deg,var(--b-warn-bg),transparent 60%)}
+.index .kind{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--b-muted)}
+.index .title{font-size:17px;font-weight:600;line-height:1.35;color:var(--b-text);text-decoration:none}
+.index .title:hover{color:var(--brand)}
+.index .meta{grid-column:2;font-size:13.5px;color:var(--b-muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.index .replies{grid-row:1/span 2;grid-column:3;text-align:right;font-family:"IBM Plex Mono",monospace;font-size:15px;font-variant-numeric:tabular-nums;color:var(--b-text)}
+.index .replies small{display:block;font-size:11px;color:var(--b-muted)}
+.index .last{grid-row:1/span 2;grid-column:4;font-size:13px;color:var(--b-muted);text-align:right;line-height:1.35}
+.chip{font-family:"IBM Plex Mono",monospace;font-size:11.5px;line-height:1.5;padding:0 6px;border-radius:3px;border:1px solid var(--b-line-strong);color:var(--b-muted);white-space:nowrap}
+.chip.s-open{color:var(--brand);border-color:currentColor}
+.chip.s-confirmed{color:var(--warn);border-color:currentColor;background:var(--warn-bg)}
+.chip.s-fixed,.chip.s-answered{color:var(--ok);border-color:currentColor;background:var(--ok-bg)}
+.chip.s-wontfix{text-decoration:line-through}
+.chip.s-hidden{color:var(--bad);border-color:currentColor}
+.empty{padding:40px 4px;color:var(--b-muted);font-family:"Newsreader",Georgia,serif;font-size:19px}
+.pager{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:22px;font-size:14px;color:var(--b-muted)}
+
+/* Topic: each post is a manual section, author in the margin */
+.back{display:inline-block;margin-bottom:14px;font-size:14px}
+.topic-head{padding-bottom:18px;border-bottom:1px solid var(--b-line)}
+.topic-head h2{margin:6px 0 10px;font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(28px,3.4vw,40px);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+.topic-tags{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--b-muted)}
+.mod-bar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:12px;padding:8px 10px;border:1px dashed var(--b-line-strong);border-radius:6px;font-size:13px}
+.mod-bar span{color:var(--brand);font-family:"IBM Plex Mono",monospace;font-size:12px;margin-right:4px}
+.mod-bar select{padding:3px 6px;font-size:13px}
+.posts{list-style:none;margin:0;padding:0}
+.post{display:grid;grid-template-columns:180px minmax(0,1fr);gap:8px 32px;padding-block:22px;border-bottom:1px solid var(--b-line)}
+.post.is-solution{box-shadow:inset 3px 0 0 var(--ok);padding-left:14px}
+.post.is-hidden .prose{opacity:.55}
+.byline{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.3}
+.byline img{width:36px;height:36px;border-radius:50%;flex:none}
+.byline b{display:block;font-weight:650;color:var(--b-text)}
+.byline small,.byline time{display:block;color:var(--b-muted);font-size:12.5px}
+.post-body{min-width:0;max-width:760px}
+.hidden-note{margin:0 0 10px;font-size:13.5px;color:var(--bad);font-family:"IBM Plex Mono",monospace}
+.solution-note{margin:0 0 10px;font-size:13.5px;color:var(--ok);font-family:"IBM Plex Mono",monospace}
+.prose{font-family:"Newsreader",Georgia,serif;font-size:18.5px;line-height:1.6}
+.prose p,.prose ul,.prose blockquote{margin:0 0 14px}
+.prose>:last-child{margin-bottom:0}
+.prose ul{padding-left:1.3em}
+.prose blockquote{padding-left:14px;border-left:2px solid var(--b-line-strong);color:var(--b-muted)}
+.prose code{font-size:.8em;background:var(--b-code-bg);border:1px solid var(--b-line);border-radius:4px;padding:1px 5px;color:var(--b-code)}
+.prose pre{margin:4px 0 16px;padding:14px 16px;background:var(--b-code-bg);border:1px solid var(--b-line);border-radius:6px;overflow-x:auto;color:var(--b-code);font-size:13.5px;line-height:1.7;white-space:pre}
+.prose pre code{all:unset;font:inherit}
+.prose a{overflow-wrap:anywhere}
+.post-actions{display:flex;flex-wrap:wrap;gap:2px 4px;margin-top:10px;margin-left:-8px}
+.inline-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:10px;border:1px solid var(--b-line-strong);border-radius:6px;background:var(--b-raise)}
+.inline-form input[type=text]{flex:1 1 220px}
+
+/* Composer */
+.composer{display:grid;gap:16px;max-width:820px;margin-top:22px}
+.composer h2,.reply h3{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:28px}
+.reply{margin-top:28px;display:grid;gap:12px;max-width:760px;margin-left:212px}
+.field{display:grid;gap:6px}
+.field>label,.field>legend{font-weight:650;font-size:15px;padding:0}
+.field small{color:var(--b-muted);font-size:13.5px}
+fieldset.field{border:0;margin:0;padding:0}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--b-line-strong);border-radius:7px;cursor:pointer;font-size:15px}
+.choices label:has(input:checked){border-color:var(--brand);background:var(--b-warn-bg)}
+.choices input{accent-color:var(--brand)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form-foot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.form-foot .hint{font-size:13.5px;color:var(--b-muted)}
+.error{color:var(--bad);font-size:14.5px;margin:0}
+.gate{padding:22px;border:1px solid var(--b-line-strong);border-radius:8px;max-width:640px;display:grid;gap:12px;justify-items:start}
+.gate p{margin:0;font-family:"Newsreader",Georgia,serif;font-size:18px}
+
+/* Activity: the repos' log */
+.feed-repos{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px}
+.day{margin:22px 0 4px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--b-muted)}
+.feed{list-style:none;margin:0;padding:0;border-top:1px solid var(--b-line)}
+.feed li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 14px;padding:12px 4px;border-bottom:1px solid var(--b-line);align-items:baseline}
+.feed .glyph{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--brand);text-align:center}
+.feed .glyph.release{color:var(--ok)}
+.feed .glyph.star{color:var(--warn)}
+.feed .line{font-size:15.5px;line-height:1.4}
+.feed .line a{color:var(--b-text);text-decoration:none;font-weight:600}
+.feed .line a:hover{color:var(--brand)}
+.feed .sub{grid-column:2/4;font-size:13.5px;color:var(--b-muted);display:flex;flex-wrap:wrap;gap:4px 10px}
+.feed .detail{grid-column:2/4;font-family:"Newsreader",Georgia,serif;font-size:16px;color:var(--b-muted);margin:2px 0 0;max-width:80ch}
+.feed time{font-size:12.5px;color:var(--b-muted);white-space:nowrap}
+.repo-tag{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--b-code)}
+
+/* Moderation */
+.mod-list{list-style:none;margin:0 0 30px;padding:0;border-top:1px solid var(--b-line)}
+.mod-list li{padding:14px 4px;border-bottom:1px solid var(--b-line);display:grid;gap:6px}
+.mod-list blockquote{margin:0;padding-left:12px;border-left:2px solid var(--b-line-strong);font-family:"Newsreader",Georgia,serif;font-size:16.5px;color:var(--b-muted);white-space:pre-wrap;max-height:9em;overflow:auto}
+.mod-list .why{font-size:13.5px;color:var(--warn);font-family:"IBM Plex Mono",monospace}
+main h2.sec{margin:8px 0 12px;font-size:18px;font-weight:650}
+
+.site-footer{background:var(--b-bg);color:var(--b-muted);font-size:14px;border-top:1px solid var(--b-line)}
+.site-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;padding-block:24px 36px}
+.site-footer p{margin:0;max-width:80ch}
+.site-footer a{color:var(--b-text)}
+
+@media (max-width:820px){
+  .index li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .index .kind{grid-column:1}
+  .index .title{grid-column:1}
+  .index .meta{grid-column:1}
+  .index .replies{grid-column:2;grid-row:1/span 3}
+  .index .last{display:none}
+  .post{grid-template-columns:minmax(0,1fr)}
+  .reply{margin-left:0}
+  .grid-2{grid-template-columns:minmax(0,1fr)}
+  .search{max-width:none;margin-left:0}
+}
+@media (max-width:560px){.man-head span:last-child{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="forum.skip">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/icon.png" width="32" height="32" alt="">Ginrose</a>
+    <nav aria-label="Navigation">
+      <a data-i18n="ginrose.downloadNav" href="../#download">Download</a>
+      <a data-i18n="ginrose.docs" href="../#docs">Documentation</a>
+      <a data-i18n="ginrose.troubleNav" href="../troubleshooting/">Common problems</a>
+      <a data-i18n="forum.nav" href="./" aria-current="page">Forum</a>
+      <a data-i18n="ginrose.studio" href="https://apps.daeese.me/ginrose-studio/">Ginrose Studio</a>
+      <a data-i18n="ginrose.source" href="https://github.com/nunreasonable/ginrose">Source code ↗</a>
+    </nav>
+    <div class="languages" data-i18n-switcher></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="man-head"><span>GINROSE-FORUM(7)</span><span data-i18n="forum.manMiddle">Ginrose and Ginrose Studio</span><span>GINROSE-FORUM(7)</span></p>
+  <div class="masthead">
+    <div>
+      <h1><a href="./" data-i18n="forum.title">Forum</a></h1>
+      <p data-i18n="forum.lead">Questions, bug reports and ideas for Ginrose and Ginrose Studio. Anyone can read; sign in with Discord to post.</p>
+    </div>
+    <div class="account" id="account" aria-live="polite"></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Forum sections">
+    <a href="./" data-tab="topics" data-i18n="forum.tabTopics">Topics</a>
+    <a href="?tab=activity" data-tab="activity" data-i18n="forum.tabActivity">Activity on GitHub</a>
+    <a href="?tab=mod" data-tab="mod" hidden><span data-i18n="forum.tabMod">Moderation</span><span class="count" id="mod-count"></span></a>
+  </nav>
+</div>
+
+<main id="main" class="wrap" tabindex="-1">
+  <noscript><p class="notice">The forum needs JavaScript. The source code and issue tracker are on <a href="https://github.com/nunreasonable/ginrose">GitHub</a>.</p></noscript>
+  <div id="view"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p data-i18n="forum.footer">Moderated by Sollarety and the Ginrose maintainers. Signing in shares only your Discord name, @ and avatar with the forum. Ginrose is an independent community launcher, not affiliated with or endorsed by Roblox Corporation.</p>
+    <a href="https://apps.daeese.me/sollarety/privacypolicy/" data-i18n="forum.privacy">Privacy policy</a>
+  </div>
+</footer>
+
+<script>
+"use strict";
+(() => {
+const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+const API = LOCAL ? `http://${location.hostname}:8787/api/forum` : "https://daeese.me/api/forum";
+const MIN_DAYS = 7;
+
+// Texts that change with state live here; the static ones use data-i18n.
+const TEXT = {
+  en: {
+    signIn: "Sign in with Discord", signOut: "Sign out", mod: "mod",
+    kind_discussion: "discussion", kind_question: "question", kind_bug: "bug", kind_idea: "idea",
+    kinds_all: "all", kinds_question: "questions", kinds_bug: "bugs", kinds_idea: "ideas", kinds_discussion: "discussion",
+    cat_all: "All", cat_ginrose: "Ginrose", cat_studio: "Studio",
+    status_open: "open", status_confirmed: "confirmed", status_fixed: "fixed", status_wontfix: "won’t fix", answered: "answered",
+    pinned: "pinned", locked: "locked", hiddenChip: "hidden",
+    search: "Search titles", searchBtn: "Search", newTopic: "New topic",
+    replies: "replies", by: "by {name}", lastBy: "{name}, {time}",
+    empty: "Nothing here yet.", emptySearch: "No topic matches “{q}”.",
+    prev: "Newer", next: "Older", pageOf: "page {page} of {pages}",
+    back: "All topics", loading: "Loading…",
+    started: "started {time}", edited: "edited",
+    hiddenByAuthor: "Deleted by the author.", hiddenByMod: "Hidden by moderation.", hiddenBySollarety: "Hidden by Sollarety: {reason}", hiddenByReports: "Hidden after reports, waiting for a moderator.", hiddenOther: "Hidden by a moderator: {reason}",
+    solution: "Accepted answer",
+    reply: "Reply", edit: "Edit", save: "Save", cancel: "Cancel", del: "Delete", confirmDel: "Delete for good?", report: "Report", reportReason: "What’s wrong with this post?", send: "Send report", reported: "Reported. Thanks.",
+    markSolution: "Mark as answer", unmarkSolution: "Unmark answer",
+    hide: "Hide", restore: "Restore", dismiss: "Dismiss reports", ban: "Ban author", banDays: "Days (0 = forever)", banReason: "Reason", banBtn: "Ban", banned: "Banned.",
+    pin: "Pin", unpin: "Unpin", lock: "Lock", unlock: "Unlock", setStatus: "Bug status", moveTo: "Move to",
+    modTools: "mod",
+    replyTitle: "Reply", replyPh: "Write a reply. Markdown basics work: **bold**, `code`, ``` blocks, - lists, > quotes.", postReply: "Post reply",
+    lockedNote: "This topic is locked.",
+    composerTitle: "New topic", fCategory: "For", fKind: "Kind", fTitle: "Title", fBody: "Details",
+    fBodyHelp: "Markdown basics work: **bold**, `code`, ``` blocks, - lists, > quotes.",
+    fVersion: "Version", fVersionHelp: "From ginrose --version, or the setup window.", fSystem: "System and GPU", fSystemPh: "Fedora 45, NVIDIA RTX 4060", fInstall: "Installed with",
+    fHappened: "What happened", fSteps: "Steps to reproduce", fLogs: "Logs (optional)", fLogsHelp: "From ~/.local/state/ginrose/logs. Remove anything private first.",
+    install_flatpak: "Flatpak", install_native: "Native package", install_script: "install.sh", install_aur: "Arch (AUR)", install_gentoo: "Gentoo overlay", install_freebsd: "FreeBSD", install_other: "Other",
+    publish: "Post topic", publishing: "Posting…", saving: "Saving…",
+    bugVersion: "Version", bugSystem: "System", bugInstall: "Installed with", bugSteps: "Steps to reproduce", bugLogs: "Logs",
+    gateLogin: "Sign in with Discord to post. The forum only sees your Discord name, @ and avatar.",
+    gateYoung: "Your Discord account is less than {days} days old, so you can read but not post yet. This keeps throwaway spam accounts out.",
+    gateBanned: "You can’t post on the forum until {until}.", gateBannedForever: "You can’t post on the forum.", gateReason: "Reason: {reason}",
+    loginCancelled: "Sign-in was cancelled.", loginExpired: "The sign-in took too long or was opened twice. Try again.", loginFailed: "Discord didn’t complete the sign-in. Try again.",
+    feedEmpty: "No activity yet. New commits, releases and issues show up here.",
+    feed_commit: "committed", feed_release: "released", feed_issue_opened: "opened an issue", feed_issue_closed: "closed an issue", feed_issue_reopened: "reopened an issue", feed_comment: "commented on", feed_pr_opened: "opened a pull request", feed_pr_merged: "merged a pull request", feed_pr_closed: "closed a pull request", feed_star: "starred", feed_fork: "forked to",
+    allRepos: "all repos",
+    modReports: "Reported posts", modHidden: "Hidden by moderation", modNone: "Nothing waiting.", modOpen: "Open topic", reportsCount: "{n} reports: {reasons}", hiddenBy: "hidden by {by}{reason}",
+    err_login: "Sign in to do that.", err_young: "Your Discord account is too new to post.", err_banned: "You’re banned from posting.",
+    err_slow: "Slow down a little: wait a few seconds between posts.", err_duplicate: "You already posted this.", err_post_limit: "You’ve posted a lot this hour. Try again later.", err_topic_limit: "You can start 3 topics an hour. Try again later.",
+    err_invite: "Discord invite links aren’t allowed.", err_shortener: "Use the full link instead of a link shortener.", err_links: "Too many links for a new account. Remove some and try again.", err_spam: "That looks like spam.", err_caps: "Please don’t write in all caps.",
+    err_title_length: "The title needs 8 to 120 characters.", err_body_length: "The text needs 10 to 8000 characters.", err_reason_length: "Say in a few words what’s wrong.",
+    err_locked: "This topic is locked.", err_not_found: "That topic doesn’t exist or was removed.", err_forbidden: "You can’t do that.", err_hidden: "Hidden posts can’t be edited.",
+    err_origin: "Open the forum from apps.daeese.me.", err_network: "Couldn’t reach the forum. Check your connection and try again.", err_server: "The forum had a problem. Try again in a moment.", err_bad_request: "Something in the form is missing."
+  },
+  pt: {
+    signIn: "Entrar com o Discord", signOut: "Sair", mod: "mod",
+    kind_discussion: "discussão", kind_question: "pergunta", kind_bug: "bug", kind_idea: "ideia",
+    kinds_all: "tudo", kinds_question: "perguntas", kinds_bug: "bugs", kinds_idea: "ideias", kinds_discussion: "discussão",
+    cat_all: "Tudo", cat_ginrose: "Ginrose", cat_studio: "Studio",
+    status_open: "aberto", status_confirmed: "confirmado", status_fixed: "corrigido", status_wontfix: "não vai mudar", answered: "respondida",
+    pinned: "fixado", locked: "trancado", hiddenChip: "escondido",
+    search: "Buscar nos títulos", searchBtn: "Buscar", newTopic: "Novo tópico",
+    replies: "respostas", by: "por {name}", lastBy: "{name}, {time}",
+    empty: "Nada aqui ainda.", emptySearch: "Nenhum tópico com “{q}”.",
+    prev: "Mais novos", next: "Mais antigos", pageOf: "página {page} de {pages}",
+    back: "Todos os tópicos", loading: "Carregando…",
+    started: "aberto {time}", edited: "editado",
+    hiddenByAuthor: "Apagado pelo autor.", hiddenByMod: "Escondido pela moderação.", hiddenBySollarety: "Escondido pelo Sollarety: {reason}", hiddenByReports: "Escondido após denúncias, esperando um moderador.", hiddenOther: "Escondido por um moderador: {reason}",
+    solution: "Resposta aceita",
+    reply: "Responder", edit: "Editar", save: "Salvar", cancel: "Cancelar", del: "Apagar", confirmDel: "Apagar de vez?", report: "Denunciar", reportReason: "O que há de errado neste post?", send: "Enviar denúncia", reported: "Denunciado. Obrigado.",
+    markSolution: "Marcar como resposta", unmarkSolution: "Desmarcar resposta",
+    hide: "Esconder", restore: "Restaurar", dismiss: "Descartar denúncias", ban: "Banir autor", banDays: "Dias (0 = para sempre)", banReason: "Motivo", banBtn: "Banir", banned: "Banido.",
+    pin: "Fixar", unpin: "Desafixar", lock: "Trancar", unlock: "Destrancar", setStatus: "Status do bug", moveTo: "Mover para",
+    modTools: "mod",
+    replyTitle: "Responder", replyPh: "Escreva uma resposta. Markdown básico funciona: **negrito**, `código`, blocos ```, - listas, > citações.", postReply: "Publicar resposta",
+    lockedNote: "Este tópico está trancado.",
+    composerTitle: "Novo tópico", fCategory: "Para", fKind: "Tipo", fTitle: "Título", fBody: "Detalhes",
+    fBodyHelp: "Markdown básico funciona: **negrito**, `código`, blocos ```, - listas, > citações.",
+    fVersion: "Versão", fVersionHelp: "Do ginrose --version, ou da janela de setup.", fSystem: "Sistema e GPU", fSystemPh: "Fedora 45, NVIDIA RTX 4060", fInstall: "Instalado com",
+    fHappened: "O que aconteceu", fSteps: "Passos para reproduzir", fLogs: "Logs (opcional)", fLogsHelp: "De ~/.local/state/ginrose/logs. Tire antes qualquer coisa privada.",
+    install_flatpak: "Flatpak", install_native: "Pacote nativo", install_script: "install.sh", install_aur: "Arch (AUR)", install_gentoo: "Overlay do Gentoo", install_freebsd: "FreeBSD", install_other: "Outro",
+    publish: "Publicar tópico", publishing: "Publicando…", saving: "Salvando…",
+    bugVersion: "Versão", bugSystem: "Sistema", bugInstall: "Instalado com", bugSteps: "Passos para reproduzir", bugLogs: "Logs",
+    gateLogin: "Entre com o Discord para postar. O fórum só vê seu nome, @ e avatar do Discord.",
+    gateYoung: "Sua conta do Discord tem menos de {days} dias, então você pode ler mas ainda não postar. Isso segura conta descartável de spam.",
+    gateBanned: "Você não pode postar no fórum até {until}.", gateBannedForever: "Você não pode postar no fórum.", gateReason: "Motivo: {reason}",
+    loginCancelled: "O login foi cancelado.", loginExpired: "O login demorou demais ou foi aberto duas vezes. Tente de novo.", loginFailed: "O Discord não concluiu o login. Tente de novo.",
+    feedEmpty: "Nenhuma atividade ainda. Commits, releases e issues novos aparecem aqui.",
+    feed_commit: "fez commit", feed_release: "publicou", feed_issue_opened: "abriu uma issue", feed_issue_closed: "fechou uma issue", feed_issue_reopened: "reabriu uma issue", feed_comment: "comentou em", feed_pr_opened: "abriu um pull request", feed_pr_merged: "fez merge de um pull request", feed_pr_closed: "fechou um pull request", feed_star: "deu estrela em", feed_fork: "fez fork em",
+    allRepos: "todos os repos",
+    modReports: "Posts denunciados", modHidden: "Escondidos pela moderação", modNone: "Nada esperando.", modOpen: "Abrir tópico", reportsCount: "{n} denúncias: {reasons}", hiddenBy: "escondido por {by}{reason}",
+    err_login: "Entre para fazer isso.", err_young: "Sua conta do Discord é nova demais para postar.", err_banned: "Você está banido de postar.",
+    err_slow: "Calma: espere alguns segundos entre um post e outro.", err_duplicate: "Você já postou isso.", err_post_limit: "Você postou bastante nesta hora. Tente mais tarde.", err_topic_limit: "Dá para abrir 3 tópicos por hora. Tente mais tarde.",
+    err_invite: "Links de convite do Discord não são permitidos.", err_shortener: "Use o link completo em vez de encurtador.", err_links: "Links demais para uma conta nova. Tire alguns e tente de novo.", err_spam: "Isso parece spam.", err_caps: "Não escreva tudo em maiúsculas.",
+    err_title_length: "O título precisa de 8 a 120 caracteres.", err_body_length: "O texto precisa de 10 a 8000 caracteres.", err_reason_length: "Diga em poucas palavras o que há de errado.",
+    err_locked: "Este tópico está trancado.", err_not_found: "Esse tópico não existe ou foi removido.", err_forbidden: "Você não pode fazer isso.", err_hidden: "Post escondido não pode ser editado.",
+    err_origin: "Abra o fórum por apps.daeese.me.", err_network: "Não deu para falar com o fórum. Confira a conexão e tente de novo.", err_server: "O fórum teve um problema. Tente de novo daqui a pouco.", err_bad_request: "Falta alguma coisa no formulário."
+  }
+};
+
+const state = { user: null, mod: false, block: "login", bannedUntil: null, banReason: null, flash: null };
+const view = document.getElementById("view");
+
+function lang() { return document.documentElement.lang.startsWith("pt") ? "pt" : "en"; }
+function t(key, vars = {}) {
+  let text = TEXT[lang()][key] ?? TEXT.en[key] ?? key;
+  for (const [k, v] of Object.entries(vars)) text = text.split(`{${k}}`).join(String(v));
+  return text;
+}
+function errText(code) { return TEXT.en[`err_${code}`] ? t(`err_${code}`) : t("err_server"); }
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs || {})) {
+    if (value === null || value === undefined || value === false) continue;
+    if (key === "class") node.className = value;
+    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else if (value === true) node.setAttribute(key, "");
+    else node.setAttribute(key, value);
+  }
+  for (const child of children.flat()) {
+    if (child === null || child === undefined || child === false) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+
+async function api(path, options = {}) {
+  let response;
+  try {
+    response = await fetch(API + path, {
+      credentials: "include",
+      ...options,
+      headers: options.body ? { "Content-Type": "application/json" } : undefined
+    });
+  } catch {
+    throw Object.assign(new Error("network"), { code: "network" });
+  }
+  let data = null;
+  try { data = await response.json(); } catch { /* sem corpo */ }
+  if (!response.ok) throw Object.assign(new Error(data?.error || "server"), { code: data?.error || "server" });
+  return data;
+}
+const send = (path, body) => api(path, { method: "POST", body: JSON.stringify(body || {}) });
+
+// ---------- time and people ----------
+function relTime(ms) {
+  const diff = (ms - Date.now()) / 1000;
+  const units = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]];
+  const rtf = new Intl.RelativeTimeFormat(lang(), { numeric: "auto" });
+  for (const [unit, size] of units) {
+    if (Math.abs(diff) >= size) return rtf.format(Math.round(diff / size), unit);
+  }
+  return rtf.format(0, "minute");
+}
+function timeEl(ms) {
+  const date = new Date(ms);
+  return el("time", { datetime: date.toISOString(), title: date.toLocaleString(lang()) }, relTime(ms));
+}
+function avatarUrl(user) {
+  if (user?.avatar) return `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`;
+  let index = 0;
+  try { index = Number((BigInt(user?.id || "0") >> 22n) % 6n); } catch { /* id ruim */ }
+  return `https://cdn.discordapp.com/embed/avatars/${index}.png`;
+}
+function avatar(user) { return el("img", { src: avatarUrl(user), alt: "", width: 36, height: 36, loading: "lazy", referrerpolicy: "no-referrer" }); }
+
+// ---------- a small, safe Markdown: builds nodes, never HTML ----------
+const INLINE = /(`[^`\n]+`)|(\*\*[^*\n]+\*\*)|(\*[^*\s][^*\n]*\*)|(https?:\/\/[^\s<>()]+[^\s<>().,;:!?'"])/g;
+function inline(text) {
+  const out = [];
+  let last = 0;
+  for (const match of text.matchAll(INLINE)) {
+    if (match.index > last) out.push(text.slice(last, match.index));
+    const [token] = match;
+    if (match[1]) out.push(el("code", {}, token.slice(1, -1)));
+    else if (match[2]) out.push(el("strong", {}, token.slice(2, -2)));
+    else if (match[3]) out.push(el("em", {}, token.slice(1, -1)));
+    else {
+      let ok = false;
+      try { ok = ["http:", "https:"].includes(new URL(token).protocol); } catch { /* nao e URL */ }
+      out.push(ok ? el("a", { href: token, rel: "nofollow ugc noopener noreferrer", target: "_blank" }, token) : token);
+    }
+    last = match.index + token.length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+function lines(list) { return list.flatMap((line, i) => (i ? [el("br"), ...inline(line)] : inline(line))); }
+function renderBody(source) {
+  const root = el("div", { class: "prose" });
+  const rows = source.split("\n");
+  const isList = (l) => /^[-*] /.test(l);
+  const isQuote = (l) => l.startsWith(">");
+  let i = 0;
+  while (i < rows.length) {
+    const row = rows[i];
+    if (row.startsWith("```")) {
+      const code = [];
+      i++;
+      while (i < rows.length && !rows[i].startsWith("```")) code.push(rows[i++]);
+      i++;
+      root.append(el("pre", { tabindex: 0 }, el("code", {}, code.join("\n"))));
+    } else if (!row.trim()) {
+      i++;
+    } else if (isList(row)) {
+      const ul = el("ul");
+      while (i < rows.length && isList(rows[i])) ul.append(el("li", {}, inline(rows[i++].slice(2))));
+      root.append(ul);
+    } else if (isQuote(row)) {
+      const quote = [];
+      while (i < rows.length && isQuote(rows[i])) quote.push(rows[i++].replace(/^> ?/, ""));
+      root.append(el("blockquote", {}, lines(quote)));
+    } else {
+      const para = [];
+      while (i < rows.length && rows[i].trim() && !rows[i].startsWith("```") && !isList(rows[i]) && !isQuote(rows[i])) para.push(rows[i++]);
+      root.append(el("p", {}, lines(para)));
+    }
+  }
+  return root;
+}
+
+// ---------- routing ----------
+function params() { return new URLSearchParams(location.search); }
+function go(search, { replace = false } = {}) {
+  const url = search ? `?${search}` : location.pathname;
+  history[replace ? "replaceState" : "pushState"](null, "", url);
+  render();
+  document.getElementById("main").focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+function link(search, text, attrs = {}) {
+  return el("a", {
+    href: search ? `?${search}` : "./",
+    ...attrs,
+    onclick: (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+      event.preventDefault();
+      go(search);
+    }
+  }, text);
+}
+function query(changes) {
+  const p = params();
+  for (const [key, value] of Object.entries(changes)) {
+    if (value === null || value === "" || value === undefined) p.delete(key); else p.set(key, value);
+  }
+  return p.toString();
+}
+
+// ---------- account ----------
+function loginHref() {
+  const back = location.search.replace(/[^\w=&%.#?-]/g, "").slice(0, 200);
+  return `${API}/auth/login?r=${encodeURIComponent(back || "?")}`;
+}
+function renderAccount() {
+  const box = document.getElementById("account");
+  box.replaceChildren();
+  if (!state.user) {
+    box.append(el("a", { class: "btn btn-line", href: loginHref() }, discordIcon(), t("signIn")));
+    return;
+  }
+  box.append(
+    avatar(state.user),
+    el("span", { class: "who" },
+      el("span", {}, state.user.name, state.mod ? el("span", { class: "mod-flag" }, t("mod")) : null),
+      el("small", {}, `@${state.user.handle}`)),
+    el("button", { class: "btn btn-quiet", type: "button", onclick: async () => {
+      try { await send("/auth/logout"); } catch { /* sai do mesmo jeito */ }
+      Object.assign(state, { user: null, mod: false, block: "login" });
+      renderAccount(); render();
+    } }, t("signOut"))
+  );
+  document.querySelector('[data-tab="mod"]').hidden = !state.mod;
+}
+function discordIcon() {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("fill", "currentColor");
+  path.setAttribute("d", "M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.6 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.78 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42Z");
+  svg.append(path);
+  return svg;
+}
+function gate() {
+  if (!state.block) return null;
+  const box = el("div", { class: "gate" });
+  if (state.block === "login") {
+    box.append(el("p", {}, t("gateLogin")), el("a", { class: "btn btn-primary", href: loginHref() }, discordIcon(), t("signIn")));
+  } else if (state.block === "young") {
+    box.append(el("p", {}, t("gateYoung", { days: MIN_DAYS })));
+  } else if (state.block === "banned") {
+    const forever = !state.bannedUntil;
+    box.append(el("p", {}, forever ? t("gateBannedForever") : t("gateBanned", { until: new Date(state.bannedUntil).toLocaleDateString(lang()) })));
+    if (state.banReason) box.append(el("p", {}, t("gateReason", { reason: state.banReason })));
+  }
+  return box;
+}
+
+// ---------- shared bits ----------
+function chips(topic) {
+  const out = [];
+  if (topic.pinned) out.push(el("span", { class: "chip" }, t("pinned")));
+  if (topic.kind === "bug" && topic.status) out.push(el("span", { class: `chip s-${topic.status}` }, t(`status_${topic.status}`)));
+  if (topic.kind === "question" && topic.solvedPostId) out.push(el("span", { class: "chip s-answered" }, t("answered")));
+  if (topic.locked) out.push(el("span", { class: "chip" }, t("locked")));
+  if (topic.hidden) out.push(el("span", { class: "chip s-hidden" }, t("hiddenChip")));
+  return out;
+}
+function errorLine() { return el("p", { class: "error", role: "alert", hidden: true }); }
+function showError(node, error) { node.textContent = errText(error.code || "server"); node.hidden = false; }
+function setTabs(active) {
+  for (const a of document.querySelectorAll("#tabs a")) {
+    if (a.dataset.tab === active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  }
+}
+function flash() {
+  if (!state.flash) return null;
+  const node = el("p", { class: `notice${state.flash.ok ? " is-ok" : ""}`, role: "status" }, state.flash.text);
+  state.flash = null;
+  return node;
+}
+
+// ---------- topic list ----------
+async function renderList() {
+  setTabs("topics");
+  const p = params();
+  const cat = p.get("cat") || "";
+  const kind = p.get("kind") || "";
+  const q = p.get("q") || "";
+  const page = Number(p.get("page") || 1);
+  document.title = "Ginrose Forum";
+
+  const seg = el("div", { class: "seg", role: "group", "aria-label": t("fCategory") },
+    ["", "ginrose", "studio"].map((c) => link(query({ cat: c, page: null }), t(`cat_${c || "all"}`), { "aria-current": String(c === cat) })));
+  const kinds = el("div", { class: "kinds", role: "group", "aria-label": t("fKind") },
+    ["", "question", "bug", "idea", "discussion"].map((k) => link(query({ kind: k, page: null }), t(`kinds_${k || "all"}`), { "aria-current": String(k === kind) })));
+  const input = el("input", { type: "search", name: "q", value: q, placeholder: t("search"), "aria-label": t("search"), maxlength: 80 });
+  const search = el("form", { class: "search", role: "search", onsubmit: (e) => { e.preventDefault(); go(query({ q: input.value.trim(), page: null })); } },
+    input, el("button", { class: "btn btn-line", type: "submit" }, t("searchBtn")));
+  const newBtn = link(query({ new: "1", t: null, tab: null, page: null, q: null }), t("newTopic"), { class: "btn btn-primary" });
+
+  const list = el("ol", { class: "index", "aria-busy": "true" }, el("li", {}, el("span", { class: "empty" }, t("loading"))));
+  const pager = el("nav", { class: "pager", "aria-label": "Pages" });
+  view.replaceChildren(flash() || "", el("div", { class: "filters" }, seg, kinds, search, newBtn), list, pager);
+
+  try {
+    const data = await api(`/topics?${new URLSearchParams({ cat, kind, q, page })}`);
+    list.replaceChildren();
+    list.removeAttribute("aria-busy");
+    if (!data.topics.length) {
+      list.append(el("li", {}, el("p", { class: "empty" }, q ? t("emptySearch", { q }) : t("empty"))));
+    }
+    for (const topic of data.topics) {
+      list.append(el("li", { class: topic.pinned ? "is-pinned" : "" },
+        el("span", { class: "kind" }, t(`kind_${topic.kind}`)),
+        link(`t=${topic.id}`, topic.title, { class: "title" }),
+        el("span", { class: "replies" }, topic.replies, el("small", {}, t("replies"))),
+        el("span", { class: "last" }, topic.lastAuthor?.name || "", el("br"), timeEl(topic.lastPostAt)),
+        el("span", { class: "meta" },
+          el("span", {}, t(`cat_${topic.category}`)),
+          el("span", {}, t("by", { name: topic.author?.name || "?" })),
+          timeEl(topic.createdAt),
+          chips(topic))
+      ));
+    }
+    if (data.pages > 1) {
+      pager.append(
+        page > 1 ? link(query({ page: page - 1 }), t("prev"), { class: "btn btn-quiet" }) : "",
+        el("span", {}, t("pageOf", { page: data.page, pages: data.pages })),
+        page < data.pages ? link(query({ page: page + 1 }), t("next"), { class: "btn btn-quiet" }) : ""
+      );
+    }
+  } catch (error) {
+    list.replaceChildren(el("li", {}, el("p", { class: "error" }, errText(error.code))));
+  }
+}
+
+// ---------- topic ----------
+async function renderTopic(id) {
+  setTabs("topics");
+  view.replaceChildren(el("p", { class: "empty" }, t("loading")));
+  let data;
+  try {
+    data = await api(`/topics/${id}`);
+  } catch (error) {
+    view.replaceChildren(link("", `← ${t("back")}`, { class: "back" }), el("p", { class: "error" }, errText(error.code)));
+    return;
+  }
+  const { topic } = data;
+  document.title = `${topic.title} · Ginrose Forum`;
+  const refresh = () => renderTopic(id);
+
+  const head = el("div", { class: "topic-head" },
+    el("span", { class: "topic-tags" },
+      el("span", { class: "chip" }, t(`kind_${topic.kind}`)),
+      el("span", {}, t(`cat_${topic.category}`)),
+      chips(topic)),
+    el("h2", {}, topic.title),
+    el("span", { class: "topic-tags" }, t("by", { name: topic.author?.name || "?" }), " · ", t("started", { time: relTime(topic.createdAt) })));
+  if (state.mod) head.append(modBar(topic, refresh));
+
+  const posts = el("ol", { class: "posts" });
+  for (const post of data.posts) posts.append(postItem(post, topic, data, refresh));
+
+  const parts = [link("", `← ${t("back")}`, { class: "back" }), flash() || "", head, posts];
+  if (data.pages > 1) {
+    const page = Number(params().get("page") || 1);
+    parts.push(el("nav", { class: "pager" },
+      page > 1 ? link(`t=${id}&page=${page - 1}`, t("prev"), { class: "btn btn-quiet" }) : "",
+      el("span", {}, t("pageOf", { page: data.page, pages: data.pages })),
+      page < data.pages ? link(`t=${id}&page=${page + 1}`, t("next"), { class: "btn btn-quiet" }) : ""));
+  }
+  parts.push(replyBox(topic, data, refresh));
+  view.replaceChildren(...parts);
+}
+
+function hiddenText(post) {
+  if (post.hiddenBy === "author") return t("hiddenByAuthor");
+  if (post.hiddenBy === "sollarety") return t("hiddenBySollarety", { reason: post.hiddenReason || "-" });
+  if (post.hiddenBy === "reports") return t("hiddenByReports");
+  if (post.hiddenBy === "moderation" || !post.hiddenReason) return t("hiddenByMod");
+  return t("hiddenOther", { reason: post.hiddenReason });
+}
+
+function postItem(post, topic, data, refresh) {
+  const solution = topic.solvedPostId === post.id;
+  const body = el("div", { class: "post-body" });
+  if (post.hidden) body.append(el("p", { class: "hidden-note" }, hiddenText(post)));
+  if (solution) body.append(el("p", { class: "solution-note" }, `✓ ${t("solution")}`));
+  if (post.body !== null) body.append(renderBody(post.body));
+
+  const actions = el("div", { class: "post-actions" });
+  const panel = el("div");
+  const errors = errorLine();
+  const act = (label, handler, extra = "") => el("button", { type: "button", class: `btn btn-quiet ${extra}`, onclick: handler }, label);
+  const run = async (fn) => { try { await fn(); refresh(); } catch (error) { showError(errors, error); } };
+
+  if (post.mine && !post.hidden && state.user && !topic.locked) {
+    actions.append(act(t("edit"), () => {
+      const area = el("textarea", { "aria-label": t("edit"), maxlength: 8000 }, post.body);
+      const title = post.first ? el("input", { type: "text", value: topic.title, maxlength: 120, "aria-label": t("fTitle") }) : null;
+      panel.replaceChildren(el("div", { class: "inline-form" }, title || "", area,
+        el("button", { type: "button", class: "btn btn-primary", onclick: () => run(() => send(`/posts/${post.id}/edit`, title ? { body: area.value, title: title.value } : { body: area.value })) }, t("save")),
+        el("button", { type: "button", class: "btn btn-quiet", onclick: () => panel.replaceChildren() }, t("cancel"))));
+      area.focus();
+    }));
+    const delBtn = act(t("del"), () => {
+      if (delBtn.dataset.armed) return run(() => send(`/posts/${post.id}/delete`));
+      delBtn.dataset.armed = "1";
+      delBtn.textContent = t("confirmDel");
+    }, "btn-danger");
+    actions.append(delBtn);
+  }
+  if (data.canSolve && !post.first && !post.hidden) {
+    actions.append(act(solution ? t("unmarkSolution") : t("markSolution"),
+      () => run(() => send(`/topics/${topic.id}/solve`, { postId: solution ? null : post.id }))));
+  }
+  if (state.user && !post.mine && !post.hidden && !state.block) {
+    actions.append(act(t("report"), () => {
+      const reason = el("input", { type: "text", maxlength: 300, placeholder: t("reportReason"), "aria-label": t("reportReason") });
+      panel.replaceChildren(el("form", { class: "inline-form", onsubmit: async (e) => {
+        e.preventDefault();
+        try { await send(`/posts/${post.id}/report`, { reason: reason.value }); panel.replaceChildren(el("p", { class: "solution-note" }, t("reported"))); }
+        catch (error) { showError(errors, error); }
+      } }, reason, el("button", { class: "btn btn-line", type: "submit" }, t("send")),
+        el("button", { type: "button", class: "btn btn-quiet", onclick: () => panel.replaceChildren() }, t("cancel"))));
+      reason.focus();
+    }));
+  }
+  if (state.mod) {
+    actions.append(post.hidden
+      ? act(t("restore"), () => run(() => send("/mod", { target: "post", id: post.id, action: "restore" })))
+      : act(t("hide"), () => run(() => send("/mod", { target: "post", id: post.id, action: "hide", reason: "moderator" }))));
+    if (post.author && post.author.id !== state.user?.id) {
+      actions.append(act(t("ban"), () => panel.replaceChildren(banForm(post.author, panel, errors))));
+    }
+  }
+
+  body.append(actions, panel, errors);
+  return el("li", { class: `post${solution ? " is-solution" : ""}${post.hidden ? " is-hidden" : ""}`, id: `p${post.id}` },
+    el("div", { class: "byline" }, avatar(post.author),
+      el("div", {}, el("b", {}, post.author?.name || "?"), el("small", {}, `@${post.author?.handle || ""}`), timeEl(post.createdAt),
+        post.editedAt ? el("small", {}, t("edited")) : "")),
+    body);
+}
+
+function banForm(author, panel, errors) {
+  const days = el("input", { type: "text", inputmode: "numeric", value: "7", size: 4, "aria-label": t("banDays") });
+  const reason = el("input", { type: "text", maxlength: 300, placeholder: t("banReason"), "aria-label": t("banReason") });
+  return el("form", { class: "inline-form", onsubmit: async (e) => {
+    e.preventDefault();
+    try {
+      await send("/mod", { target: "user", id: author.id, action: "ban", days: Number(days.value) || 0, reason: reason.value });
+      panel.replaceChildren(el("p", { class: "solution-note" }, `${t("banned")} @${author.handle}`));
+    } catch (error) { showError(errors, error); }
+  } }, el("label", {}, t("banDays"), " ", days), reason, el("button", { class: "btn btn-line btn-danger", type: "submit" }, t("banBtn")),
+    el("button", { type: "button", class: "btn btn-quiet", onclick: () => panel.replaceChildren() }, t("cancel")));
+}
+
+function modBar(topic, refresh) {
+  const errors = errorLine();
+  const run = async (body) => { try { await send("/mod", { target: "topic", id: topic.id, ...body }); refresh(); } catch (error) { showError(errors, error); } };
+  const bar = el("div", { class: "mod-bar" }, el("span", {}, t("modTools")),
+    el("button", { type: "button", class: "btn btn-quiet", onclick: () => run({ action: topic.pinned ? "unpin" : "pin" }) }, topic.pinned ? t("unpin") : t("pin")),
+    el("button", { type: "button", class: "btn btn-quiet", onclick: () => run({ action: topic.locked ? "unlock" : "lock" }) }, topic.locked ? t("unlock") : t("lock")));
+  if (topic.kind === "bug") {
+    const select = el("select", { "aria-label": t("setStatus"), onchange: () => run({ action: "status", status: select.value }) },
+      ["open", "confirmed", "fixed", "wontfix"].map((s) => el("option", { value: s, selected: s === topic.status }, t(`status_${s}`))));
+    bar.append(el("label", {}, `${t("setStatus")} `, select));
+  }
+  const move = el("select", { "aria-label": t("moveTo"), onchange: () => run({ action: "move", category: move.value }) },
+    ["ginrose", "studio"].map((c) => el("option", { value: c, selected: c === topic.category }, t(`cat_${c}`))));
+  bar.append(el("label", {}, `${t("moveTo")} `, move), errors);
+  return bar;
+}
+
+function replyBox(topic, data, refresh) {
+  if (topic.locked && !state.mod) return el("p", { class: "notice" }, t("lockedNote"));
+  const blocked = gate();
+  if (blocked) return el("div", { class: "reply" }, blocked);
+  const area = el("textarea", { id: "reply-body", placeholder: t("replyPh"), maxlength: 8000, required: true });
+  const errors = errorLine();
+  const button = el("button", { class: "btn btn-primary", type: "submit" }, t("postReply"));
+  return el("form", { class: "reply", onsubmit: async (e) => {
+    e.preventDefault();
+    button.disabled = true; button.textContent = t("publishing");
+    try {
+      const { id } = await send(`/topics/${topic.id}/posts`, { body: area.value });
+      await refresh();
+      document.getElementById(`p${id}`)?.scrollIntoView({ block: "center" });
+    } catch (error) {
+      showError(errors, error);
+      button.disabled = false; button.textContent = t("postReply");
+    }
+  } }, el("h3", {}, el("label", { for: "reply-body" }, t("replyTitle"))), area, errors, el("div", { class: "form-foot" }, button));
+}
+
+// ---------- new topic ----------
+function renderComposer() {
+  setTabs("topics");
+  document.title = `${t("composerTitle")} · Ginrose Forum`;
+  const blocked = gate();
+  if (blocked) {
+    view.replaceChildren(link("", `← ${t("back")}`, { class: "back" }), el("h2", { class: "sec" }, t("composerTitle")), blocked);
+    return;
+  }
+  const choice = (name, value, label, checked) => el("label", {}, el("input", { type: "radio", name, value, checked }), label);
+  const cat = el("div", { class: "choices" }, ["ginrose", "studio"].map((c, i) => choice("category", c, t(`cat_${c}`), i === 0)));
+  const kinds = el("div", { class: "choices" }, ["question", "bug", "idea", "discussion"].map((k, i) => choice("kind", k, t(`kind_${k}`), i === 0)));
+  const title = el("input", { type: "text", id: "f-title", maxlength: 120, minlength: 8, required: true });
+  const body = el("textarea", { id: "f-body", maxlength: 8000 });
+  const version = el("input", { type: "text", id: "f-version", maxlength: 40, placeholder: "26.0.6.0" });
+  const system = el("input", { type: "text", id: "f-system", maxlength: 120, placeholder: t("fSystemPh") });
+  const install = el("select", { id: "f-install" }, ["flatpak", "native", "script", "aur", "gentoo", "freebsd", "other"].map((k) => el("option", { value: k }, t(`install_${k}`))));
+  const steps = el("textarea", { id: "f-steps", maxlength: 3000 });
+  const logs = el("textarea", { id: "f-logs", maxlength: 4000 });
+  const bodyLabel = el("label", { for: "f-body" }, t("fBody"));
+  const bugFields = el("div", { class: "composer", hidden: true, style: "margin-top:0" },
+    el("div", { class: "grid-2" },
+      el("div", { class: "field" }, el("label", { for: "f-version" }, t("fVersion")), version, el("small", {}, t("fVersionHelp"))),
+      el("div", { class: "field" }, el("label", { for: "f-install" }, t("fInstall")), install)),
+    el("div", { class: "field" }, el("label", { for: "f-system" }, t("fSystem")), system));
+  const bugAfter = el("div", { class: "composer", hidden: true, style: "margin-top:0" },
+    el("div", { class: "field" }, el("label", { for: "f-steps" }, t("fSteps")), steps),
+    el("div", { class: "field" }, el("label", { for: "f-logs" }, t("fLogs")), logs, el("small", {}, t("fLogsHelp"))));
+  const errors = errorLine();
+  const button = el("button", { class: "btn btn-primary", type: "submit" }, t("publish"));
+
+  const form = el("form", { class: "composer", onsubmit: async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const kind = data.get("kind");
+    let text = body.value.trim();
+    if (kind === "bug") {
+      const head = [
+        version.value.trim() && `**${t("bugVersion")}:** ${version.value.trim()}`,
+        system.value.trim() && `**${t("bugSystem")}:** ${system.value.trim()}`,
+        `**${t("bugInstall")}:** ${t(`install_${install.value}`)}`
+      ].filter(Boolean).join("\n");
+      text = [head, text,
+        steps.value.trim() && `**${t("bugSteps")}**\n${steps.value.trim()}`,
+        logs.value.trim() && `**${t("bugLogs")}**\n\`\`\`\n${logs.value.trim().replace(/```/g, "'''")}\n\`\`\``
+      ].filter(Boolean).join("\n\n");
+    }
+    button.disabled = true; button.textContent = t("publishing");
+    try {
+      const { id } = await send("/topics", { category: data.get("category"), kind, title: title.value, body: text });
+      go(`t=${id}`);
+    } catch (error) {
+      showError(errors, error);
+      button.disabled = false; button.textContent = t("publish");
+    }
+  } },
+    el("h2", {}, t("composerTitle")),
+    el("fieldset", { class: "field" }, el("legend", {}, t("fCategory")), cat),
+    el("fieldset", { class: "field" }, el("legend", {}, t("fKind")), kinds),
+    el("div", { class: "field" }, el("label", { for: "f-title" }, t("fTitle")), title),
+    bugFields,
+    el("div", { class: "field" }, bodyLabel, body, el("small", {}, t("fBodyHelp"))),
+    bugAfter,
+    errors,
+    el("div", { class: "form-foot" }, button, link("", t("cancel"), { class: "btn btn-quiet" })));
+
+  form.addEventListener("change", (e) => {
+    if (e.target.name !== "kind") return;
+    const bug = e.target.value === "bug";
+    bugFields.hidden = bugAfter.hidden = !bug;
+    bodyLabel.textContent = bug ? t("fHappened") : t("fBody");
+  });
+  view.replaceChildren(link("", `← ${t("back")}`, { class: "back" }), form);
+  title.focus();
+}
+
+// ---------- activity ----------
+const GLYPH = { commit: "◆", release: "▲", star: "★", fork: "⑂", comment: "❝" };
+async function renderActivity() {
+  setTabs("activity");
+  document.title = `${document.querySelector('[data-tab="activity"]').textContent} · Ginrose Forum`;
+  const repo = params().get("repo") || "";
+  const holder = el("div", {}, el("p", { class: "empty" }, t("loading")));
+  view.replaceChildren(holder);
+  try {
+    const data = await api(`/activity${repo ? `?repo=${encodeURIComponent(repo)}` : ""}`);
+    const repos = el("div", { class: "kinds feed-repos" },
+      link(query({ repo: null }), t("allRepos"), { "aria-current": String(!repo) }),
+      data.repos.map((r) => link(query({ repo: r }), r.split("/")[1], { "aria-current": String(r === repo) })));
+    if (!data.items.length) {
+      holder.replaceChildren(repos, el("p", { class: "empty" }, t("feedEmpty")));
+      return;
+    }
+    const parts = [repos];
+    let day = "";
+    let list = null;
+    for (const item of data.items) {
+      const label = new Date(item.at).toLocaleDateString(lang(), { weekday: "long", day: "numeric", month: "long" });
+      if (label !== day) {
+        day = label;
+        list = el("ol", { class: "feed" });
+        parts.push(el("h2", { class: "day" }, label), list);
+      }
+      const base = item.kind.replace(/_.*/, "");
+      list.append(el("li", {},
+        el("span", { class: `glyph ${base}`, "aria-hidden": "true" }, GLYPH[base] || "●"),
+        el("span", { class: "line" }, el("a", { href: item.url, rel: "noopener", target: "_blank" }, item.title)),
+        timeEl(item.at),
+        el("span", { class: "sub" },
+          el("span", {}, item.actor, " ", t(`feed_${item.kind}`)),
+          el("span", { class: "repo-tag" }, item.repo.split("/")[1]),
+          item.ref ? el("span", { class: "repo-tag" }, item.ref) : ""),
+        item.detail ? el("p", { class: "detail" }, item.detail) : ""));
+    }
+    holder.replaceChildren(...parts);
+  } catch (error) {
+    holder.replaceChildren(el("p", { class: "error" }, errText(error.code)));
+  }
+}
+
+// ---------- moderation ----------
+async function renderMod() {
+  setTabs("mod");
+  if (!state.mod) { go("", { replace: true }); return; }
+  document.title = `${document.querySelector('[data-tab="mod"] span').textContent} · Ginrose Forum`;
+  const holder = el("div", {}, el("p", { class: "empty" }, t("loading")));
+  view.replaceChildren(holder);
+  const refresh = () => renderMod();
+  try {
+    const data = await api("/mod/queue");
+    document.getElementById("mod-count").textContent = data.reports.length || "";
+    const item = (entry, why, buttons) => {
+      const errors = errorLine();
+      const panel = el("div");
+      return el("li", {},
+        el("span", { class: "topic-tags" }, link(`t=${entry.topicId}`, entry.title), " · ", entry.author?.name || "?", ` @${entry.author?.handle || ""}`),
+        el("span", { class: "why" }, why),
+        el("blockquote", {}, entry.body),
+        el("div", { class: "post-actions" }, buttons(errors, panel)),
+        panel, errors);
+    };
+    const act = (label, body, errors) => el("button", { type: "button", class: "btn btn-quiet", onclick: async () => {
+      try { await send("/mod", body); refresh(); } catch (error) { showError(errors, error); }
+    } }, label);
+    const reports = el("ol", { class: "mod-list" }, data.reports.length ? data.reports.map((r) => item(r, t("reportsCount", { n: r.count, reasons: r.reasons }), (errors, panel) => [
+      r.hidden ? act(t("restore"), { target: "post", id: r.postId, action: "restore" }, errors) : act(t("hide"), { target: "post", id: r.postId, action: "hide", reason: "reports" }, errors),
+      act(t("dismiss"), { target: "post", id: r.postId, action: "dismiss" }, errors),
+      el("button", { type: "button", class: "btn btn-quiet", onclick: () => panel.replaceChildren(banForm(r.author, panel, errors)) }, t("ban"))
+    ])) : el("li", {}, el("span", { class: "empty" }, t("modNone"))));
+    const hidden = el("ol", { class: "mod-list" }, data.hidden.length ? data.hidden.map((h) => item(h, t("hiddenBy", { by: h.hiddenBy, reason: h.reason ? `: ${h.reason}` : "" }), (errors, panel) => [
+      act(t("restore"), { target: "post", id: h.postId, action: "restore" }, errors),
+      el("button", { type: "button", class: "btn btn-quiet", onclick: () => panel.replaceChildren(banForm(h.author, panel, errors)) }, t("ban"))
+    ])) : el("li", {}, el("span", { class: "empty" }, t("modNone"))));
+    holder.replaceChildren(el("h2", { class: "sec" }, t("modReports")), reports, el("h2", { class: "sec" }, t("modHidden")), hidden);
+  } catch (error) {
+    holder.replaceChildren(el("p", { class: "error" }, errText(error.code)));
+  }
+}
+
+// ---------- start ----------
+function render() {
+  const p = params();
+  if (p.get("t")) return renderTopic(Number.parseInt(p.get("t"), 10) || 0);
+  if (p.get("new")) return renderComposer();
+  if (p.get("tab") === "activity") return renderActivity();
+  if (p.get("tab") === "mod") return renderMod();
+  return renderList();
+}
+
+async function start() {
+  const p = params();
+  const login = p.get("login");
+  if (login) {
+    state.flash = { text: t({ cancelled: "loginCancelled", expired: "loginExpired" }[login] || "loginFailed") };
+    p.delete("login");
+    history.replaceState(null, "", p.toString() ? `?${p}` : location.pathname);
+  }
+  try {
+    Object.assign(state, await api("/me"));
+  } catch { /* le sem conta */ }
+  renderAccount();
+  render();
+  if (state.mod) {
+    api("/mod/queue").then((d) => { document.getElementById("mod-count").textContent = d.reports.length || ""; }).catch(() => {});
+  }
+}
+
+for (const tab of document.querySelectorAll("#tabs a")) {
+  tab.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
+    go(tab.getAttribute("href").replace(/^\??/, "").replace(/^\.\/$/, ""));
+  });
+}
+window.addEventListener("popstate", render);
+document.addEventListener("i18n:change", () => { renderAccount(); render(); });
+start();
+})();
+</script>
+<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/forum.js?v=20261203-1"></script>
+</body>
+</html>

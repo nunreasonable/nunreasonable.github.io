@@ -57,6 +57,12 @@ code,pre,.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,
 .btn-primary:hover{background:var(--brand-hover)}
 .btn-line{border:1px solid var(--a-line-strong);color:var(--a-strong)}
 .btn-line:hover{border-color:var(--a-strong)}
+.fp-badge{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:7px 18px 7px 14px;border:1.5px solid var(--brand);border-radius:10px;background:var(--a-bg);color:var(--a-strong);text-decoration:none;line-height:1;transition:background-color .15s}
+.fp-badge:hover{background:var(--glow)}
+.fp-logo{flex:none}
+.fp-text{display:flex;flex-direction:column;gap:3px}
+.fp-small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--a-muted)}
+.fp-big{font-size:21px;font-weight:700;letter-spacing:-.01em}
 .text-link{color:var(--a-text);font-size:15px}
 .stage{position:relative;margin:0;padding-bottom:20%}
 .stage::before{content:"";position:absolute;inset:-10% 0 0 4%;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
@@ -214,6 +220,7 @@ pre code{font:inherit}
       <a data-i18n="ginrose.releasesNav" href="#releases">Releases</a>
       <a data-i18n="ginrose.docs" href="#docs">Documentation</a>
       <a data-i18n="ginrose.troubleNav" href="troubleshooting/">Common problems</a>
+      <a data-i18n="ginrose.forumNav" href="forum/">Forum</a>
       <a data-i18n="ginrose.studio" href="https://apps.daeese.me/ginrose-studio/">Ginrose Studio</a>
       <a data-i18n="ginrose.source" href="https://github.com/nunreasonable/ginrose">Source code ↗</a>
     </nav>
@@ -242,6 +249,7 @@ pre code{font:inherit}
             <a class="btn btn-line" data-for="windows macos android ios" hidden data-i18n="ginrose.heroNoBuild" href="#download">No builds for your system</a>
             <a class="btn btn-line" data-i18n="ginrose.readDocs" href="#docs">Read the docs</a>
             <a class="text-link" data-i18n="ginrose.devDownload" href="#dev-build">Dev build</a>
+            <a class="fp-badge" href="https://flatpark.org/apps/me.daeese.apps.ginrose/" data-i18n-attr="aria-label:ginrose.flatpakBadgeLabel" aria-label="Get it on FlatPark"><svg class="fp-logo" viewBox="6 6 52 52" width="32" height="32" aria-hidden="true" focusable="false"><defs><linearGradient id="fp-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a90e8"/><stop offset="1" stop-color="#1c71d8"/></linearGradient></defs><rect x="6" y="6" width="52" height="52" rx="14" fill="url(#fp-g)"/><path d="M32 15 46.7 23.5V40.5L32 49 17.3 40.5V23.5Z" fill="#fff"/><rect x="25.5" y="25.5" width="13" height="13" rx="3" fill="#2f7fe0"/></svg><span class="fp-text"><span class="fp-small" data-i18n="ginrose.flatpakBadgeSmall">Get it on</span><span class="fp-big">FlatPark</span></span></a>
           </div>
         </div>
         <figure class="stage">
@@ -560,6 +568,6 @@ ginrose rosemary rosemary-ginrose-x86_64</code></pre>
   }
 })();
 </script>
-<script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261130-1"></script>
+<script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261203-1"></script>
 </body>
 </html>

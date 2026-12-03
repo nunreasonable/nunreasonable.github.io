@@ -1,0 +1,59 @@
+# Forum do Ginrose e do Ginrose Studio: a API em daeese.me/api/forum/*.
+#
+# A pagina mora em apps.daeese.me/ginrose/forum/ (GitHub Pages) e chama esta
+# API com credentials: "include". apps.daeese.me e daeese.me sao o mesmo site,
+# entao o cookie SameSite=Lax da sessao vai junto.
+#
+# A rota fica embaixo de /api/ de proposito: a regra daeese-post-scope do WAF
+# so deixa POST passar em daeese.me/api/*, e o rate limit da zona ja cobre o
+# prefixo. daeese.me/api/forum/* e mais especifica que a daeese.me/api/* do
+# daese-api-proxy, entao ganha dela.
+#
+# Segredos (uma vez, de dentro desta pasta):
+#   npx wrangler secret put FORUM_BOT_SECRET        # = forum.apiSecret do Sollarety
+#   npx wrangler secret put GITHUB_WEBHOOK_SECRET   # o segredo dos webhooks dos repos
+
+name = "daeese-ginrose-forum"
+main = "src/worker.js"
+compatibility_date = "2026-08-20"
+workers_dev = false
+
+[vars]
+DISCORD_CLIENT_ID = "1403153848507301939"
+# O login volta pelo daeese-fun-oauth, cujo redirect ja esta cadastrado no app
+# do Sollarety; ele chama o ForumAuth daqui por service binding.
+DISCORD_REDIRECT_URI = "https://daeese.me/oauth/fun/callback"
+FORUM_URL = "https://apps.daeese.me/ginrose/forum/"
+ALLOWED_ORIGINS = "https://apps.daeese.me"
+# Quem modera pelo site e pelo /forum do Sollarety. Ids do Discord, por virgula.
+MOD_IDS = "1402344358199689348,1402027244645519371"
+# Conta do Discord mais nova que isto nao posta (conta descartavel de spam).
+MIN_ACCOUNT_DAYS = "7"
+# Repos que entram na aba Activity, e de quais branches os commits contam.
+# O fork do Rosemary so pela dev_production: a main dele espelha o upstream.
+GITHUB_REPOS = '{"nunreasonable/ginrose":["main"],"nunreasonable/rosemary":["dev_production"]}'
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ginrose-forum"
+database_id = "aaebf04f-2617-49d0-8c43-0504676e43f1"
+migrations_dir = "migrations"
+
+# Leitura: por IP. Escrita: por conta, alem do IP.
+[[ratelimits]]
+name = "READ_LIMITER"
+namespace_id = "1004"
+  [ratelimits.simple]
+  limit = 120
+  period = 60
+
+[[ratelimits]]
+name = "WRITE_LIMITER"
+namespace_id = "1005"
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
+[[routes]]
+pattern = "daeese.me/api/forum/*"
+zone_name = "daeese.me"

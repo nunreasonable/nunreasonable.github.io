@@ -2,6 +2,7 @@
 //
 // Existe por um motivo so: trocar o `code` do OAuth2 pelo access token exige o
 // client secret, e segredo nao pode morar numa pagina estatica do GitHub Pages.
+// Tambem fecha o login do forum do Ginrose (state "gf.", ver forumLogin).
 // Tudo o mais - montar a URL de autorizacao, desenhar a lista, mandar o usuario
 // para o Discord - a propria pagina faz sozinha.
 //
@@ -146,6 +147,67 @@ function packGuilds(guilds) {
 		}));
 }
 
+// Login do forum do Ginrose (ver o wrangler.toml). So o state com este prefixo
+// vem do forum; o resto continua sendo o convite.
+const FORUM_STATE_PREFIX = "gf.";
+const FORUM_URL = "https://apps.daeese.me/ginrose/forum/";
+
+async function revoke(env, accessToken) {
+	await fetch(`${DISCORD_API}/oauth2/token/revoke`, {
+		method: "POST",
+		headers: { "Content-Type": "application/x-www-form-urlencoded" },
+		body: new URLSearchParams({
+			client_id: env.DISCORD_CLIENT_ID,
+			client_secret: env.DISCORD_CLIENT_SECRET,
+			token: accessToken
+		})
+	});
+}
+
+async function forumLogin(request, env, code, state) {
+	const failed = () => redirectTo(`${FORUM_URL}?login=failed`);
+	if (!env.FORUM) {
+		return failed();
+	}
+
+	let user;
+	try {
+		const accessToken = await exchangeCode(env, code);
+		try {
+			user = await fetchAsUser(accessToken, "/users/@me");
+		} finally {
+			// O forum so precisa saber quem e; o token nao sobrevive a isto.
+			await revoke(env, accessToken).catch(() => {});
+		}
+	} catch {
+		return failed();
+	}
+
+	try {
+		const result = await env.FORUM.completeLogin({
+			cookieHeader: request.headers.get("Cookie") || "",
+			state,
+			user: {
+				id: String(user.id || ""),
+				username: String(user.username || ""),
+				global_name: user.global_name ? String(user.global_name) : null,
+				avatar: user.avatar ? String(user.avatar) : null
+			}
+		});
+		const headers = new Headers({
+			Location: result.location.startsWith(FORUM_URL) ? result.location : FORUM_URL,
+			"Cache-Control": "no-store",
+			"Referrer-Policy": "no-referrer"
+		});
+		for (const value of result.cookies || []) {
+			headers.append("Set-Cookie", value);
+		}
+		return new Response(null, { status: 302, headers });
+	} catch {
+		return failed();
+	}
+}
+
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
@@ -174,8 +236,14 @@ export default {
 			return new Response("Bad request", { status: 400 });
 		}
 
+		// O forum tem pagina propria para o resultado; o resto e o convite.
+		const forum = state.startsWith(FORUM_STATE_PREFIX);
+		const fail = (error) => forum
+			? redirectTo(`${FORUM_URL}?login=${error === ERR_DENIED ? "cancelled" : "failed"}`)
+			: failTo(returnUrl, error, state);
+
 		if (!code) {
-			return failTo(returnUrl, ERR_DENIED, state);
+			return fail(ERR_DENIED);
 		}
 
 		// Todo code, ate lixo, custa uma chamada ao token endpoint do Discord - e
@@ -184,12 +252,16 @@ export default {
 		if (env.OAUTH_LIMITER) {
 			const { success } = await env.OAUTH_LIMITER.limit({ key: limiterKey(request) });
 			if (!success) {
-				return failTo(returnUrl, ERR_BUSY, state);
+				return fail(ERR_BUSY);
 			}
 		}
 
 		if (!env.DISCORD_CLIENT_ID || !env.DISCORD_CLIENT_SECRET) {
-			return failTo(returnUrl, ERR_CONFIG, state);
+			return fail(ERR_CONFIG);
+		}
+
+		if (forum) {
+			return forumLogin(request, env, code, state);
 		}
 
 		try {

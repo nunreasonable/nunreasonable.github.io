@@ -39,3 +39,12 @@ namespace_id = "1002"
   [ratelimits.simple]
   limit = 10
   period = 60
+
+# Login do forum do Ginrose: o redirect deste Worker ja esta cadastrado no app
+# do Sollarety, entao o forum usa o mesmo. Quando o state comeca com "gf.", este
+# Worker troca o code e entrega a pessoa ao ForumAuth do daeese-ginrose-forum,
+# que cria a sessao. RPC por service binding: nao ha rota HTTP para isso.
+[[services]]
+binding = "FORUM"
+service = "daeese-ginrose-forum"
+entrypoint = "ForumAuth"
