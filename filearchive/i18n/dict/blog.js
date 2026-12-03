@@ -114,5 +114,20 @@ export const pt = {
   "blog.week3.h2": "Uma thread de gravação do Metal, desligada por padrão",
   "blog.week3.p8": "Mais uma coisa desses dois dias. O Rosemary do Ginrose agora pode traduzir o Metal numa thread própria em vez da thread do jogo, como uma opção desligada por padrão. Medido, ela custa mais por draw do que gravar direto (0,65 contra 0,21 µs) e só ganha em compute (0,33 contra 1,03 µs), então a maioria dos jogos fica igual ou mais lenta. Ela está lá para quem quiser comparar, na pre-release dev-production do fork.",
   "blog.week3.link0": "Pre-release dev-production do Rosemary ↗",
-  "blog.tag.rosemary": "Rosemary"
+  "blog.tag.rosemary": "Rosemary",
+  "blog.week4.date": "3 de dezembro de 2026",
+  "blog.week4.title": "Semana BSD, sétimo dia",
+  "blog.week4.dek": "Por que o niri perdia eventos no FreeBSD: um descritor de arquivo que ficava no loop de eventos depois de fechado.",
+  "blog.week4.excerpt": "A causa dos erros AlreadyExists do niri no FreeBSD, uma correção que já está no calloop e por que o OpenBSD nunca teve o bug.",
+  "blog.week4.p0": "No quarto dia, o niri 26.04 no FreeBSD começou a falhar com erros AlreadyExists no loop de eventos. Derrubou a sessão uma vez, quebrou o niri msg e perdia cliques. Hoje a causa apareceu.",
+  "blog.week4.h0": "Um descritor fechado que continuava registrado",
+  "blog.week4.p1": "O niri usa o calloop no loop de eventos, e no FreeBSD o calloop vigia os descritores de arquivo pelo kqueue. No calloop 0.14.4, quando uma fonte async é descartada, o descritor dela fica no conjunto do kqueue. O sistema então dá o mesmo número ao próximo arquivo aberto, e registrar esse falha porque o número já está lá.",
+  "blog.week4.p2": "Esse único bug explica os três sintomas: o panic nas transactions do niri, as chamadas do niri msg que falhavam e os cliques que sumiam.",
+  "blog.week4.h1": "Já corrigido no upstream",
+  "blog.week4.p3": "A correção já está na branch principal do calloop, no pull request \"Unregister fds in kill\", mas ainda não saiu numa release, e o niri 26.04 continua no calloop 0.14.4.",
+  "blog.week4.p4": "Para conferir, 100 chamadas de niri msg version rodaram no Xvfb. Com o niri de fábrica, 1 funcionou e 99 falharam. Com o niri 26.04 compilado com o calloop corrigido, as 100 funcionaram. A máquina de teste do FreeBSD agora roda essa build, com os patches do próprio port do FreeBSD e com as transactions ligadas de novo.",
+  "blog.week4.h2": "Por que o OpenBSD estava bem",
+  "blog.week4.p5": "O port do niri no OpenBSD já corrige o backend kqueue do polling, a biblioteca que o calloop usa por baixo. O mesmo teste de 100 chamadas com o pacote de fábrica do OpenBSD deu 100 de 100.",
+  "blog.week4.link0": "Pull request #245 do calloop ↗",
+  "blog.tag.niri": "niri"
 };

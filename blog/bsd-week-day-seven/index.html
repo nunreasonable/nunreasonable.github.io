@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BSD week, day seven · daeese</title>
+    <meta name="description" content="Why niri lost its events on FreeBSD: a file descriptor that stayed in the event loop after it closed." />
+    <link rel="canonical" href="https://daeese.me/blog/bsd-week-day-seven/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="daeese.me" />
+    <meta property="og:title" content="BSD week, day seven · daeese" />
+    <meta property="og:description" content="Why niri lost its events on FreeBSD: a file descriptor that stayed in the event loop after it closed." />
+    <meta property="og:url" content="https://daeese.me/blog/bsd-week-day-seven/" />
+    <meta property="og:image" content="https://daeese.me/filearchive/og-banner.png?v=5" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ff2d62" />
+    <link rel="icon" type="image/svg+xml" href="../../filearchive/brand/favicon.svg?v=20261015" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../filearchive/favicon-180.png?v=20261015" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../filearchive/i18n/i18n.css" />
+    <link rel="stylesheet" href="../blog.css?v=20261129-4" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-brand" href="../../">daeese<span>.</span></a>
+      <div class="nav-end">
+        <nav class="nav-links" aria-label="Sections" data-i18n-attr="aria-label:blog.nav.label">
+          <a href="../../#work" data-i18n="blog.nav.work">Work</a>
+          <a href="../" data-i18n="blog.nav.blog">Blog</a>
+        </nav>
+        <div data-i18n-switcher></div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <article class="post">
+        <a class="post-back" href="../" data-i18n="blog.allPosts">← All posts</a>
+        <div class="meta">
+          <time datetime="2026-12-03" data-i18n="blog.week4.date">December 3, 2026</time>
+          <ul class="tags"><li data-i18n="blog.tag.freebsd">FreeBSD</li><li data-i18n="blog.tag.openbsd">OpenBSD</li><li data-i18n="blog.tag.niri">niri</li></ul>
+        </div>
+        <h1 data-i18n="blog.week4.title">BSD week, day seven</h1>
+        <p class="dek" data-i18n="blog.week4.dek">Why niri lost its events on FreeBSD: a file descriptor that stayed in the event loop after it closed.</p>
+
+        <div class="post-body">
+          <p data-i18n="blog.week4.p0">On day four, niri 26.04 on FreeBSD started to fail with AlreadyExists errors in its event loop. It took the session down once, broke niri msg and lost clicks. Today the cause turned up.</p>
+          <h2 data-i18n="blog.week4.h0">A closed descriptor that stayed registered</h2>
+          <p data-i18n="blog.week4.p1">niri uses calloop for its event loop, and on FreeBSD calloop watches file descriptors through kqueue. In calloop 0.14.4, when an async source is dropped, its descriptor stays in the kqueue set. The system then gives the same number to the next file that opens, and registering that one fails because the number is already there.</p>
+          <p data-i18n="blog.week4.p2">That single bug explains all three symptoms: the panic in niri's transactions, the failing niri msg calls and the clicks that went missing.</p>
+          <h2 data-i18n="blog.week4.h1">Already fixed upstream</h2>
+          <p data-i18n="blog.week4.p3">The fix is merged in calloop's main branch, in the pull request "Unregister fds in kill", but it isn't in a release yet, and niri 26.04 still uses calloop 0.14.4.</p>
+          <p data-i18n="blog.week4.p4">To check it, 100 niri msg version calls ran under Xvfb. With the stock niri, 1 worked and 99 failed. With niri 26.04 built against the patched calloop, all 100 worked. The FreeBSD test machine now runs that build, with the FreeBSD port's own patches and with transactions turned back on.</p>
+          <h2 data-i18n="blog.week4.h2">Why OpenBSD was fine</h2>
+          <p data-i18n="blog.week4.p5">OpenBSD's niri port already patches the kqueue backend of polling, the library calloop uses under it. The same 100-call test with the stock OpenBSD package gave 100 out of 100.</p>
+          <p><a href="https://github.com/Smithay/calloop/pull/245" data-i18n="blog.week4.link0">calloop pull request #245 ↗</a></p>
+          <p class="post-sign">daeese</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>daeese.me</span>
+        <a href="../../" data-i18n="blog.backHome">Back to daeese.me</a>
+      </div>
+    </footer>
+
+    <script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/blog.js?v=20261203-1"></script>
+  </body>
+</html>
