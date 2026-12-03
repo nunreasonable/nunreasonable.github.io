@@ -203,7 +203,8 @@ function buildAppsSitemap() {
     "https://apps.daeese.me/sollarety/",
     "https://apps.daeese.me/sollarety/termsofservice/",
     "https://apps.daeese.me/sollarety/privacypolicy/",
-    "https://apps.daeese.me/sollarety/invite/"
+    "https://apps.daeese.me/sollarety/invite/",
+    "https://apps.daeese.me/sollarety/status/"
   ]);
 }
 

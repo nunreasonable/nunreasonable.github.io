@@ -35,9 +35,9 @@ class_name = "PendingLinks"
 tag = "v1"
 new_sqlite_classes = ["PendingLinks"]
 
-# Rate limit por IP em /start, /discord e /callback (o polling do bot no /result
-# fica de fora). Um login completo sao tres requisicoes; 20/min cobre quem erra
-# e recomeca algumas vezes. namespace_id unico na conta - tabela no INFRA.md,
+# Rate limit por IP em /start, /discord, /callback e no GET do status (o polling
+# do bot no /result e o POST do status ficam de fora). Um login completo sao tres
+# requisicoes; 20/min cobre quem erra e recomeca algumas vezes. namespace_id unico na conta - tabela no INFRA.md,
 # secao 16.
 [[ratelimits]]
 name = "VERIFY_LIMITER"
@@ -51,4 +51,10 @@ namespace_id = "1003"
 # subdominios do site-router-worker. Este prefixo nao disputa rota com ninguem.
 [[routes]]
 pattern = "daeese.me/oauth/roblox/*"
+zone_name = "daeese.me"
+
+# A pagina de status do Sollarety le daqui (GET) e o bot escreve aqui (POST).
+# Caminho exato, sem curinga: o GitHub Pages nao tem nada em /sollarety.
+[[routes]]
+pattern = "daeese.me/sollarety/status"
 zone_name = "daeese.me"

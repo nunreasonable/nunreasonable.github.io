@@ -13,6 +13,12 @@
 //                 Durable Object por meia hora.
 //   /result    -> o bot busca o resultado, com o BOT_API_SECRET. Le e apaga.
 //
+// E, fora do prefixo, daeese.me/sollarety/status: o bot manda um POST por
+// minuto com os numeros dele (o mesmo BOT_API_SECRET), e a pagina de status em
+// apps.daeese.me le o GET. O bot nao tem porta aberta, entao o caminho e o
+// mesmo do /result: ele vem ate aqui. Sem POST recente, a pagina mostra
+// offline mesmo com a maquina desligada.
+//
 // Por que o Discord entra no navegador, e nao um codigo gerado pelo /verify:
 // um link com codigo pode ser repassado. Quem recebe autoriza o Roblox DELE e a
 // conta cai no Discord de quem mandou o link - com os cargos de rank junto. Com
@@ -76,6 +82,24 @@ export class PendingLinks extends DurableObject {
 		this.sql.exec(
 			"CREATE TABLE IF NOT EXISTS pending (discord_id TEXT PRIMARY KEY, payload TEXT NOT NULL, expires_at INTEGER NOT NULL)"
 		);
+		this.sql.exec(
+			"CREATE TABLE IF NOT EXISTS beat (id INTEGER PRIMARY KEY CHECK (id = 1), payload TEXT NOT NULL, at INTEGER NOT NULL)"
+		);
+	}
+
+	// O ultimo sinal de vida do bot: uma linha so, sobrescrita a cada POST.
+	async beat(payload) {
+		this.sql.exec(
+			"INSERT INTO beat (id, payload, at) VALUES (1, ?, ?) " +
+				"ON CONFLICT(id) DO UPDATE SET payload = excluded.payload, at = excluded.at",
+			JSON.stringify(payload),
+			Date.now()
+		);
+	}
+
+	async lastBeat() {
+		const rows = this.sql.exec("SELECT payload, at FROM beat WHERE id = 1").toArray();
+		return rows.length === 0 ? null : { ...JSON.parse(rows[0].payload), at: rows[0].at };
 	}
 
 	async put(discordId, payload) {
@@ -531,9 +555,124 @@ async function result(env, request, url) {
 	});
 }
 
+// ---------------------------------------------------------------------------
+// Status: daeese.me/sollarety/status
+// ---------------------------------------------------------------------------
+
+const STATUS_PATH = "/sollarety/status";
+
+// O bot manda um POST por minuto. Dois sinais e meio sem nada e ele conta como
+// offline: um POST perdido na rede nao derruba a pagina.
+const BEAT_STALE_MS = 150 * 1000;
+
+// A pagina pergunta a cada 30 s por aba. Guardar 15 s na borda faz uma
+// enxurrada morrer aqui em vez de chegar no Durable Object.
+const STATUS_CACHE_SECONDS = 15;
+
+// O corpo do bot tem uns 120 bytes. Acima disto nao e o bot.
+const BEAT_MAX_BYTES = 2048;
+
+const STATUS_ORIGIN = "https://apps.daeese.me";
+
+function statusStore(env) {
+	return env.PENDING.get(env.PENDING.idFromName("status"));
+}
+
+// So numeros inteiros dentro de uma faixa: o que o bot manda vai para uma
+// pagina publica, e nada que nao seja numero chega la.
+function count(value, max) {
+	return Number.isInteger(value) && value >= 0 && value <= max ? value : null;
+}
+
+async function receiveBeat(env, request) {
+	if (!env.BOT_API_SECRET || !env.PENDING) {
+		return new Response("Not configured", { status: 503, headers: SECURITY_HEADERS });
+	}
+
+	const auth = request.headers.get("Authorization") || "";
+	const presented = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+	if (!presented || !(await safeEqual(presented, env.BOT_API_SECRET))) {
+		return new Response("Unauthorized", { status: 401, headers: SECURITY_HEADERS });
+	}
+
+	const text = await request.text();
+	let body;
+	try {
+		body = text.length <= BEAT_MAX_BYTES ? JSON.parse(text) : null;
+	} catch {
+		body = null;
+	}
+	if (!body || typeof body !== "object") {
+		return new Response("Bad request", { status: 400, headers: SECURITY_HEADERS });
+	}
+
+	await statusStore(env).beat({
+		uptimeSeconds: count(body.uptimeSeconds, 10 * 365 * 86400),
+		latencyMs: count(body.latencyMs, 600000),
+		guilds: count(body.guilds, 10000000),
+		members: count(body.members, 1000000000),
+		version: typeof body.version === "string" && /^[0-9A-Za-z.+-]{1,32}$/.test(body.version) ? body.version : null
+	});
+
+	return new Response(null, { status: 204, headers: SECURITY_HEADERS });
+}
+
+async function readStatus(env, ctx, request) {
+	const cache = caches.default;
+	const key = new Request(new URL(STATUS_PATH, request.url).toString());
+	const cached = await cache.match(key);
+	if (cached) {
+		return cached;
+	}
+
+	const beat = env.PENDING ? await statusStore(env).lastBeat() : null;
+	const now = Date.now();
+	const online = beat !== null && now - beat.at < BEAT_STALE_MS;
+	const body = {
+		online,
+		lastSeenUtc: beat ? new Date(beat.at).toISOString() : null,
+		uptimeSeconds: online ? beat.uptimeSeconds : null,
+		latencyMs: online ? beat.latencyMs : null,
+		guilds: beat ? beat.guilds : null,
+		members: beat ? beat.members : null,
+		version: beat ? beat.version : null,
+		measuredAtUtc: new Date(now).toISOString()
+	};
+
+	const response = new Response(JSON.stringify(body), {
+		status: 200,
+		headers: {
+			"Content-Type": "application/json; charset=utf-8",
+			"Cache-Control": `public, max-age=${STATUS_CACHE_SECONDS}`,
+			"Access-Control-Allow-Origin": STATUS_ORIGIN,
+			"X-Content-Type-Options": "nosniff"
+		}
+	});
+	ctx.waitUntil(cache.put(key, response.clone()));
+	return response;
+}
+
 export default {
 	async fetch(request, env, ctx) {
 		const url = new URL(request.url);
+
+		// O status vem antes do resto: e a unica rota que aceita POST, e o POST
+		// do bot fica fora do rate limit como o polling do /result.
+		if (url.pathname === STATUS_PATH) {
+			if (request.method === "POST") {
+				return receiveBeat(env, request);
+			}
+			if (request.method !== "GET") {
+				return new Response("Method not allowed", { status: 405, headers: { ...SECURITY_HEADERS, Allow: "GET, POST" } });
+			}
+			if (env.VERIFY_LIMITER) {
+				const { success } = await env.VERIFY_LIMITER.limit({ key: limiterKey(request) });
+				if (!success) {
+					return new Response("Too many requests", { status: 429, headers: { ...SECURITY_HEADERS, "Retry-After": "60" } });
+				}
+			}
+			return readStatus(env, ctx, request);
+		}
 
 		// So GET. HEAD tambem consumiria o authorization code (de uso unico) e,
 		// no /result, o resultado pendente, sem entregar nada a ninguem.

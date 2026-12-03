@@ -64,6 +64,7 @@ export const pt = {
   "sollarety.add_to_a_server": "Adicionar a um servidor",
   "sollarety.terms_of_service": "Termos de Serviço",
   "sollarety.back_to_ccore": "Voltar para o ccore",
+  "sollarety.status": "Status",
   "sollarety.hero_title": "Um bot de Discord para moderação, música e Roblox.",
   "sollarety.emblem": "Emblema do Sollarety",
   "sollarety.fig_sun": "Fig. 1. O sol do Sollarety.",

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script src="../../../filearchive/perf/lite.js"></script>
+		<title>Sollarety Status</title>
+		<link rel="canonical" href="https://apps.daeese.me/sollarety/status/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="daeese.me" />
+		<meta property="og:title" content="Sollarety Status" />
+		<meta property="og:description" content="Is Sollarety online? Live uptime, latency, servers and members." />
+		<meta property="og:url" content="https://apps.daeese.me/sollarety/status/" />
+		<meta property="og:image" content="https://daeese.me/filearchive/sollarety-og.png" />
+		<meta property="og:image:alt" content="The Sollarety emblem: a silver sun ringed by orbits" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="Sollarety Status" />
+		<meta name="twitter:description" content="Is Sollarety online? Live uptime, latency, servers and members." />
+		<meta name="twitter:image" content="https://daeese.me/filearchive/sollarety-og.png" />
+		<meta name="description" content="Live status of the Sollarety Discord bot: uptime, latency, servers and members." />
+		<link rel="icon" type="image/png" sizes="32x32" href="../../../filearchive/icons/sollarety-32.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=IBM+Plex+Sans:wght@400;500&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			/*
+			 * O mesmo atlas da pagina do Sollarety (../index.html): preto e prata,
+			 * pranchas e fio de cabelo. O emblema e o indicador: girando quando o
+			 * bot esta no ar, parado e apagado quando nao esta.
+			 */
+			:root {
+				color-scheme: dark;
+				--void: #050506;
+				--plate: #0b0c0f;
+				--hairline: #23262c;
+				--line: #8e95a1;
+				--text: #c9ced6;
+				--high: #e8ebf0;
+				--muted: #8a909a;
+
+				--serif: "Fraunces", Georgia, "Times New Roman", serif;
+				--sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+				/* Escala 1.25 a partir de 16px. */
+				--s-1: 0.8rem;
+				--s0: 1rem;
+				--s1: 1.25rem;
+				--s2: 1.5625rem;
+				--s3: 1.953rem;
+				--s4: 2.441rem;
+				--s6: 3.815rem;
+
+				--wrap: min(1120px, calc(100% - 32px));
+				--ease: cubic-bezier(0.22, 1, 0.36, 1);
+			}
+
+			* { box-sizing: border-box; }
+
+			body {
+				margin: 0;
+				min-height: 100vh;
+				font-family: var(--sans);
+				font-size: var(--s0);
+				line-height: 1.65;
+				color: var(--text);
+				background-color: var(--void);
+				-webkit-font-smoothing: antialiased;
+			}
+
+			::selection { background: var(--high); color: var(--void); }
+
+			h1, h2 {
+				font-family: var(--serif);
+				font-weight: 400;
+				color: var(--high);
+				text-wrap: balance;
+			}
+
+			p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
+			p:last-child { margin-bottom: 0; }
+
+			a { color: var(--high); text-decoration-color: var(--line); text-underline-offset: 4px; }
+			a:hover { text-decoration-color: var(--high); }
+
+			:focus-visible { outline: 2px solid var(--high); outline-offset: 3px; }
+
+			.wrap { width: var(--wrap); margin-inline: auto; }
+
+			.caption {
+				font-family: var(--serif);
+				font-style: italic;
+				font-weight: 300;
+				font-size: 0.9375rem;
+				line-height: 1.5;
+				color: var(--muted);
+			}
+
+			.topbar {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px 20px;
+				padding: 18px 0;
+				border-bottom: 1px solid var(--hairline);
+			}
+
+			.brand {
+				font-family: var(--serif);
+				font-size: var(--s1);
+				line-height: 1;
+				color: var(--high);
+				text-decoration: none;
+			}
+
+			.topbar-end {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 12px 20px;
+			}
+
+			.home-link { font-size: 0.9375rem; color: var(--text); text-decoration: none; }
+			.home-link:hover { color: var(--high); text-decoration: underline; }
+
+			/* ---------- Abertura: o estado ---------- */
+
+			.hero {
+				display: grid;
+				grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+				align-items: center;
+				gap: clamp(32px, 6vw, 96px);
+				padding-block: clamp(40px, 7vw, 96px);
+			}
+
+			.hero h1 {
+				margin: 0 0 20px;
+				font-weight: 300;
+				font-size: clamp(var(--s4), 1.6rem + 3.2vw, var(--s6));
+				line-height: 1.04;
+				letter-spacing: -0.01em;
+			}
+
+			.lead { font-size: var(--s1); line-height: 1.55; color: var(--high); max-width: 36ch; }
+
+			.hero-figure { margin: 0; }
+			.hero-figure .caption { margin: 20px auto 0; text-align: center; }
+
+			.emblem {
+				position: relative;
+				width: min(100%, 360px);
+				aspect-ratio: 1;
+				margin-inline: auto;
+				overflow: hidden;
+				transition: opacity 600ms var(--ease), filter 600ms var(--ease);
+			}
+
+			.emblem svg,
+			.emblem .orbit,
+			.emblem .rays {
+				position: absolute;
+				inset: 0;
+				display: block;
+				width: 100%;
+				height: 100%;
+			}
+
+			.orbit { animation: orbit 52s linear infinite; will-change: transform; }
+			.rays { animation: orbit 190s linear infinite reverse; will-change: transform; }
+
+			@keyframes orbit { to { transform: rotate(360deg); } }
+
+			/* Fora do ar e enquanto ainda nao ha resposta: o sol para e apaga. */
+			[data-state="offline"] .emblem,
+			[data-state="unknown"] .emblem { opacity: 0.32; filter: grayscale(1); }
+			[data-state="offline"] .orbit,
+			[data-state="offline"] .rays,
+			[data-state="unknown"] .orbit,
+			[data-state="unknown"] .rays { animation-play-state: paused; }
+
+			/* ---------- As medidas ---------- */
+
+			.section {
+				padding-block: clamp(40px, 6vw, 80px);
+				border-top: 1px solid var(--hairline);
+			}
+
+			.readings {
+				display: grid;
+				grid-template-columns: repeat(4, minmax(0, 1fr));
+				margin: 0;
+				border: 1px solid var(--hairline);
+				background: var(--plate);
+			}
+
+			.reading {
+				padding: clamp(18px, 3vw, 32px);
+				border-left: 1px solid var(--hairline);
+				min-width: 0;
+			}
+
+			.reading:first-child { border-left: 0; }
+
+			.reading dt { margin-bottom: 10px; font-size: var(--s-1); font-weight: 500; color: var(--muted); }
+
+			.reading dd {
+				margin: 0;
+				font-family: var(--serif);
+				font-weight: 300;
+				font-size: var(--s3);
+				line-height: 1.1;
+				color: var(--high);
+				font-variant-numeric: tabular-nums;
+				overflow-wrap: anywhere;
+			}
+
+			.reading dd small { font-size: var(--s0); color: var(--muted); }
+
+			.checked { margin-top: 16px; }
+
+			.links {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px 24px;
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+
+			.links a { color: var(--text); }
+
+			footer {
+				padding: 24px 0 40px;
+				border-top: 1px solid var(--hairline);
+				font-size: 0.875rem;
+				color: var(--muted);
+			}
+
+			@media (max-width: 820px) {
+				.readings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+				.reading:nth-child(3) { border-left: 0; }
+				.reading:nth-child(n + 3) { border-top: 1px solid var(--hairline); }
+			}
+
+			@media (max-width: 760px) {
+				.hero { grid-template-columns: minmax(0, 1fr); }
+				.hero-figure { order: -1; }
+				.emblem { width: min(100%, 220px); }
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.orbit,
+				.rays { animation: none !important; }
+				* { transition-duration: 0.001ms !important; }
+			}
+
+			:root[data-lite] .orbit,
+			:root[data-lite] .rays { animation: none !important; }
+		</style>
+		<link rel="stylesheet" href="../../../filearchive/i18n/i18n.css" />
+	</head>
+	<body data-state="unknown">
+		<header class="wrap topbar">
+			<a href="../" class="brand">Sollarety</a>
+			<div class="topbar-end">
+				<a href="https://daeese.me/" class="home-link">daeese<span aria-hidden="true"> ↗</span></a>
+				<div data-i18n-switcher></div>
+			</div>
+		</header>
+
+		<main>
+			<section class="wrap hero" aria-live="polite">
+				<div>
+					<h1 id="state">Checking on Sollarety…</h1>
+					<p class="lead" id="detail">Asking for the latest report.</p>
+				</div>
+				<figure class="hero-figure">
+					<div class="emblem" role="img" aria-label="Sollarety emblem" data-i18n-attr="aria-label:sol_status.emblem">
+					<svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+						<g fill="none" stroke="#ffffff" stroke-opacity="0.1">
+							<circle cx="200" cy="200" r="192" />
+							<circle cx="200" cy="200" r="168" />
+							<circle cx="200" cy="200" r="146" />
+						</g>
+					</svg>
+
+					<div class="orbit">
+						<svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+							<ellipse
+								cx="200" cy="200" rx="190" ry="80"
+								transform="rotate(-16 200 200)"
+								fill="none" stroke="#ffffff" stroke-opacity="0.28"
+							/>
+							<circle cx="18" cy="147" r="6.5" fill="#ffffff" fill-opacity="0.9" />
+							<circle cx="382" cy="253" r="9" fill="#ffffff" />
+						</svg>
+					</div>
+
+					<div class="rays">
+						<svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+							<defs>
+								<linearGradient id="ray2" x1="0.5" y1="0" x2="0.5" y2="1">
+									<stop offset="0" stop-color="#e9ecf1" />
+									<stop offset="1" stop-color="#9ba0a9" />
+								</linearGradient>
+							</defs>
+							<g fill="url(#ray2)">
+								<polygon points="200.0,34.0 221.2,104.3 178.8,104.3" />
+								<polygon points="317.4,82.6 282.7,147.3 252.7,117.3" />
+								<polygon points="366.0,200.0 295.7,221.2 295.7,178.8" />
+								<polygon points="317.4,317.4 252.7,282.7 282.7,252.7" />
+								<polygon points="200.0,366.0 178.8,295.7 221.2,295.7" />
+								<polygon points="82.6,317.4 117.3,252.7 147.3,282.7" />
+								<polygon points="34.0,200.0 104.3,178.8 104.3,221.2" />
+								<polygon points="82.6,82.6 147.3,117.3 117.3,147.3" />
+							</g>
+						</svg>
+					</div>
+
+					<svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+						<defs>
+							<linearGradient id="sphere" x1="0.18" y1="0.08" x2="0.82" y2="0.95">
+								<stop offset="0" stop-color="#ffffff" />
+								<stop offset="0.55" stop-color="#c9ced6" />
+								<stop offset="1" stop-color="#6c7078" />
+							</linearGradient>
+						</defs>
+						<circle cx="200" cy="200" r="110" fill="url(#sphere)" />
+						<circle cx="200" cy="200" r="78" fill="#050506" />
+						<g fill="none" stroke="#ffffff" stroke-opacity="0.22">
+							<circle cx="200" cy="200" r="46" />
+							<circle cx="200" cy="200" r="28" />
+						</g>
+						<circle cx="200" cy="200" r="8" fill="#ffffff" />
+					</svg>
+					</div>
+					<figcaption class="caption" id="figure">Fig. 1. The Sollarety sun.</figcaption>
+				</figure>
+			</section>
+
+			<section class="section">
+				<div class="wrap">
+					<dl class="readings">
+						<div class="reading"><dt data-i18n="sol_status.latency">Gateway latency</dt><dd id="latency">—</dd></div>
+						<div class="reading"><dt data-i18n="sol_status.servers">Servers</dt><dd id="guilds">—</dd></div>
+						<div class="reading"><dt data-i18n="sol_status.members">Members</dt><dd id="members">—</dd></div>
+						<div class="reading"><dt data-i18n="sol_status.version">Version</dt><dd id="version">—</dd></div>
+					</dl>
+
+					<p class="caption checked"><span data-i18n="sol_status.checked">Last checked</span> <span id="checked">—</span>.</p>
+				</div>
+			</section>
+
+			<section class="section">
+				<nav class="wrap" aria-label="Sollarety">
+					<ul class="links">
+						<li><a href="../" data-i18n="sol_status.about">About Sollarety</a></li>
+						<li><a href="../invite/" data-i18n="sol_status.add">Add to a server</a></li>
+						<li><a href="../termsofservice/" data-i18n="sol_status.terms">Terms of Service</a></li>
+						<li><a href="../privacypolicy/" data-i18n="sol_status.privacy">Privacy Policy</a></li>
+					</ul>
+				</nav>
+			</section>
+		</main>
+
+		<footer class="wrap" data-i18n="sol_status.footer">Sollarety · Rust · hosted alongside ccore at daeese.me</footer>
+
+		<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/sol_status.js?v=20261203-2"></script>
+		<script>
+			// O Worker do Sollarety guarda o ultimo sinal de vida do bot e responde
+			// online ou offline; a borda segura a resposta por 15 s.
+			const STATUS_URL = "https://daeese.me/sollarety/status";
+			const EVERY_MS = 30000;
+
+			// Os textos que mudam com o estado. Os fixos ficam no data-i18n.
+			const TEXT = {
+				en: {
+					checking: "Checking on Sollarety…",
+					asking: "Asking for the latest report.",
+					online: "Sollarety is online.",
+					offline: "Sollarety is offline.",
+					unreachable: "The status server didn't answer.",
+					connected: "Connected for {span}.",
+					lastSeen: "Last report {when}.",
+					never: "No report on record yet.",
+					retry: "Trying again in 30 seconds.",
+					figOn: "Fig. 1. The Sollarety sun, turning.",
+					figOff: "Fig. 1. The Sollarety sun, at rest.",
+					ms: "ms",
+					units: [["day", "days"], ["hour", "hours"], ["minute", "minutes"]],
+					and: "and"
+				},
+				pt: {
+					checking: "Consultando o Sollarety…",
+					asking: "Buscando o último relatório.",
+					online: "O Sollarety está no ar.",
+					offline: "O Sollarety está fora do ar.",
+					unreachable: "O servidor de status não respondeu.",
+					connected: "Conectado há {span}.",
+					lastSeen: "Último relatório {when}.",
+					never: "Nenhum relatório registrado ainda.",
+					retry: "Tentando de novo em 30 segundos.",
+					figOn: "Fig. 1. O sol do Sollarety, girando.",
+					figOff: "Fig. 1. O sol do Sollarety, parado.",
+					ms: "ms",
+					units: [["dia", "dias"], ["hora", "horas"], ["minuto", "minutos"]],
+					and: "e"
+				}
+			};
+
+			let last = null;
+			let failed = false;
+
+			function lang() {
+				return document.documentElement.lang.startsWith("pt") ? "pt" : "en";
+			}
+
+			// As duas maiores unidades que nao sao zero: "3 days and 4 hours".
+			function span(seconds, t) {
+				const values = [Math.floor(seconds / 86400), Math.floor((seconds % 86400) / 3600), Math.floor((seconds % 3600) / 60)];
+				const parts = values
+					.map((n, i) => [n, t.units[i]])
+					.filter(([n]) => n > 0)
+					.slice(0, 2)
+					.map(([n, [one, many]]) => `${n} ${n === 1 ? one : many}`);
+				return parts.length ? parts.join(` ${t.and} `) : `1 ${t.units[2][0]}`;
+			}
+
+			function ago(iso, code) {
+				const seconds = Math.round((Date.parse(iso) - Date.now()) / 1000);
+				const rtf = new Intl.RelativeTimeFormat(code, { numeric: "auto" });
+				const abs = Math.abs(seconds);
+				if (abs < 3600) return rtf.format(Math.round(seconds / 60), "minute");
+				if (abs < 86400) return rtf.format(Math.round(seconds / 3600), "hour");
+				return rtf.format(Math.round(seconds / 86400), "day");
+			}
+
+			function render() {
+				const code = lang();
+				const t = TEXT[code];
+				const number = new Intl.NumberFormat(code === "pt" ? "pt-BR" : "en");
+				const set = (id, value) => { document.getElementById(id).textContent = value; };
+
+				if (!last) {
+					document.body.dataset.state = failed ? "offline" : "unknown";
+					set("state", failed ? t.unreachable : t.checking);
+					set("detail", failed ? t.retry : t.asking);
+					set("figure", t.figOff);
+					return;
+				}
+
+				document.body.dataset.state = last.online ? "online" : "offline";
+				set("state", last.online ? t.online : t.offline);
+				set("detail", last.online && last.uptimeSeconds !== null
+					? t.connected.replace("{span}", span(last.uptimeSeconds, t))
+					: last.lastSeenUtc ? t.lastSeen.replace("{when}", ago(last.lastSeenUtc, code)) : t.never);
+				set("figure", last.online ? t.figOn : t.figOff);
+
+				const latency = document.getElementById("latency");
+				latency.textContent = last.latencyMs === null ? "—" : number.format(last.latencyMs);
+				if (last.latencyMs !== null) {
+					const unit = document.createElement("small");
+					unit.textContent = ` ${t.ms}`;
+					latency.append(unit);
+				}
+				set("guilds", last.guilds === null ? "—" : number.format(last.guilds));
+				set("members", last.members === null ? "—" : number.format(last.members));
+				set("version", last.version || "—");
+				set("checked", new Date(last.measuredAtUtc).toLocaleTimeString(code === "pt" ? "pt-BR" : "en", { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+			}
+
+			async function refresh() {
+				try {
+					const response = await fetch(STATUS_URL, { cache: "no-store" });
+					if (!response.ok) throw new Error(String(response.status));
+					last = await response.json();
+					failed = false;
+				} catch {
+					last = null;
+					failed = true;
+				}
+				render();
+			}
+
+			document.addEventListener("i18n:change", render);
+			refresh();
+			setInterval(() => { if (!document.hidden) refresh(); }, EVERY_MS);
+			document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+		</script>
+	</body>
+</html>
