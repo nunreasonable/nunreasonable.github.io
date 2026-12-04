@@ -70,7 +70,7 @@ export const pt = {
   "studio.seeGinrose": "Ginrose, o launcher do cliente do Roblox.",
   "studio.seeRosemary": "Rosemary, o projeto upstream pelo qual o Ginrose Studio roda o Roblox Studio.",
   "studio.seeSource": "Código-fonte, compartilhado com o Ginrose, com issues e receitas de empacotamento.",
-  "studio.manDate": "30 de novembro de 2026",
+  "studio.manDate": "4 de dezembro de 2026",
   "studio.downloadNav": "Baixar",
   "studio.troubleNav": "Problemas comuns",
   "studio.heroDownload": "Baixar",
@@ -149,5 +149,9 @@ export const pt = {
   "studio.fixNvidia": "O Studio fica muito lento e mostra ruído onde a janela não é desenhada",
   "studio.fixNvidia0": "Corrigido na 26.0.6.1. Com o driver da NVIDIA instalado mas sem placa NVIDIA, a opção NVIDIA only deixava o Vulkan sem driver, e o Studio caía para o OpenGL pela CPU. Atualize o Ginrose Studio ou desligue a opção.",
   "studio.fixBsdWebkit": "A página inicial ou o login não carregam",
-  "studio.fixBsdWebkit0": "A página inicial e o login do Studio rodam no WebKitGTK 6, que o FreeBSD instala à parte:"
+  "studio.fixBsdWebkit0": "A página inicial e o login do Studio rodam no WebKitGTK 6, que o FreeBSD instala à parte:",
+  "studio.pkgNoteArm": "Os arquivos para aarch64 (ARM64) são compilados nas máquinas ARM do GitHub e ainda não foram testados em hardware ARM; o Arch Linux não tem build para aarch64. Os pacotes nativos não trazem o Rosemary: o Ginrose Studio usa um rosemary do seu PATH ou baixa um na configuração, que aí precisa de SDL 3.4 e OpenAL, e o login do Studio precisa do WebKitGTK 6.0. Eles precisam de glibc 2.39, GTK 4.14 e libadwaita 1.6 ou mais novos.",
+  "studio.systemsText3": "Linux em x86_64 e aarch64, pelo Flatpak ou por um pacote nativo para Arch, Debian, Ubuntu, Fedora ou openSUSE, além de um flake do Nix e um ebuild do Gentoo. FreeBSD em x86_64, nativo, desde a 26.0.6.1; a seção de downloads acima tem o comando de instalação.",
+  "studio.currentSummary26062": "Lançada em 4 de dezembro de 2026. Os diálogos continuam flutuando em desktops de tiling, há builds para aarch64, e o Rosemary passa para um upstream mais recente.",
+  "studio.release26062": "26.0.6.2 · 4 de dezembro de 2026 — Um diálogo como “Save changes” ou “Save Experience” é uma janela flutuante da janela principal do Studio, também quando aparece de novo. Fechar o diálogo não deixa mais uma barra vazia para trás, e uma janela não pode mais virar dona da própria dona, o que deixava o SDL em loop sem fim. Esta release também tem arquivos para aarch64 (ARM64), ainda não testados em hardware ARM. O Rosemary é o mesmo do Ginrose 26.0.7.0, com trabalho mais recente do upstream, como janelas montadas a partir de nibs, e faz menos trabalho a cada quadro."
 };
