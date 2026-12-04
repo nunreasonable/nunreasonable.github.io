@@ -239,6 +239,9 @@ pre code{font:inherit}
 flatpak run me.daeese.apps.ginrose repair   # Flatpak</code></pre></div></details>
             <details><summary><span data-i18n="ginrose.fixStatus">Roblox won’t start, or runs much slower than it should</span></summary><div class="fix"><p data-i18n="ginrose.fixStatus0">The status command shows what is installed and what would get in the way, such as the GPU handed to a virtual machine, a missing NVIDIA Vulkan driver or a video wallpaper decoding behind the game:</p><pre tabindex="0"><code>ginrose status
 flatpak run me.daeese.apps.ginrose status   # Flatpak</code></pre></div></details>
+            <details><summary><span data-i18n="ginrose.fixFps">More FPS in games that run above the refresh rate (recommended)</span></summary><div class="fix"><p data-i18n="ginrose.fixFps0">Turn on Wait longer before sleeping on the setup’s Advanced page, or add it under extra_env in the settings file. A thread that waits for another one then spins a little longer before it sleeps: about 30% more frames per second on one test machine, for a little more CPU. It needs Ginrose’s Rosemary built after December 3, 2026; older builds ignore it.</p><pre tabindex="0"><code>"extra_env": {
+  "ROSEMARY_ULOCK_SPINS": "10000"
+}</code></pre></div></details>
             <details><summary><span data-i18n="ginrose.fixChannel">Roblox put your account on a test channel</span></summary><div class="fix"><p data-i18n="ginrose.fixChannel0">When Roblox moves an account off LIVE, the client has to come from that channel. Write the channel name, as Roblox’s logs show it, to the channel file in Ginrose’s config folder, then update. Delete the file when you are back on LIVE.</p><pre tabindex="0"><code>echo channel-name > ~/.config/ginrose/channel
 # Flatpak: ~/.var/app/me.daeese.apps.ginrose/config/ginrose/channel
 ginrose update</code></pre></div></details>
@@ -290,6 +293,6 @@ ginrose update</code></pre></div></details>
   </div>
 </footer>
 
-<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261203-1"></script>
+<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261203-2"></script>
 </body>
 </html>
