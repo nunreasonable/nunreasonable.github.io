@@ -334,18 +334,6 @@ fetch -o - https://raw.githubusercontent.com/nunreasonable/ginrose/main/install.
         <p class="pkg-note" data-i18n="ginrose.bsdNote">Vulkan needs the GPU’s driver: nvidia-driver with an NVIDIA card, or mesa-dri with AMD or Intel. dejavu gives GTK the font it needs to show text.</p>
       </div>
 
-      <div class="pkg-group" id="openbsd-downloads">
-        <h3><span>OpenBSD</span></h3>
-        <ul class="cards">
-          <li class="os-card wide">
-            <div class="os-top"><div><p class="os-name" data-i18n="ginrose.pkgObsd">OpenBSD 8.0</p><p class="os-note" data-i18n="ginrose.pkgObsdNote">Ginrose only, installed for your user. Rosemary doesn’t run on OpenBSD yet, so Roblox can’t be played there; the setup says so.</p></div></div>
-            <div class="os-dl"><a class="btn btn-primary" href="https://github.com/nunreasonable/ginrose/releases/download/v26.0.7.0/ginrose-26.0.7.0-x86_64-openbsd.tar.gz"><span data-i18n="ginrose.dl">Download</span><small>.tar.gz · 3.4 MB</small></a></div>
-            <div class="os-cmd"><pre tabindex="0"><code id="cmd-obsd">doas pkg_add gtk+4 libadwaita curl
-ftp -o - https://raw.githubusercontent.com/nunreasonable/ginrose/main/install.sh | sh</code></pre><button class="copy" type="button" data-copy="cmd-obsd"><span data-i18n="ginrose.copy">Copy</span><span data-i18n="ginrose.copied" hidden>Copied</span></button></div>
-          </li>
-        </ul>
-      </div>
-
       <p class="get-more"><a data-i18n="ginrose.sums" href="https://github.com/nunreasonable/ginrose/releases/download/v26.0.7.0/SHA256SUMS">SHA256SUMS</a><a data-i18n="ginrose.allFiles" href="https://github.com/nunreasonable/ginrose/releases/latest">All files and release notes ↗</a><a data-i18n="ginrose.troubleLink" href="troubleshooting/">Common problems</a></p>
       <p class="marks" data-i18n="ginrose.marks">System logos from Simple Icons. Each logo is a trademark of its project and only shows which package is for which system.</p>
     </div>
@@ -419,7 +407,7 @@ ftp -o - https://raw.githubusercontent.com/nunreasonable/ginrose/main/install.sh
       <section class="man-sec">
         <h3 data-i18n="ginrose.systemsLabel">Systems</h3>
         <div>
-          <p data-i18n="ginrose.systemsText3">Linux on x86_64 and aarch64, through the Flatpak or a native package for Arch, Debian, Ubuntu, Fedora or openSUSE, plus a Nix flake and a Gentoo ebuild. FreeBSD 14.5 and later, natively, with builds of its own; GhostBSD is built on FreeBSD and runs the same builds. OpenBSD 8.0 runs Ginrose itself, but not Rosemary yet.</p>
+          <p data-i18n="ginrose.systemsText4">Linux on x86_64 and aarch64, through the Flatpak or a native package for Arch, Debian, Ubuntu, Fedora or openSUSE, plus a Nix flake and a Gentoo ebuild. FreeBSD 14.5 and later, natively, with builds of its own; GhostBSD is built on FreeBSD and runs the same builds.</p>
         </div>
       </section>
 
@@ -581,6 +569,6 @@ ginrose rosemary rosemary-ginrose-x86_64</code></pre>
   }
 })();
 </script>
-<script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261204-1"></script>
+<script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261205-1"></script>
 </body>
 </html>
