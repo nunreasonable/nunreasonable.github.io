@@ -35,7 +35,7 @@ export const pt = {
   "studio.manual": "Ou baixe me.daeese.apps.ginrose.studio.flatpak e SHA256SUMS da release mais recente e rode estes comandos na pasta do download:",
   "studio.installResult": "Na primeira execução, a configuração baixa o Roblox Studio oficial (cerca de 600 MB). O Ginrose e o Ginrose Studio podem ficar instalados juntos; cada um guarda as próprias configurações e arquivos.",
   "studio.rosemary": "Rosemary no Flatpak",
-  "studio.rosemaryText": "O Flatpak traz o Rosemary do main do upstream com os pull requests abertos do Ginrose, incluindo arrastar e soltar entre os painéis do Studio e menos uso de CPU quando parado. O Rosemary é um componente separado sob GPL-3.0. Diferente do Ginrose, o Ginrose Studio também deixa escolher qualquer outro binário do Rosemary.",
+  "studio.rosemaryText": "O Flatpak traz o ginrose-rosemary, o fork do Rosemary do Ginrose: o main do upstream mais as correções e os pull requests abertos do Ginrose, incluindo arrastar e soltar entre os painéis do Studio e menos uso de CPU quando parado. O Rosemary é um componente separado sob GPL-3.0. Ao contrário do Ginrose, o Ginrose Studio também deixa escolher qualquer outro binário do Rosemary.",
   "studio.handlers": "Se outro app abre os links do Roblox Studio, escolha o Ginrose Studio depois de instalar:",
   "studio.commands": "Comandos",
   "studio.flatpakCommands": "No Flatpak, execute estes comandos em um terminal depois de instalar:",
@@ -70,7 +70,7 @@ export const pt = {
   "studio.seeGinrose": "Ginrose, o launcher do cliente do Roblox.",
   "studio.seeRosemary": "Rosemary, o projeto upstream pelo qual o Ginrose Studio roda o Roblox Studio.",
   "studio.seeSource": "Código-fonte, compartilhado com o Ginrose, com issues e receitas de empacotamento.",
-  "studio.manDate": "4 de dezembro de 2026",
+  "studio.manDate": "7 de dezembro de 2026",
   "studio.downloadNav": "Baixar",
   "studio.troubleNav": "Problemas comuns",
   "studio.heroDownload": "Baixar",
@@ -153,5 +153,7 @@ export const pt = {
   "studio.pkgNoteArm": "Os arquivos para aarch64 (ARM64) são compilados nas máquinas ARM do GitHub e ainda não foram testados em hardware ARM; o Arch Linux não tem build para aarch64. Os pacotes nativos não trazem o Rosemary: o Ginrose Studio usa um rosemary do seu PATH ou baixa um na configuração, que aí precisa de SDL 3.4 e OpenAL, e o login do Studio precisa do WebKitGTK 6.0. Eles precisam de glibc 2.39, GTK 4.14 e libadwaita 1.6 ou mais novos.",
   "studio.systemsText3": "Linux em x86_64 e aarch64, pelo Flatpak ou por um pacote nativo para Arch, Debian, Ubuntu, Fedora ou openSUSE, além de um flake do Nix e um ebuild do Gentoo. FreeBSD em x86_64, nativo, desde a 26.0.6.1; a seção de downloads acima tem o comando de instalação.",
   "studio.currentSummary26062": "Lançada em 4 de dezembro de 2026. Os diálogos continuam flutuando em desktops de tiling, há builds para aarch64, e o Rosemary passa para um upstream mais recente.",
-  "studio.release26062": "26.0.6.2 · 4 de dezembro de 2026 — Um diálogo como “Save changes” ou “Save Experience” é uma janela flutuante da janela principal do Studio, também quando aparece de novo. Fechar o diálogo não deixa mais uma barra vazia para trás, e uma janela não pode mais virar dona da própria dona, o que deixava o SDL em loop sem fim. Esta release também tem arquivos para aarch64 (ARM64), ainda não testados em hardware ARM. O Rosemary é o mesmo do Ginrose 26.0.7.0, com trabalho mais recente do upstream, como janelas montadas a partir de nibs, e faz menos trabalho a cada quadro."
+  "studio.release26062": "26.0.6.2 · 4 de dezembro de 2026 — Um diálogo como “Save changes” ou “Save Experience” é uma janela flutuante da janela principal do Studio, também quando aparece de novo. Fechar o diálogo não deixa mais uma barra vazia para trás, e uma janela não pode mais virar dona da própria dona, o que deixava o SDL em loop sem fim. Esta release também tem arquivos para aarch64 (ARM64), ainda não testados em hardware ARM. O Rosemary é o mesmo do Ginrose 26.0.7.0, com trabalho mais recente do upstream, como janelas montadas a partir de nibs, e faz menos trabalho a cada quadro.",
+  "studio.currentSummary26100": "Lançada em 7 de dezembro de 2026. Dá para escolher a GPU que roda o Studio, e o Rosemary passa para o ginrose-rosemary, o Rosemary do próprio Ginrose com trabalho mais novo do upstream.",
+  "studio.release26100": "26.1.0.0 · 7 de dezembro de 2026 — O Ginrose Studio pode escolher a GPU que roda o Studio: a linha NVIDIA only agora é uma lista de GPUs, com Automatic ou uma das placas da máquina. Ele diz ao Rosemary qual placa usar e dá ao Vulkan só o driver dela, e uma antiga opção NVIDIA only vira a escolha da placa NVIDIA. O Rosemary passa para o ginrose-rosemary, o Rosemary do próprio Ginrose com trabalho mais novo do upstream e as mesmas correções do Ginrose 26.1.0.0, como um tratador de suspensão do Mach na pilha normal, um double free no Foundation, uma resposta de memória de vídeo para GPUs sem memória própria, páginas WebKit pelo OpenGL e o ROSEMARY_METAL_DEVICE para escolher a GPU. O ginrose-studio status mostra o mesmo relatório do Ginrose, com o prefixo e os plugins do Studio; a sua pasta pessoal aparece como ~ e o seu nome de usuário fica oculto. O próprio Ginrose passa para a 26.1.0.0.",
 };
