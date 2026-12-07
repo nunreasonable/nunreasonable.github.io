@@ -243,7 +243,7 @@ ginrose-studio status
 flatpak run me.daeese.apps.ginrose.studio repair   # Flatpak</code></pre></div></details>
             <details><summary><span data-i18n="studio.fixPrefix">Rosemary refuses the prefix after a downgrade</span></summary><div class="fix"><p data-i18n="studio.fixPrefix0">Each Rosemary upgrades the prefix it runs, and an older Rosemary then refuses it. Don’t go back to an older Rosemary: run ginrose-studio setup and choose the Rosemary download to get the current one.</p></div></details>
             <details><summary><span data-i18n="studio.fixEnv">Setting a Rosemary or GPU environment variable</span></summary><div class="fix"><p data-i18n="studio.fixEnv0">Ginrose Studio’s settings have a field for environment variables, and any variable is accepted, as are FastFlags and extra launch arguments. ROSEMARY_EVENT_LOG with a file path records where each mouse event went, which helps when reporting input problems.</p></div></details>
-            <details><summary><span data-i18n="studio.fixNvidia">Studio is very slow and shows noise where the window isn’t drawn</span></summary><div class="fix"><p data-i18n="studio.fixNvidia0">Fixed in 26.0.6.1. With NVIDIA’s driver installed but no NVIDIA card, the NVIDIA only option left Vulkan with no driver, and Studio fell back to OpenGL on the CPU. Update Ginrose Studio, or turn the option off.</p></div></details>
+            <details><summary><span data-i18n="studio.fixNvidia">Studio is very slow and shows noise where the window isn’t drawn</span></summary><div class="fix"><p data-i18n="studio.fixNvidia0">Fixed in 26.0.6.1. With NVIDIA’s driver installed but no NVIDIA card, the NVIDIA only option left Vulkan with no driver, and Studio fell back to OpenGL on the CPU. Update Ginrose Studio, or turn the option off. Since 26.1.0.0 the option is the GPU list: pick Automatic or a card the machine has.</p></div></details>
             <details><summary><span data-i18n="studio.fixBsdWebkit">The start page or the login doesn’t load</span><span class="sys-tag">FreeBSD</span></summary><div class="fix"><p data-i18n="studio.fixBsdWebkit0">Studio’s start page and login run in WebKitGTK 6, which FreeBSD installs separately:</p><pre tabindex="0"><code>sudo pkg install webkit2-gtk_60 glib-networking</code></pre></div></details>
             <details><summary><span data-i18n="studio.fixObs">OBS game capture doesn’t see Studio</span></summary><div class="fix"><p data-i18n="studio.fixObs0">OBS_VKCAPTURE only works on native installs: the Flatpak can’t load Vulkan layers. Use a native package, or capture the window or screen instead.</p></div></details>
           </div>
@@ -281,6 +281,6 @@ flatpak run me.daeese.apps.ginrose.studio repair   # Flatpak</code></pre></div><
   </div>
 </footer>
 
-<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose-studio.js?v=20261207-1"></script>
+<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose-studio.js?v=20261207-2"></script>
 </body>
 </html>
