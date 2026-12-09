@@ -6,7 +6,7 @@
 <title>Ginrose Forum</title>
 <meta name="description" content="Questions, bug reports and ideas for Ginrose and Ginrose Studio, the community Roblox launchers for Linux and FreeBSD. Sign in with Discord to post.">
 <meta name="theme-color" content="#0F1012">
-<link rel="icon" href="../assets/icon.png">
+<link rel="icon" href="../assets/icon-xmas.png" data-xmas="../assets/icon.png">
 <link rel="canonical" href="https://apps.daeese.me/ginrose/forum/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -214,7 +214,7 @@ main h2.sec{margin:8px 0 12px;font-size:18px;font-weight:650}
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../"><img src="../assets/icon.png" width="32" height="32" alt="">Ginrose</a>
+    <a class="brand" href="../"><img src="../assets/icon-xmas.png" data-xmas="../assets/icon.png" width="32" height="32" alt="">Ginrose</a>
     <nav aria-label="Navigation">
       <a data-i18n="ginrose.downloadNav" href="../#download">Download</a>
       <a data-i18n="ginrose.docs" href="../#docs">Documentation</a>
@@ -994,5 +994,6 @@ start();
 })();
 </script>
 <script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/forum.js?v=20261203-1"></script>
+<script>/* Logo de Natal ate o fim de dezembro de 2026; depois volta sozinho ao normal. */if(new Date()>=new Date(2027,0,1))document.querySelectorAll("[data-xmas]").forEach(function(e){e[e.tagName==="LINK"?"href":"src"]=e.getAttribute("data-xmas")});</script>
 </body>
 </html>

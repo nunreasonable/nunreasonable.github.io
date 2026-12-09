@@ -6,7 +6,7 @@
 <title>Ginrose — Community Roblox launcher for Linux</title>
 <meta name="description" content="Ginrose is a community open-source launcher for the official Roblox macOS client on Linux. It is not affiliated with or endorsed by Roblox Corporation. Download the Flatpak, read installation instructions and learn about client integrity checks.">
 <meta name="theme-color" content="#14121A">
-<link rel="icon" href="assets/icon.png">
+<link rel="icon" href="assets/icon-xmas.png" data-xmas="assets/icon.png">
 <link rel="canonical" href="https://apps.daeese.me/ginrose/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -214,7 +214,7 @@ pre code{font:inherit}
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/icon.png" width="32" height="32" alt="">Ginrose</a>
+    <a class="brand" href="#top"><img src="assets/icon-xmas.png" data-xmas="assets/icon.png" width="32" height="32" alt="">Ginrose</a>
     <nav aria-label="Navigation">
       <a data-i18n="ginrose.downloadNav" href="#download">Download</a>
       <a data-i18n="ginrose.releasesNav" href="#releases">Releases</a>
@@ -234,7 +234,7 @@ pre code{font:inherit}
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="mark"><img src="assets/ginrose.webp" width="512" height="512" alt="">Ginrose</p>
+          <p class="mark"><img src="assets/ginrose-xmas.webp" data-xmas="assets/ginrose.webp" width="512" height="512" alt="">Ginrose</p>
           <h1 id="hero-title" data-i18n="ginrose.headline">The official Mac Roblox client, running right on your system.</h1>
           <p class="lead" data-i18n="ginrose.leadSystems">A community open-source launcher. It downloads the official Roblox macOS client and runs it through Rosemary, on Linux and natively on FreeBSD and GhostBSD.</p>
           <ul class="chips" data-i18n-attr="aria-label:ginrose.systemsLabel" aria-label="Systems">
@@ -573,5 +573,6 @@ ginrose rosemary rosemary-ginrose-x86_64</code></pre>
 })();
 </script>
 <script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261209-1"></script>
+<script>/* Logo de Natal ate o fim de dezembro de 2026; depois volta sozinho ao normal. */if(new Date()>=new Date(2027,0,1))document.querySelectorAll("[data-xmas]").forEach(function(e){e[e.tagName==="LINK"?"href":"src"]=e.getAttribute("data-xmas")});</script>
 </body>
 </html>
