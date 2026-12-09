@@ -1433,6 +1433,31 @@
         box-shadow: 0 0 0 5px var(--bg-start), 0 0 22px -6px var(--accent-glow);
       }
 
+      /* Recado que aparece embaixo da foto com o mouse em cima. */
+      .avatar-note {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 50%;
+        z-index: 3;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--bg-start);
+        border: 1px solid var(--accent-lit);
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate(-50%, -4px);
+        transition: opacity 0.15s ease, transform 0.15s ease;
+      }
+
+      .avatar-shell:hover .avatar-note {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
       .hero .discord-status-badge {
         width: 22px;
         height: 22px;
@@ -3190,6 +3215,7 @@
               aria-label="Discord status: Offline"
               title="Discord status: Offline"
             ></span>
+            <span class="avatar-note" aria-hidden="true">adverity should see this</span>
           </div>
           <div class="hero-id">
             <p class="artist-role" data-i18n="home.devRole">Fullstack developer</p>
