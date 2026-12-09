@@ -151,6 +151,8 @@ export const pt = {
   "p.ii-windows.alt5": "Windows Terminal na mesma paleta.",
   "p.ii-windows.link0": "Site",
   "p.ii-windows.link1": "Baixar a 26.2.0.0",
+  "p.ii-windows.link1v26201": "Baixar a 26.2.0.1",
+  "p.ii-windows.d3v26201": "Grátis e de código aberto. Um instalador por usuário instala, atualiza e remove tudo. Explore a demo interativa no site do produto ou leia as notas de versão no GitHub. Este fork também tem suporte em uma thread dedicada no servidor original do ii no Discord. A 26.2.0.1 é uma versão de correções: a barra de tarefas só no hover e a dock funcionam em todos os monitores, a busca de apps tolera erros de digitação, os papéis de parede aleatórios guardam os antigos e as gravações de tela perdem a faixa nas bordas. Ela vem em cima da 26.2.0.0, que trouxe sete visuais novos, o dashboard em cartões do end4-pC para as Configurações, um painel opcional do Claude Code, uma tela de boas-vindas e um relógio de data grande com os widgets de Frase e Saudação. ARM64 continua experimental. Ainda não é assinado: pedi a assinatura de código gratuita da SignPath Foundation e continuo tentando conseguir.",
   "p.ii-windows.link2": "ii-windows no GitHub",
   "p.ii-windows.link3": "Fork do Quickshell",
   "p.ii-windows.link6": "Thread de suporte · Discord original do ii",
