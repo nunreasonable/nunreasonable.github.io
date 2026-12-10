@@ -199,15 +199,36 @@ C    without filter     its own thread           71      83.0    70         2153
             <li data-i18n="blog.gakuran.l14">The is_known filter (B against C): no difference outside the noise. It is dropped.</li>
             <li data-i18n="blog.gakuran.l15">Standing still for minutes, the frame rate drifted from 76 to 62 and back to 72 while memory, file descriptors and threads stayed flat. That movement is the game, not Rosemary.</li>
           </ul>
-          <p data-i18n="blog.gakuran.p20">With Metal on its own thread, the game's thread hands over about 16 500 recording jobs per frame. That handover is the next thing to make cheaper.</p>
-          <h2 data-i18n="blog.gakuran.h10">Also in this build</h2>
-          <p data-i18n="blog.gakuran.p21">The same build fixes a hang in Ginrose Studio. When a toolkit freed a popup window, such as a menu or a tooltip, Rosemary only hid its SDL window. Each popup kept its Metal swapchain, two threads and about 27 GPU file descriptors, until Studio reached its file limit and froze after a while of use. A freed window now destroys its SDL window, unless a live popup still hangs from it.</p>
-          <h2 data-i18n="blog.gakuran.h11">Next</h2>
+          <p data-i18n="blog.gakuran.p20">With Metal on its own thread, the game's thread hands over about 16 500 recording jobs per frame. The next section makes that handover cheaper.</p>
+          <h2 data-i18n="blog.gakuran.h10">A cheaper handover</h2>
+          <p data-i18n="blog.gakuran.p21">Each of those jobs was a boxed closure: one allocation on the game's thread and one free on the recording thread. Each job also held its encoder and its buffers with a retain, released again on the other thread. Now a job is kept inline in its batch of 64, and the batch holds each object it names once, until the last call that names it has run.</p>
+          <p data-i18n="blog.gakuran.p22">That made each call cheap, but the game's thread still waited for the recording thread once per frame. The wait was in -addCompletedHandler:, which emptied the queue first, so -commit and -presentDrawable: found it empty. Now commit, the handlers, presents and new compute encoders go into the queue too. Commit still reads what the CPU wrote to managed buffers on the game's thread, at the moment the game commits, because the game may write them again as soon as commit returns. A command buffer with a blit that copies from host pages still waits as before; facing the school, that was 7 seconds out of 90.</p>
+          <pre tabindex="0"><code>same spot and settings as above, Metal on its own thread, no stack sampling
+C is run C from above, measured over all 119 s it stood still rather than the first 71
+
+run  build                                seconds  fps mean  min  draws/frame  worst gap  wait for the queue
+C    dev_production as it was                 119      82.6   70         2169      44 ms           49 ms/s
+D    jobs without a box or a retain each       85      82.4   73         2370      39 ms           40 ms/s
+E    D + commit on the recording thread        99      86.2   70         2144      51 ms          0.2 ms/s
+
+frame time at 2153 draws per frame, from each run's own fit of frame time against draws
+C  12.06 ms   (82.9 fps)
+E  11.66 ms   (85.8 fps)</code></pre>
           <ul>
-            <li data-i18n="blog.gakuran.l16">Make each job handed to the Metal recording thread cheaper, since there are about 16 500 of them per frame.</li>
-            <li data-i18n="blog.gakuran.l17">Ask for an object's class once per retain and release, not twice.</li>
-            <li data-i18n="blog.gakuran.l18">Try longer ulock spins at the low graphics levels, where the threads mostly wait for each other.</li>
-            <li data-i18n="blog.gakuran.l19">Look at the cost of each draw in Rosemary's encoder, the malloc in each command among them.</li>
+            <li data-i18n="blog.gakuran.l16">D draws 9% more per frame than C and keeps the same frame rate: each draw got cheaper, but the wait for the queue stayed.</li>
+            <li data-i18n="blog.gakuran.l17">E, at about the same draw count as C, makes about 4% more frames, and the game's thread stops waiting for the recording thread.</li>
+            <li data-i18n="blog.gakuran.l18">E's worst gap is one hitch of 51 ms in 99 seconds.</li>
+          </ul>
+          <p data-i18n="blog.gakuran.p23">On the way, a test showed that -synchronizeResource: did not go through the queue, so with the recording thread on it ran ahead of the copies encoded before it. It goes through the queue now. The three changes are in the dev_production branch of ginrose-rosemary. The recording thread is an option of that fork only, so they stay there.</p>
+          <h2 data-i18n="blog.gakuran.h11">Also in this build</h2>
+          <p data-i18n="blog.gakuran.p24">The same build fixes a hang in Ginrose Studio. When a toolkit freed a popup window, such as a menu or a tooltip, Rosemary only hid its SDL window. Each popup kept its Metal swapchain, two threads and about 27 GPU file descriptors, until Studio reached its file limit and froze after a while of use. A freed window now destroys its SDL window, unless a live popup still hangs from it.</p>
+          <p data-i18n="blog.gakuran.p25">That fix is sent upstream as microlift/rosemary#332.</p>
+          <h2 data-i18n="blog.gakuran.h12">Next</h2>
+          <ul>
+            <li data-i18n="blog.gakuran.l19">Ask for an object's class once per retain and release, not twice.</li>
+            <li data-i18n="blog.gakuran.l20">Try longer ulock spins at the low graphics levels, where the threads mostly wait for each other.</li>
+            <li data-i18n="blog.gakuran.l21">Look at the cost of each draw on the recording thread, now that the game's thread no longer waits for it.</li>
+            <li data-i18n="blog.gakuran.l22">Measure the queued commit in more games than this one.</li>
           </ul>
           <p class="post-sign">daeese</p>
         </div>
@@ -221,6 +242,6 @@ C    without filter     its own thread           71      83.0    70         2153
       </div>
     </footer>
 
-    <script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/blog.js?v=20261209-1"></script>
+    <script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/blog.js?v=20261210-1"></script>
   </body>
 </html>
