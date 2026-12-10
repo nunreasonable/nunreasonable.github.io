@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../../filearchive/i18n/i18n.css" />
-    <link rel="stylesheet" href="../blog.css?v=20261129-4" />
+    <link rel="stylesheet" href="../blog.css?v=20261210-1" />
   </head>
   <body>
     <header class="nav">
@@ -54,43 +54,100 @@
             <li data-i18n="blog.gakuran.l3">Rosemary's own CPU sampler, ROSEMARY_PROFILE, exists only in the macOS build, so on Linux the threads were sampled with eu-stack.</li>
           </ul>
           <h2 data-i18n="blog.gakuran.h1">The test machine</h2>
-          <pre tabindex="0"><code>CPU        Intel Core i5-12600K, 6 performance + 4 efficiency cores, 16 threads,
-           up to 4.9 GHz, 20 MB L3, governor "performance"
-RAM        32 GB
-GPU        NVIDIA GeForce RTX 5060 Ti 16 GB, PCIe 5.0 x8
-driver     NVIDIA 595.112.07 (proprietary), Vulkan
-display    1920 x 1080 at 200 Hz over DisplayPort (the game's screen)
-OS         Gentoo Linux, kernel 6.18.65, Hyprland 0.57.2 (Wayland), GameMode 1.8.1
-launcher   Ginrose 26.1.1, dev channel
-runtime    ginrose-rosemary, dev channel build of December 9
-game       Roblox 0.750.0.7502041, graphics mode Manual
-Rosemary   mailbox presentation, no frame cap, Metal device 10de:2d04 (the RTX),
-           guest threads pinned to the performance cores, longer ulock spin</code></pre>
+<dl class="specs">
+<div><dt>CPU</dt><dd data-i18n="blog.gakuran.c0">Intel Core i5-12600K: 6 performance and 4 efficiency cores, 16 threads, up to 4.9 GHz, 20 MB of L3, governor “performance”</dd></div>
+<div><dt>RAM</dt><dd>32 GB</dd></div>
+<div><dt>GPU</dt><dd>NVIDIA GeForce RTX 5060 Ti 16 GB, PCIe 5.0 x8</dd></div>
+<div><dt>Driver</dt><dd data-i18n="blog.gakuran.c1">NVIDIA 595.112.07 (proprietary), Vulkan</dd></div>
+<div><dt data-i18n="blog.gakuran.c2">Display</dt><dd data-i18n="blog.gakuran.c3">1920 × 1080 at 200 Hz over DisplayPort</dd></div>
+<div><dt data-i18n="blog.gakuran.c4">System</dt><dd>Gentoo Linux, kernel 6.18.65, Hyprland 0.57.2 (Wayland), GameMode 1.8.1</dd></div>
+<div><dt>Launcher</dt><dd data-i18n="blog.gakuran.c5">Ginrose 26.1.1, dev channel</dd></div>
+<div><dt>Runtime</dt><dd data-i18n="blog.gakuran.c6">ginrose-rosemary, dev channel build of December 9</dd></div>
+<div><dt data-i18n="blog.gakuran.c7">Game</dt><dd data-i18n="blog.gakuran.c8">Roblox 0.750.0.7502041, graphics mode Manual</dd></div>
+<div><dt>Rosemary</dt><dd data-i18n="blog.gakuran.c9">Mailbox presentation, no frame cap, Metal device 10de:2d04 (the RTX), guest threads pinned to the performance cores, longer ulock spin</dd></div>
+</dl>
           <p data-i18n="blog.gakuran.p1">The frame rate in this report depends on single-thread CPU speed more than on anything else: a faster core moves every number up, and a faster GPU moves none of them.</p>
           <h2 data-i18n="blog.gakuran.h2">The first session</h2>
-          <pre tabindex="0"><code>seconds measured   866  (14 min 26 s)
-fps                mean 63   median 57   5th percentile 44   peak 204
-
-  below 60 fps     506 s   58%
-  60 to 100        302 s   35%
-  100 to 150        37 s    4%
-  150 and up        21 s    2%
-
-hitches            a gap above 50 ms in 30 s, above 100 ms in 12 s
-                   largest: 566, 462, 411, 385, 200, 195 ms
-textures created   0
-pipelines created  260 (all from the shader cache: 0 misses)</code></pre>
+<figure class="chart"><figcaption class="chart-title" data-i18n="blog.gakuran.c10">First session: 866 seconds (14 min 26 s) of frame rate</figcaption><div class="tiles">
+<div class="tile"><span class="tile-label" data-i18n="blog.gakuran.c11">Mean</span><span class="tile-value">63 fps</span></div>
+<div class="tile"><span class="tile-label" data-i18n="blog.gakuran.c12">Median</span><span class="tile-value">57 fps</span></div>
+<div class="tile"><span class="tile-label" data-i18n="blog.gakuran.c13">5th percentile</span><span class="tile-value">44 fps</span></div>
+<div class="tile"><span class="tile-label" data-i18n="blog.gakuran.c14">Peak</span><span class="tile-value">204 fps</span></div>
+</div></figure>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gakuran.c15">Time spent in each frame-rate band</figcaption>
+<div class="segbar">
+<span class="seg s1 ink-dark" style="flex-basis:58%" title="Below 60 fps, 506 s: 58%" data-i18n-attr="title:blog.gakuran.c16"><span>58%</span></span>
+<span class="seg s2 ink-dark" style="flex-basis:35%" title="60 to 100 fps, 302 s: 35%" data-i18n-attr="title:blog.gakuran.c17"><span>35%</span></span>
+<span class="seg s3 ink-light" style="flex-basis:7%" title="100 fps and up, 58 s (21 s of them at 150 and up): 7%" data-i18n-attr="title:blog.gakuran.c18"></span>
+</div>
+<ul class="chart-legend"><li><span class="key s1" aria-hidden="true"></span><span data-i18n="blog.gakuran.c19">Below 60 fps, 506 s</span></li><li><span class="key s2" aria-hidden="true"></span><span data-i18n="blog.gakuran.c20">60 to 100 fps, 302 s</span></li><li><span class="key s3" aria-hidden="true"></span><span data-i18n="blog.gakuran.c21">100 fps and up, 58 s (21 s of them at 150 and up), 7%</span></li></ul>
+<details class="chart-table">
+<summary data-i18n="blog.gakuran.c22">Show the numbers</summary>
+<table>
+<thead><tr><th scope="col" data-i18n="blog.gakuran.c23">Part</th><th scope="col" data-i18n="blog.gakuran.c24">Share</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="blog.gakuran.c25">Below 60 fps, 506 s</th><td>58%</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c26">60 to 100 fps, 302 s</th><td>35%</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c27">100 fps and up, 58 s (21 s of them at 150 and up)</th><td>7%</td></tr>
+</tbody></table></details>
+</figure>
+<div class="tiles">
+<div class="tile"><span class="tile-label" data-i18n="blog.gakuran.c28">Seconds with a gap above 50 ms</span><span class="tile-value">30</span></div>
+<div class="tile"><span class="tile-label" data-i18n="blog.gakuran.c29">Seconds with a gap above 100 ms</span><span class="tile-value">12</span></div>
+<div class="tile"><span class="tile-label" data-i18n="blog.gakuran.c30">Largest gap</span><span class="tile-value">566 ms</span></div>
+<div class="tile"><span class="tile-label" data-i18n="blog.gakuran.c31">Textures created</span><span class="tile-value">0</span></div>
+<div class="tile"><span class="tile-label" data-i18n="blog.gakuran.c32">Pipelines created, all from the shader cache</span><span class="tile-value">260</span></div>
+</div>
           <p data-i18n="blog.gakuran.p2">Most of the time was spent around the school, so the median sits below 60. Above 150 fps happened only in the first seconds and in empty corners of the map.</p>
           <h2 data-i18n="blog.gakuran.h3">Frame time follows the draw count</h2>
           <p data-i18n="blog.gakuran.p3">Grouping each second by how many draw calls a frame had gives the clearest picture of the session:</p>
-          <pre tabindex="0"><code>draws per frame   seconds    fps    frame time   GPU time
-     0 – 1 000        45     119       8.4 ms     2.4 ms
- 1 000 – 2 000       156      82      12.3 ms     2.3 ms
- 2 000 – 3 000       246      60      16.5 ms     3.4 ms
- 3 000 – 4 000       360      54      18.6 ms     4.0 ms
- 4 000 – 5 000        34      47      21.4 ms     4.2 ms
- 5 000 – 6 000         6      42      24.1 ms     4.7 ms
- 6 000 – 8 000        16      34      29.2 ms     5.5 ms</code></pre>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gakuran.c33">Frame time and GPU time by draw calls per frame</figcaption>
+<p class="chart-note" data-i18n="blog.gakuran.c34">Each second of the first session, grouped by how many draws its frames had.</p>
+<ul class="chart-legend"><li><span class="key s1" aria-hidden="true"></span><span data-i18n="blog.gakuran.c35">Frame time</span></li><li><span class="key s2" aria-hidden="true"></span><span data-i18n="blog.gakuran.c36">GPU time</span></li></ul>
+<div class="hbars">
+<div class="hrow"><span class="hlabel">0 – 1 000 draws</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.2800" title="0 – 1 000 draws, Frame time: 8.4 ms" data-i18n-attr="title:blog.gakuran.c37"></span><span class="hval" data-i18n="blog.gakuran.c38">8.4 ms</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.0800" title="0 – 1 000 draws, GPU time: 2.4 ms" data-i18n-attr="title:blog.gakuran.c39"></span><span class="hval" data-i18n="blog.gakuran.c40">2.4 ms</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel">1 000 – 2 000 draws</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.4100" title="1 000 – 2 000 draws, Frame time: 12.3 ms" data-i18n-attr="title:blog.gakuran.c41"></span><span class="hval" data-i18n="blog.gakuran.c42">12.3 ms</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.0767" title="1 000 – 2 000 draws, GPU time: 2.3 ms" data-i18n-attr="title:blog.gakuran.c43"></span><span class="hval" data-i18n="blog.gakuran.c44">2.3 ms</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel">2 000 – 3 000 draws</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.5500" title="2 000 – 3 000 draws, Frame time: 16.5 ms" data-i18n-attr="title:blog.gakuran.c45"></span><span class="hval" data-i18n="blog.gakuran.c46">16.5 ms</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.1133" title="2 000 – 3 000 draws, GPU time: 3.4 ms" data-i18n-attr="title:blog.gakuran.c47"></span><span class="hval" data-i18n="blog.gakuran.c48">3.4 ms</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel">3 000 – 4 000 draws</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.6200" title="3 000 – 4 000 draws, Frame time: 18.6 ms" data-i18n-attr="title:blog.gakuran.c49"></span><span class="hval" data-i18n="blog.gakuran.c50">18.6 ms</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.1333" title="3 000 – 4 000 draws, GPU time: 4.0 ms" data-i18n-attr="title:blog.gakuran.c51"></span><span class="hval" data-i18n="blog.gakuran.c52">4.0 ms</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel">4 000 – 5 000 draws</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.7133" title="4 000 – 5 000 draws, Frame time: 21.4 ms" data-i18n-attr="title:blog.gakuran.c53"></span><span class="hval" data-i18n="blog.gakuran.c54">21.4 ms</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.1400" title="4 000 – 5 000 draws, GPU time: 4.2 ms" data-i18n-attr="title:blog.gakuran.c55"></span><span class="hval" data-i18n="blog.gakuran.c56">4.2 ms</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel">5 000 – 6 000 draws</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.8033" title="5 000 – 6 000 draws, Frame time: 24.1 ms" data-i18n-attr="title:blog.gakuran.c57"></span><span class="hval" data-i18n="blog.gakuran.c58">24.1 ms</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.1567" title="5 000 – 6 000 draws, GPU time: 4.7 ms" data-i18n-attr="title:blog.gakuran.c59"></span><span class="hval" data-i18n="blog.gakuran.c60">4.7 ms</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel">6 000 – 8 000 draws</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.9733" title="6 000 – 8 000 draws, Frame time: 29.2 ms" data-i18n-attr="title:blog.gakuran.c61"></span><span class="hval" data-i18n="blog.gakuran.c62">29.2 ms</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.1833" title="6 000 – 8 000 draws, GPU time: 5.5 ms" data-i18n-attr="title:blog.gakuran.c63"></span><span class="hval" data-i18n="blog.gakuran.c64">5.5 ms</span></div>
+</div></div>
+</div>
+<details class="chart-table">
+<summary data-i18n="blog.gakuran.c65">Show the numbers</summary>
+<table>
+<thead><tr><th scope="col" data-i18n="blog.gakuran.c66">Draws per frame</th><th scope="col" data-i18n="blog.gakuran.c67">Seconds</th><th scope="col">fps</th><th scope="col" data-i18n="blog.gakuran.c68">Frame time</th><th scope="col" data-i18n="blog.gakuran.c69">GPU time</th></tr></thead><tbody>
+<tr><th scope="row">0 – 1 000</th><td>45</td><td>119</td><td data-i18n="blog.gakuran.c70">8.4 ms</td><td data-i18n="blog.gakuran.c71">2.4 ms</td></tr>
+<tr><th scope="row">1 000 – 2 000</th><td>156</td><td>82</td><td data-i18n="blog.gakuran.c72">12.3 ms</td><td data-i18n="blog.gakuran.c73">2.3 ms</td></tr>
+<tr><th scope="row">2 000 – 3 000</th><td>246</td><td>60</td><td data-i18n="blog.gakuran.c74">16.5 ms</td><td data-i18n="blog.gakuran.c75">3.4 ms</td></tr>
+<tr><th scope="row">3 000 – 4 000</th><td>360</td><td>54</td><td data-i18n="blog.gakuran.c76">18.6 ms</td><td data-i18n="blog.gakuran.c77">4.0 ms</td></tr>
+<tr><th scope="row">4 000 – 5 000</th><td>34</td><td>47</td><td data-i18n="blog.gakuran.c78">21.4 ms</td><td data-i18n="blog.gakuran.c79">4.2 ms</td></tr>
+<tr><th scope="row">5 000 – 6 000</th><td>6</td><td>42</td><td data-i18n="blog.gakuran.c80">24.1 ms</td><td data-i18n="blog.gakuran.c81">4.7 ms</td></tr>
+<tr><th scope="row">6 000 – 8 000</th><td>16</td><td>34</td><td data-i18n="blog.gakuran.c82">29.2 ms</td><td data-i18n="blog.gakuran.c83">5.5 ms</td></tr>
+</tbody></table></details>
+</figure>
           <p data-i18n="blog.gakuran.p4">Every thousand draws add about 3 ms to the frame, while the GPU never needs more than 6 ms. The card is idle most of the time. The limit is the CPU work that comes with each draw. 150 fps means 6.7 ms per frame, which today only fits scenes under about a thousand draws.</p>
           <p data-i18n="blog.gakuran.p5">Texture uploads were the first suspect, since the frame rate dropped when the camera turned to the school. The counters rule that out: no texture was created in the whole session, and buffer uploads stayed between 5 and 20 MB per second. The drop comes from the number of models on screen, not from their textures.</p>
           <h2 data-i18n="blog.gakuran.h4">What Roblox says about itself</h2>
@@ -106,7 +163,7 @@ pipelines created  260 (all from the shader cache: 0 misses)</code></pre>
           <figure><img src="stats-panel.webp" width="560" height="585" loading="lazy" alt="A close view of Roblox&#x27;s graphics, performance, timing and draw count stats." data-i18n-attr="alt:blog.gakuran.fig1alt" /><figcaption data-i18n="blog.gakuran.fig1">The same panel, closer.</figcaption></figure>
           <h2 data-i18n="blog.gakuran.h5">What Rosemary counts</h2>
           <p data-i18n="blog.gakuran.p7">One second of ROSEMARY_METAL_STATS at the school, at 53 fps:</p>
-          <pre tabindex="0"><code>rosemary: Metal: stats command_buffers=152/s draws=158880/s dispatches=288/s
+<details class="raw-log"><summary data-i18n="blog.gakuran.c340">The raw log line</summary><pre tabindex="0"><code>rosemary: Metal: stats command_buffers=152/s draws=158880/s dispatches=288/s
   encoders=2877/s barriers=3094/s descriptor_sets=31689/s push_descriptor_writes=237834/s
   buffers_created=17/s buffer_bytes=91006/s set_bytes_calls=128/s set_bytes_bytes=6151/s
   submit_micros=6996/s submit_driver_micros=6769/s submission_queue_depth_peak=4
@@ -118,7 +175,7 @@ pipelines created  260 (all from the shader cache: 0 misses)</code></pre>
   record_jobs=1654431/s record_drain_micros=9241/s
 rosemary: Metal: memory shared_buffers=27MiB gpu0 shared_heap(blocks/held/free)=1/64MiB/48MiB
   private_heap=1/64MiB/51MiB image_heap=2/128MiB/12MiB host_imported=10MiB
-rosemary: Metal: shader cache total hits=1420 misses=0 writes=0 errors=0</code></pre>
+rosemary: Metal: shader cache total hits=1420 misses=0 writes=0 errors=0</code></pre></details>
           <ul>
             <li data-i18n="blog.gakuran.l9">gpu_micros=173236/s is 3.3 ms of GPU time per frame, the same as Roblox's 3.8 ms.</li>
             <li data-i18n="blog.gakuran.l10">record_jobs=1654431/s is about 31 000 jobs per frame for the Metal recording thread: roughly ten per draw, one for each buffer, texture, sampler and state the game sets.</li>
@@ -126,29 +183,108 @@ rosemary: Metal: shader cache total hits=1420 misses=0 writes=0 errors=0</code><
             <li data-i18n="blog.gakuran.l12">The shader cache answered every lookup. The 260 pipelines built during the session came from shaders already translated, so the hitches when entering a new area are pipeline creation in the driver, not translation.</li>
           </ul>
           <p data-i18n="blog.gakuran.p8">ROSEMARY_METAL_PROFILE splits the GPU time by pipeline. Five seconds at the school:</p>
-          <pre tabindex="0"><code>rosemary: Metal: profile over 5.0s: 113808 us/s device time in 131 pipelines, 0 untimed
-rosemary: Metal: profile    15319 us/s  13.5%    7556/s      2.0 us each  air-6b49675c…#0:main0 + air-56660a23…#0:main0
-rosemary: Metal: profile     7496 us/s   6.6%   51520/s      0.1 us each  air-3d4cbaee…#0:main0 + air-e63fc01e…#0:main0
-rosemary: Metal: profile     7042 us/s   6.2%      48/s    145.5 us each  air-16f8c709…#0:main0 + air-93eaadc8…#0:main0
-rosemary: Metal: profile     5905 us/s   5.2%      48/s    122.0 us each  air-595009af…#0:main0 + air-700ef80b…#0:main0
-rosemary: Metal: profile     5752 us/s   5.1%      48/s    118.9 us each  air-1dc38816…#0:main0 [8x5x1 groups of 8x8x1]
-rosemary: Metal: profile     5513 us/s   4.8%      48/s    113.9 us each  air-a30a6ce4…#0:main0 + air-414bb682…#0:main0
-rosemary: Metal: profile     4827 us/s   4.2%    9293/s      0.5 us each  air-462defd5…#0:main0 + air-e7efc71a…#0:main0</code></pre>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gakuran.c84">Share of GPU time by pipeline, the seven largest of 131</figcaption>
+<p class="chart-note" data-i18n="blog.gakuran.c85">Five seconds at the school: 114 ms of GPU time per second in all.</p>
+<div class="hbars">
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c86">air-6b49675c + air-56660a23, 7556/s × 2.0 µs</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.9000" title="air-6b49675c + air-56660a23, 7556/s × 2.0 µs: 13.5%" data-i18n-attr="title:blog.gakuran.c87"></span><span class="hval" data-i18n="blog.gakuran.c88">13.5%</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c89">air-3d4cbaee + air-e63fc01e, 51520/s × 0.1 µs</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.4400" title="air-3d4cbaee + air-e63fc01e, 51520/s × 0.1 µs: 6.6%" data-i18n-attr="title:blog.gakuran.c90"></span><span class="hval" data-i18n="blog.gakuran.c91">6.6%</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c92">air-16f8c709 + air-93eaadc8, 48/s × 145.5 µs</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.4133" title="air-16f8c709 + air-93eaadc8, 48/s × 145.5 µs: 6.2%" data-i18n-attr="title:blog.gakuran.c93"></span><span class="hval" data-i18n="blog.gakuran.c94">6.2%</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c95">air-595009af + air-700ef80b, 48/s × 122.0 µs</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.3467" title="air-595009af + air-700ef80b, 48/s × 122.0 µs: 5.2%" data-i18n-attr="title:blog.gakuran.c96"></span><span class="hval" data-i18n="blog.gakuran.c97">5.2%</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c98">air-1dc38816 (compute), 48/s × 118.9 µs</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.3400" title="air-1dc38816 (compute), 48/s × 118.9 µs: 5.1%" data-i18n-attr="title:blog.gakuran.c99"></span><span class="hval" data-i18n="blog.gakuran.c100">5.1%</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c101">air-a30a6ce4 + air-414bb682, 48/s × 113.9 µs</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.3200" title="air-a30a6ce4 + air-414bb682, 48/s × 113.9 µs: 4.8%" data-i18n-attr="title:blog.gakuran.c102"></span><span class="hval" data-i18n="blog.gakuran.c103">4.8%</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c104">air-462defd5 + air-e7efc71a, 9293/s × 0.5 µs</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.2800" title="air-462defd5 + air-e7efc71a, 9293/s × 0.5 µs: 4.2%" data-i18n-attr="title:blog.gakuran.c105"></span><span class="hval" data-i18n="blog.gakuran.c106">4.2%</span></div>
+</div></div>
+</div>
+<details class="chart-table">
+<summary data-i18n="blog.gakuran.c107">Show the numbers</summary>
+<table>
+<thead><tr><th scope="col">Pipeline</th><th scope="col" data-i18n="blog.gakuran.c108">Share</th><th scope="col" data-i18n="blog.gakuran.c109">Runs per second</th><th scope="col" data-i18n="blog.gakuran.c110">Time each</th></tr></thead><tbody>
+<tr><th scope="row">air-6b49675c + air-56660a23</th><td data-i18n="blog.gakuran.c111">13.5%</td><td>7556</td><td data-i18n="blog.gakuran.c112">2.0 µs</td></tr>
+<tr><th scope="row">air-3d4cbaee + air-e63fc01e</th><td data-i18n="blog.gakuran.c113">6.6%</td><td>51520</td><td data-i18n="blog.gakuran.c114">0.1 µs</td></tr>
+<tr><th scope="row">air-16f8c709 + air-93eaadc8</th><td data-i18n="blog.gakuran.c115">6.2%</td><td>48</td><td data-i18n="blog.gakuran.c116">145.5 µs</td></tr>
+<tr><th scope="row">air-595009af + air-700ef80b</th><td data-i18n="blog.gakuran.c117">5.2%</td><td>48</td><td data-i18n="blog.gakuran.c118">122.0 µs</td></tr>
+<tr><th scope="row">air-1dc38816 (compute)</th><td data-i18n="blog.gakuran.c119">5.1%</td><td>48</td><td data-i18n="blog.gakuran.c120">118.9 µs</td></tr>
+<tr><th scope="row">air-a30a6ce4 + air-414bb682</th><td data-i18n="blog.gakuran.c121">4.8%</td><td>48</td><td data-i18n="blog.gakuran.c122">113.9 µs</td></tr>
+<tr><th scope="row">air-462defd5 + air-e7efc71a</th><td data-i18n="blog.gakuran.c123">4.2%</td><td>9293</td><td data-i18n="blog.gakuran.c124">0.5 µs</td></tr>
+</tbody></table></details>
+</figure>
           <p data-i18n="blog.gakuran.p9">The most expensive pipeline runs 7556 times a second at 2 µs each: that is the bulk of the scene geometry. The ones at 48 per second and over 100 µs each are full-screen passes, once per frame. Together they are about 114 ms of GPU time per second, so even at 150 fps the card would be busy less than a fifth of the time.</p>
           <h2 data-i18n="blog.gakuran.h6">Where the main thread goes</h2>
-          <pre tabindex="0"><code>top -H, at the school (about 54 fps)
-  Main                     86 %
-  RBX Worker (busiest)     56 %
-  metal:record             30 %
-  next RBX Workers         40, 30, 24, 20, 16 %
-
-60 samples of the Main thread (eu-stack), top frame
-  Roblox's own code                          63.3 %
-  waiting (futex, ulock)                     16.6 %
-  Rosemary, malloc                            5.0 %
-  Rosemary, objc::class::is_known             3.3 %
-  Rosemary, Metal (dealloc, mark_modified)    3.4 %
-  Rosemary, other                             8.3 %</code></pre>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gakuran.c125">CPU use by thread at the school, about 54 fps</figcaption>
+<p class="chart-note" data-i18n="blog.gakuran.c126">From top -H.</p>
+<div class="hbars">
+<div class="hrow"><span class="hlabel">Main</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.8600" title="Main: 86%"></span><span class="hval">86%</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c127">RBX Worker, the busiest</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.5600" title="RBX Worker, the busiest: 56%" data-i18n-attr="title:blog.gakuran.c128"></span><span class="hval">56%</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c129">RBX Worker, 2nd</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.4000" title="RBX Worker, 2nd: 40%" data-i18n-attr="title:blog.gakuran.c130"></span><span class="hval">40%</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel">metal:record</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.3000" title="metal:record: 30%"></span><span class="hval">30%</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c131">RBX Worker, 3rd</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.3000" title="RBX Worker, 3rd: 30%" data-i18n-attr="title:blog.gakuran.c132"></span><span class="hval">30%</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c133">RBX Worker, 4th</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.2400" title="RBX Worker, 4th: 24%" data-i18n-attr="title:blog.gakuran.c134"></span><span class="hval">24%</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c135">RBX Worker, 5th</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.2000" title="RBX Worker, 5th: 20%" data-i18n-attr="title:blog.gakuran.c136"></span><span class="hval">20%</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c137">RBX Worker, 6th</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.1600" title="RBX Worker, 6th: 16%" data-i18n-attr="title:blog.gakuran.c138"></span><span class="hval">16%</span></div>
+</div></div>
+</div>
+<details class="chart-table">
+<summary data-i18n="blog.gakuran.c139">Show the numbers</summary>
+<table>
+<thead><tr><th scope="col">Thread</th><th scope="col">CPU</th></tr></thead><tbody>
+<tr><th scope="row">Main</th><td>86%</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c140">RBX Worker, the busiest</th><td>56%</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c141">RBX Worker, 2nd</th><td>40%</td></tr>
+<tr><th scope="row">metal:record</th><td>30%</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c142">RBX Worker, 3rd</th><td>30%</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c143">RBX Worker, 4th</th><td>24%</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c144">RBX Worker, 5th</th><td>20%</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c145">RBX Worker, 6th</th><td>16%</td></tr>
+</tbody></table></details>
+</figure>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gakuran.c146">Where the main thread's 60 samples were</figcaption>
+<p class="chart-note" data-i18n="blog.gakuran.c147">Rosemary's 20% is malloc 5.0%, objc::class::is_known 3.3%, Metal 3.4% (dealloc, mark_modified) and 8.3% elsewhere.</p>
+<div class="segbar">
+<span class="seg s2 ink-dark" style="flex-basis:63.3%" title="Roblox&#x27;s own code: 63.3%" data-i18n-attr="title:blog.gakuran.c148"><span>63%</span></span>
+<span class="seg s3 ink-light" style="flex-basis:16.6%" title="Waiting (futex, ulock): 16.6%" data-i18n-attr="title:blog.gakuran.c149"><span>17%</span></span>
+<span class="seg s1 ink-dark" style="flex-basis:20.0%" title="Rosemary: 20%"><span>20%</span></span>
+</div>
+<ul class="chart-legend"><li><span class="key s2" aria-hidden="true"></span><span data-i18n="blog.gakuran.c150">Roblox's own code</span></li><li><span class="key s3" aria-hidden="true"></span><span data-i18n="blog.gakuran.c151">Waiting (futex, ulock)</span></li><li><span class="key s1" aria-hidden="true"></span><span>Rosemary</span></li></ul>
+<details class="chart-table">
+<summary data-i18n="blog.gakuran.c152">Show the numbers</summary>
+<table>
+<thead><tr><th scope="col" data-i18n="blog.gakuran.c153">Part</th><th scope="col" data-i18n="blog.gakuran.c154">Share</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="blog.gakuran.c155">Roblox's own code</th><td data-i18n="blog.gakuran.c156">63.3%</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c157">Waiting (futex, ulock)</th><td data-i18n="blog.gakuran.c158">16.6%</td></tr>
+<tr><th scope="row">Rosemary</th><td>20%</td></tr>
+</tbody></table></details>
+</figure>
           <p data-i18n="blog.gakuran.p10">The main thread is the one that records the frame, and at the school it is busy 86% of the time. Almost two thirds of its samples are in Roblox's own code. About a fifth are in Rosemary. Even with Rosemary at zero cost, the school would reach about 70 fps on this CPU at graphics level 21.</p>
           <h2 data-i18n="blog.gakuran.h7">A lock in every retain</h2>
           <p data-i18n="blog.gakuran.p11">One Rosemary function stood out in the samples: objc::class::is_known, which every Objective-C retain and release calls to tell a class from an ordinary object. It should cost a compare. It first checks the arena where Rosemary builds its classes, and then a range that covers every class built outside it. Only a pointer inside that range goes on to a hash map behind a lock.</p>
@@ -167,33 +303,137 @@ rosemary: Metal: profile     4827 us/s   4.2%    9293/s      0.5 us each  air-46
           <p data-i18n="blog.gakuran.p15">At the same draw counts, the second session was 9 to 19% slower than the first. That is not a clean comparison: the second session had far more stack sampling at graphics level 21, and each sample stops every thread of the game for a moment, and the crowd and the route were not the same. The controlled test below settles it: with and without the filter, the frame rate is the same. The slowdown came from the sampling, and the filter is not worth its code.</p>
           <h2 data-i18n="blog.gakuran.h8">The second session: graphics settings</h2>
           <p data-i18n="blog.gakuran.p16">The second session started at the top level, then turned on the game's own performance options, then went down to levels 5, 3 and 1. Each part is long enough to stand on its own:</p>
-          <pre tabindex="0"><code>graphics level            seconds   fps mean  median  5% low   draws/frame   GPU
-10 (stats: level 21)         545        54      52      44         2962     4.2 ms
-10 + in-game perf options    226        72      70      53         1796     2.5 ms
- 5 + options                 274        82      82      70         1108     0.9 ms
- 3 + options                 116        87      87      74         1142     0.7 ms
- 1 + options                 174        97      96      78          664     0.6 ms</code></pre>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gakuran.c159">Frame rate by graphics level</figcaption>
+<ul class="chart-legend"><li><span class="key s1" aria-hidden="true"></span><span data-i18n="blog.gakuran.c160">Mean</span></li><li><span class="key s2" aria-hidden="true"></span><span data-i18n="blog.gakuran.c161">5% low</span></li></ul>
+<div class="hbars">
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c162">10 (stats: level 21)</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.5400" title="10 (stats: level 21), Mean: 54 fps" data-i18n-attr="title:blog.gakuran.c163"></span><span class="hval">54 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.4400" title="10 (stats: level 21), 5% low: 44 fps" data-i18n-attr="title:blog.gakuran.c164"></span><span class="hval">44 fps</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c165">10 + in-game options</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.7200" title="10 + in-game options, Mean: 72 fps" data-i18n-attr="title:blog.gakuran.c166"></span><span class="hval">72 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.5300" title="10 + in-game options, 5% low: 53 fps" data-i18n-attr="title:blog.gakuran.c167"></span><span class="hval">53 fps</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c168">5 + options</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.8200" title="5 + options, Mean: 82 fps" data-i18n-attr="title:blog.gakuran.c169"></span><span class="hval">82 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.7000" title="5 + options, 5% low: 70 fps" data-i18n-attr="title:blog.gakuran.c170"></span><span class="hval">70 fps</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c171">3 + options</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.8700" title="3 + options, Mean: 87 fps" data-i18n-attr="title:blog.gakuran.c172"></span><span class="hval">87 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.7400" title="3 + options, 5% low: 74 fps" data-i18n-attr="title:blog.gakuran.c173"></span><span class="hval">74 fps</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c174">1 + options</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.9700" title="1 + options, Mean: 97 fps" data-i18n-attr="title:blog.gakuran.c175"></span><span class="hval">97 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.7800" title="1 + options, 5% low: 78 fps" data-i18n-attr="title:blog.gakuran.c176"></span><span class="hval">78 fps</span></div>
+</div></div>
+</div>
+<details class="chart-table">
+<summary data-i18n="blog.gakuran.c177">Show the numbers</summary>
+<table>
+<thead><tr><th scope="col" data-i18n="blog.gakuran.c178">Graphics level</th><th scope="col" data-i18n="blog.gakuran.c179">Seconds</th><th scope="col" data-i18n="blog.gakuran.c180">fps mean</th><th scope="col" data-i18n="blog.gakuran.c181">Median</th><th scope="col" data-i18n="blog.gakuran.c182">5% low</th><th scope="col" data-i18n="blog.gakuran.c183">Draws per frame</th><th scope="col">GPU</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="blog.gakuran.c184">10 (stats: level 21)</th><td>545</td><td>54</td><td>52</td><td>44</td><td>2 962</td><td data-i18n="blog.gakuran.c185">4.2 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c186">10 + in-game options</th><td>226</td><td>72</td><td>70</td><td>53</td><td>1 796</td><td data-i18n="blog.gakuran.c187">2.5 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c188">5 + options</th><td>274</td><td>82</td><td>82</td><td>70</td><td>1 108</td><td data-i18n="blog.gakuran.c189">0.9 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c190">3 + options</th><td>116</td><td>87</td><td>87</td><td>74</td><td>1 142</td><td data-i18n="blog.gakuran.c191">0.7 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c192">1 + options</th><td>174</td><td>97</td><td>96</td><td>78</td><td>664</td><td data-i18n="blog.gakuran.c193">0.6 ms</td></tr>
+</tbody></table></details>
+</figure>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gakuran.c194">Draw calls per frame by graphics level</figcaption>
+<div class="hbars">
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c195">10 (stats: level 21)</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.9873" title="10 (stats: level 21): 2 962" data-i18n-attr="title:blog.gakuran.c196"></span><span class="hval">2 962</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c197">10 + in-game options</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.5987" title="10 + in-game options: 1 796" data-i18n-attr="title:blog.gakuran.c198"></span><span class="hval">1 796</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c199">5 + options</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.3693" title="5 + options: 1 108" data-i18n-attr="title:blog.gakuran.c200"></span><span class="hval">1 108</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c201">3 + options</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.3807" title="3 + options: 1 142" data-i18n-attr="title:blog.gakuran.c202"></span><span class="hval">1 142</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c203">1 + options</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.2213" title="1 + options: 664" data-i18n-attr="title:blog.gakuran.c204"></span><span class="hval">664</span></div>
+</div></div>
+</div>
+<details class="chart-table">
+<summary data-i18n="blog.gakuran.c205">Show the numbers</summary>
+<table>
+<thead><tr><th scope="col" data-i18n="blog.gakuran.c206">Graphics level</th><th scope="col" data-i18n="blog.gakuran.c207">Seconds</th><th scope="col" data-i18n="blog.gakuran.c208">fps mean</th><th scope="col" data-i18n="blog.gakuran.c209">Median</th><th scope="col" data-i18n="blog.gakuran.c210">5% low</th><th scope="col" data-i18n="blog.gakuran.c211">Draws per frame</th><th scope="col">GPU</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="blog.gakuran.c212">10 (stats: level 21)</th><td>545</td><td>54</td><td>52</td><td>44</td><td>2 962</td><td data-i18n="blog.gakuran.c213">4.2 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c214">10 + in-game options</th><td>226</td><td>72</td><td>70</td><td>53</td><td>1 796</td><td data-i18n="blog.gakuran.c215">2.5 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c216">5 + options</th><td>274</td><td>82</td><td>82</td><td>70</td><td>1 108</td><td data-i18n="blog.gakuran.c217">0.9 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c218">3 + options</th><td>116</td><td>87</td><td>87</td><td>74</td><td>1 142</td><td data-i18n="blog.gakuran.c219">0.7 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c220">1 + options</th><td>174</td><td>97</td><td>96</td><td>78</td><td>664</td><td data-i18n="blog.gakuran.c221">0.6 ms</td></tr>
+</tbody></table></details>
+</figure>
           <p data-i18n="blog.gakuran.p17">The game's performance options cut about 40% of the draws and gave 33% more frames. Level 5 gave another 14%. Below 5, the draws hardly mattered: at level 1 the GPU worked 0.6 ms per frame and the game still stayed under 100 fps.</p>
-          <pre tabindex="0"><code>graphics level 5, main thread (60 samples)
-  Roblox's own code      56.7 %
-  waiting                31.7 %
-  Rosemary               11.7 %   (mostly malloc)
-
-busiest RBX Worker (60 samples)
-  Roblox's own code      43.3 %
-  darwin::wait_word      26.7 %
-  darwin::ulock::wait    25.0 %
-  Rosemary                5.0 %</code></pre>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gakuran.c222">Graphics level 5: the main thread's 60 samples</figcaption>
+<div class="segbar">
+<span class="seg s2 ink-dark" style="flex-basis:56.7%" title="Roblox&#x27;s own code: 56.7%" data-i18n-attr="title:blog.gakuran.c223"><span>57%</span></span>
+<span class="seg s3 ink-light" style="flex-basis:31.7%" title="Waiting: 31.7%" data-i18n-attr="title:blog.gakuran.c224"><span>32%</span></span>
+<span class="seg s1 ink-dark" style="flex-basis:11.7%" title="Rosemary, mostly malloc: 11.7%" data-i18n-attr="title:blog.gakuran.c225"><span>12%</span></span>
+</div>
+<ul class="chart-legend"><li><span class="key s2" aria-hidden="true"></span><span data-i18n="blog.gakuran.c226">Roblox's own code</span></li><li><span class="key s3" aria-hidden="true"></span><span data-i18n="blog.gakuran.c227">Waiting</span></li><li><span class="key s1" aria-hidden="true"></span><span data-i18n="blog.gakuran.c228">Rosemary, mostly malloc</span></li></ul>
+<details class="chart-table">
+<summary data-i18n="blog.gakuran.c229">Show the numbers</summary>
+<table>
+<thead><tr><th scope="col" data-i18n="blog.gakuran.c230">Part</th><th scope="col" data-i18n="blog.gakuran.c231">Share</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="blog.gakuran.c232">Roblox's own code</th><td data-i18n="blog.gakuran.c233">56.7%</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c234">Waiting</th><td data-i18n="blog.gakuran.c235">31.7%</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c236">Rosemary, mostly malloc</th><td data-i18n="blog.gakuran.c237">11.7%</td></tr>
+</tbody></table></details>
+</figure>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gakuran.c238">Graphics level 5: the busiest RBX Worker's 60 samples</figcaption>
+<div class="segbar">
+<span class="seg s2 ink-dark" style="flex-basis:43.3%" title="Roblox&#x27;s own code: 43.3%" data-i18n-attr="title:blog.gakuran.c239"><span>43%</span></span>
+<span class="seg s3 ink-light" style="flex-basis:51.7%" title="Waiting (darwin::wait_word 26.7%, darwin::ulock::wait 25.0%): 51.7%" data-i18n-attr="title:blog.gakuran.c240"><span>52%</span></span>
+<span class="seg s1 ink-dark" style="flex-basis:5.0%" title="Rosemary: 5%"></span>
+</div>
+<ul class="chart-legend"><li><span class="key s2" aria-hidden="true"></span><span data-i18n="blog.gakuran.c241">Roblox's own code</span></li><li><span class="key s3" aria-hidden="true"></span><span data-i18n="blog.gakuran.c242">Waiting (darwin::wait_word 26.7%, darwin::ulock::wait 25.0%)</span></li><li><span class="key s1" aria-hidden="true"></span><span>Rosemary, 5%</span></li></ul>
+<details class="chart-table">
+<summary data-i18n="blog.gakuran.c243">Show the numbers</summary>
+<table>
+<thead><tr><th scope="col" data-i18n="blog.gakuran.c244">Part</th><th scope="col" data-i18n="blog.gakuran.c245">Share</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="blog.gakuran.c246">Roblox's own code</th><td data-i18n="blog.gakuran.c247">43.3%</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c248">Waiting (darwin::wait_word 26.7%, darwin::ulock::wait 25.0%)</th><td data-i18n="blog.gakuran.c249">51.7%</td></tr>
+<tr><th scope="row">Rosemary</th><td>5%</td></tr>
+</tbody></table></details>
+</figure>
           <p data-i18n="blog.gakuran.p18">At level 5 the limit moved. The main thread spent a third of its samples waiting, and the busiest Roblox worker spent half of its samples in ulock waits, the way Roblox's job system hands work from one thread to another. From here, the frame rate is Roblox's own CPU work plus the time its threads take to wake each other. Rosemary's part of that is how long a guest __ulock_wait spins before it sleeps.</p>
           <h2 data-i18n="blog.gakuran.h9">Controlled tests</h2>
           <p data-i18n="blog.gakuran.p19">Walking around mixes too many things into each number, so the last three runs stood still at one spot facing the school, with the same settings, and nothing sampled the threads. Each run is a fresh start of the game, measured over the first minute and a half after stopping:</p>
-          <pre tabindex="0"><code>one spot facing the school, quality 10 + in-game performance options, standing still,
-no stack sampling, about 90 s per run, the first seconds after stopping
-
-run  build              Metal recorded on   seconds  fps mean  min  draws/frame  worst gap
-A    with the filter    the game's thread        86      73.6    53         2326      51 ms
-B    with the filter    its own thread          104      81.9    67         2219      36 ms
-C    without filter     its own thread           71      83.0    70         2153      44 ms</code></pre>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gakuran.c250">Three runs standing still facing the school</figcaption>
+<p class="chart-note" data-i18n="blog.gakuran.c251">Quality 10 with the in-game performance options, no stack sampling, about 90 s per run, each a fresh start of the game.</p>
+<ul class="chart-legend"><li><span class="key s1" aria-hidden="true"></span><span data-i18n="blog.gakuran.c252">Mean</span></li><li><span class="key s2" aria-hidden="true"></span><span data-i18n="blog.gakuran.c253">Minimum</span></li></ul>
+<div class="hbars">
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c254">A: filter, Metal on the game's thread</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.7360" title="A: filter, Metal on the game&#x27;s thread, Mean: 73.6 fps" data-i18n-attr="title:blog.gakuran.c255"></span><span class="hval" data-i18n="blog.gakuran.c256">73.6 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.5300" title="A: filter, Metal on the game&#x27;s thread, Minimum: 53 fps" data-i18n-attr="title:blog.gakuran.c257"></span><span class="hval">53 fps</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c258">B: filter, Metal on its own thread</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.8190" title="B: filter, Metal on its own thread, Mean: 81.9 fps" data-i18n-attr="title:blog.gakuran.c259"></span><span class="hval" data-i18n="blog.gakuran.c260">81.9 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.6700" title="B: filter, Metal on its own thread, Minimum: 67 fps" data-i18n-attr="title:blog.gakuran.c261"></span><span class="hval">67 fps</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c262">C: no filter, Metal on its own thread</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.8300" title="C: no filter, Metal on its own thread, Mean: 83.0 fps" data-i18n-attr="title:blog.gakuran.c263"></span><span class="hval" data-i18n="blog.gakuran.c264">83.0 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.7000" title="C: no filter, Metal on its own thread, Minimum: 70 fps" data-i18n-attr="title:blog.gakuran.c265"></span><span class="hval">70 fps</span></div>
+</div></div>
+</div>
+<details class="chart-table">
+<summary data-i18n="blog.gakuran.c266">Show the numbers</summary>
+<table>
+<thead><tr><th scope="col" data-i18n="blog.gakuran.c267">Run</th><th scope="col" data-i18n="blog.gakuran.c268">Seconds</th><th scope="col" data-i18n="blog.gakuran.c269">fps mean</th><th scope="col" data-i18n="blog.gakuran.c270">Minimum</th><th scope="col" data-i18n="blog.gakuran.c271">Draws per frame</th><th scope="col" data-i18n="blog.gakuran.c272">Worst gap</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="blog.gakuran.c273">A: filter, Metal on the game's thread</th><td>86</td><td data-i18n="blog.gakuran.c274">73.6</td><td>53</td><td>2 326</td><td>51 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c275">B: filter, Metal on its own thread</th><td>104</td><td data-i18n="blog.gakuran.c276">81.9</td><td>67</td><td>2 219</td><td>36 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c277">C: no filter, Metal on its own thread</th><td>71</td><td data-i18n="blog.gakuran.c278">83.0</td><td>70</td><td>2 153</td><td>44 ms</td></tr>
+</tbody></table></details>
+</figure>
           <ul>
             <li data-i18n="blog.gakuran.l13">Metal on its own thread (B against A): about 6% more frames once the draw counts are matched, a minimum 26% higher, and a worst gap a third shorter. Ginrose keeps it on.</li>
             <li data-i18n="blog.gakuran.l14">The is_known filter (B against C): no difference outside the noise. It is dropped.</li>
@@ -203,17 +443,60 @@ C    without filter     its own thread           71      83.0    70         2153
           <h2 data-i18n="blog.gakuran.h10">A cheaper handover</h2>
           <p data-i18n="blog.gakuran.p21">Each of those jobs was a boxed closure: one allocation on the game's thread and one free on the recording thread. Each job also held its encoder and its buffers with a retain, released again on the other thread. Now a job is kept inline in its batch of 64, and the batch holds each object it names once, until the last call that names it has run.</p>
           <p data-i18n="blog.gakuran.p22">That made each call cheap, but the game's thread still waited for the recording thread once per frame. The wait was in -addCompletedHandler:, which emptied the queue first, so -commit and -presentDrawable: found it empty. Now commit, the handlers, presents and new compute encoders go into the queue too. Commit still reads what the CPU wrote to managed buffers on the game's thread, at the moment the game commits, because the game may write them again as soon as commit returns. A command buffer with a blit that copies from host pages still waits as before; facing the school, that was 7 seconds out of 90.</p>
-          <pre tabindex="0"><code>same spot and settings as above, Metal on its own thread, no stack sampling
-C is run C from above, measured over all 119 s it stood still rather than the first 71
-
-run  build                                seconds  fps mean  min  draws/frame  worst gap  wait for the queue
-C    dev_production as it was                 119      82.6   70         2169      44 ms           49 ms/s
-D    jobs without a box or a retain each       85      82.4   73         2370      39 ms           40 ms/s
-E    D + commit on the recording thread        99      86.2   70         2144      51 ms          0.2 ms/s
-
-frame time at 2153 draws per frame, from each run's own fit of frame time against draws
-C  12.06 ms   (82.9 fps)
-E  11.66 ms   (85.8 fps)</code></pre>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gakuran.c279">The same spot with a cheaper handover</figcaption>
+<p class="chart-note" data-i18n="blog.gakuran.c280">C is run C from above, measured over all 119 s it stood still rather than the first 71.</p>
+<ul class="chart-legend"><li><span class="key s1" aria-hidden="true"></span><span data-i18n="blog.gakuran.c281">Mean</span></li><li><span class="key s2" aria-hidden="true"></span><span data-i18n="blog.gakuran.c282">Minimum</span></li></ul>
+<div class="hbars">
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c283">C: dev_production as it was</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.8260" title="C: dev_production as it was, Mean: 82.6 fps" data-i18n-attr="title:blog.gakuran.c284"></span><span class="hval" data-i18n="blog.gakuran.c285">82.6 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.7000" title="C: dev_production as it was, Minimum: 70 fps" data-i18n-attr="title:blog.gakuran.c286"></span><span class="hval">70 fps</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c287">D: jobs without a box or a retain each</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.8240" title="D: jobs without a box or a retain each, Mean: 82.4 fps" data-i18n-attr="title:blog.gakuran.c288"></span><span class="hval" data-i18n="blog.gakuran.c289">82.4 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.7300" title="D: jobs without a box or a retain each, Minimum: 73 fps" data-i18n-attr="title:blog.gakuran.c290"></span><span class="hval">73 fps</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c291">E: D + commit on the recording thread</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.8620" title="E: D + commit on the recording thread, Mean: 86.2 fps" data-i18n-attr="title:blog.gakuran.c292"></span><span class="hval" data-i18n="blog.gakuran.c293">86.2 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.7000" title="E: D + commit on the recording thread, Minimum: 70 fps" data-i18n-attr="title:blog.gakuran.c294"></span><span class="hval">70 fps</span></div>
+</div></div>
+</div>
+<details class="chart-table">
+<summary data-i18n="blog.gakuran.c295">Show the numbers</summary>
+<table>
+<thead><tr><th scope="col" data-i18n="blog.gakuran.c296">Run</th><th scope="col" data-i18n="blog.gakuran.c297">Seconds</th><th scope="col" data-i18n="blog.gakuran.c298">fps mean</th><th scope="col" data-i18n="blog.gakuran.c299">Minimum</th><th scope="col" data-i18n="blog.gakuran.c300">Draws per frame</th><th scope="col" data-i18n="blog.gakuran.c301">Worst gap</th><th scope="col" data-i18n="blog.gakuran.c302">Wait for the queue</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="blog.gakuran.c303">C: dev_production as it was</th><td>119</td><td data-i18n="blog.gakuran.c304">82.6</td><td>70</td><td>2 169</td><td>44 ms</td><td>49 ms/s</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c305">D: jobs without a box or a retain each</th><td>85</td><td data-i18n="blog.gakuran.c306">82.4</td><td>73</td><td>2 370</td><td>39 ms</td><td>40 ms/s</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c307">E: D + commit on the recording thread</th><td>99</td><td data-i18n="blog.gakuran.c308">86.2</td><td>70</td><td>2 144</td><td>51 ms</td><td data-i18n="blog.gakuran.c309">0.2 ms/s</td></tr>
+</tbody></table></details>
+</figure>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gakuran.c310">How long the game's thread waited for the recording thread, per second</figcaption>
+<div class="hbars">
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c311">C: dev_production as it was</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.9800" title="C: dev_production as it was: 49 ms/s" data-i18n-attr="title:blog.gakuran.c312"></span><span class="hval">49 ms/s</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c313">D: jobs without a box or a retain each</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.8000" title="D: jobs without a box or a retain each: 40 ms/s" data-i18n-attr="title:blog.gakuran.c314"></span><span class="hval">40 ms/s</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gakuran.c315">E: D + commit on the recording thread</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.0040" title="E: D + commit on the recording thread: 0.2 ms/s" data-i18n-attr="title:blog.gakuran.c316"></span><span class="hval" data-i18n="blog.gakuran.c317">0.2 ms/s</span></div>
+</div></div>
+</div>
+<details class="chart-table">
+<summary data-i18n="blog.gakuran.c318">Show the numbers</summary>
+<table>
+<thead><tr><th scope="col" data-i18n="blog.gakuran.c319">Run</th><th scope="col" data-i18n="blog.gakuran.c320">Seconds</th><th scope="col" data-i18n="blog.gakuran.c321">fps mean</th><th scope="col" data-i18n="blog.gakuran.c322">Minimum</th><th scope="col" data-i18n="blog.gakuran.c323">Draws per frame</th><th scope="col" data-i18n="blog.gakuran.c324">Worst gap</th><th scope="col" data-i18n="blog.gakuran.c325">Wait for the queue</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="blog.gakuran.c326">C: dev_production as it was</th><td>119</td><td data-i18n="blog.gakuran.c327">82.6</td><td>70</td><td>2 169</td><td>44 ms</td><td>49 ms/s</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c328">D: jobs without a box or a retain each</th><td>85</td><td data-i18n="blog.gakuran.c329">82.4</td><td>73</td><td>2 370</td><td>39 ms</td><td>40 ms/s</td></tr>
+<tr><th scope="row" data-i18n="blog.gakuran.c330">E: D + commit on the recording thread</th><td>99</td><td data-i18n="blog.gakuran.c331">86.2</td><td>70</td><td>2 144</td><td>51 ms</td><td data-i18n="blog.gakuran.c332">0.2 ms/s</td></tr>
+</tbody></table></details>
+</figure>
+<figure class="chart"><figcaption class="chart-title" data-i18n="blog.gakuran.c333">At matched draws, from each run's own fit of frame time against draws</figcaption><div class="tiles">
+<div class="tile"><span class="tile-label" data-i18n="blog.gakuran.c334">C, frame time at 2153 draws</span><span class="tile-value" data-i18n="blog.gakuran.c335">12.06 ms</span></div>
+<div class="tile"><span class="tile-label" data-i18n="blog.gakuran.c336">E, frame time at 2153 draws</span><span class="tile-value" data-i18n="blog.gakuran.c337">11.66 ms</span></div>
+<div class="tile"><span class="tile-label" data-i18n="blog.gakuran.c338">Frame time saved</span><span class="tile-value" data-i18n="blog.gakuran.c339">0.40 ms (3.3%)</span></div>
+</div></figure>
           <ul>
             <li data-i18n="blog.gakuran.l16">D draws 9% more per frame than C and keeps the same frame rate: each draw got cheaper, but the wait for the queue stayed.</li>
             <li data-i18n="blog.gakuran.l17">E, at about the same draw count as C, makes about 4% more frames, and the game's thread stops waiting for the recording thread.</li>
@@ -242,6 +525,6 @@ E  11.66 ms   (85.8 fps)</code></pre>
       </div>
     </footer>
 
-    <script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/blog.js?v=20261210-1"></script>
+    <script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/blog.js?v=20261210-2"></script>
   </body>
 </html>

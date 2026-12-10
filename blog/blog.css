@@ -204,6 +204,54 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-lit); ou
 .post-body strong { color: var(--text); }
 .post-body > .post-sign { margin-top: 2.4em; color: var(--muted); }
 
+/* Graficos dos posts: HTML puro, pra reflowar no celular e o i18n trocar o texto.
+   s1 = acento do site, s2 = azul, s3 = cinza (espera/ocioso). */
+.post-body { --s1: #ff2d62; --s2: #338ced; --s3: #6b7280; --ink-dark: #0b0a0b; --ink-light: #ffffff; }
+.chart { margin-inline: 0; padding: 18px 18px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(0, 0, 0, 0.45); }
+.chart .chart-title { color: var(--text); font-weight: 500; font-size: 0.98rem; line-height: 1.4; }
+.chart .chart-note { margin: 4px 0 0; color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 0 0; padding: 0; list-style: none; color: var(--soft-text); font-size: 0.84rem; }
+.post-body .chart-legend li + li { margin-top: 0; }
+.chart-legend .key { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 2px; vertical-align: -1px; }
+.s1 { background: var(--s1); } .s2 { background: var(--s2); } .s3 { background: var(--s3); }
+.hbars { display: grid; gap: 10px; margin-top: 14px; }
+.hrow { display: grid; grid-template-columns: minmax(6.5em, 34%) 1fr; gap: 12px; align-items: center; }
+.hlabel { color: var(--soft-text); font-size: 0.86rem; line-height: 1.35; }
+.hgroup { display: grid; gap: 3px; border-left: 1px solid var(--line-strong); }
+.htrack { display: flex; align-items: center; gap: 8px; min-height: 16px; }
+.hbar { display: block; height: 12px; width: calc((100% - 5.5em) * var(--f)); border-radius: 0 4px 4px 0; transition: filter 0.15s; }
+.hgroup:has(.htrack + .htrack) .hbar { height: 10px; }
+.hbar:hover { filter: brightness(1.25); }
+.hval { color: var(--text); font-size: 0.82rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.segbar { display: flex; gap: 2px; height: 28px; margin-top: 14px; }
+.seg { display: flex; align-items: center; min-width: 0; padding-left: 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 500; overflow: hidden; transition: filter 0.15s; }
+.seg:hover { filter: brightness(1.2); }
+.ink-dark { color: var(--ink-dark); } .ink-light { color: var(--ink-light); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; }
+.chart .tiles { margin-top: 12px; }
+.tile { padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255, 255, 255, 0.03); }
+.tile-label { display: block; color: var(--muted); font-size: 0.8rem; line-height: 1.35; }
+.tile-value { display: block; margin-top: 4px; color: var(--text); font-size: 1.45rem; font-weight: 500; line-height: 1.2; }
+.chart-table { margin-top: 12px; font-size: 0.84rem; }
+.chart-table summary, .raw-log summary { cursor: pointer; color: var(--muted); width: fit-content; }
+.chart-table summary:hover, .raw-log summary:hover { color: var(--text); }
+.chart-table table { width: 100%; margin-top: 8px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.chart-table th, .chart-table td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; color: var(--soft-text); }
+.chart-table thead th { color: var(--muted); }
+.raw-log pre { margin-top: 10px; }
+.specs { display: grid; gap: 0; margin: 0; padding: 4px 18px; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(0, 0, 0, 0.45); }
+.specs > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.specs > div:last-child { border-bottom: 0; }
+.specs dt { color: var(--muted); font-size: 0.86rem; }
+.specs dd { margin: 0; color: var(--soft-text); font-size: 0.92rem; line-height: 1.5; }
+@media (max-width: 560px) {
+  .hrow { grid-template-columns: 1fr; gap: 4px; }
+  .specs > div { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (forced-colors: active) {
+  .hbar, .seg, .chart-legend .key { forced-color-adjust: none; border: 1px solid CanvasText; }
+}
+
 .site-foot { border-top: 1px solid var(--line); padding-block: 24px 36px; color: var(--muted); font-size: 0.88rem; }
 .site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 .site-foot a { color: var(--soft-text); }
