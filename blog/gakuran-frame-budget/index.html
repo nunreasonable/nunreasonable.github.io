@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gakuran and the frame budget · daeese</title>
+    <meta name="description" content="Two profiling sessions of a heavy Roblox map under Ginrose: where each frame&#x27;s time goes, why the school drops to 50 fps, what the graphics settings change, and what Rosemary can change." />
+    <link rel="canonical" href="https://daeese.me/blog/gakuran-frame-budget/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="daeese.me" />
+    <meta property="og:title" content="Gakuran and the frame budget · daeese" />
+    <meta property="og:description" content="Two profiling sessions of a heavy Roblox map under Ginrose: where each frame&#x27;s time goes, why the school drops to 50 fps, what the graphics settings change, and what Rosemary can change." />
+    <meta property="og:url" content="https://daeese.me/blog/gakuran-frame-budget/" />
+    <meta property="og:image" content="https://daeese.me/filearchive/og-banner.png?v=5" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ff2d62" />
+    <link rel="icon" type="image/svg+xml" href="../../filearchive/brand/favicon.svg?v=20261015" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../filearchive/favicon-180.png?v=20261015" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../filearchive/i18n/i18n.css" />
+    <link rel="stylesheet" href="../blog.css?v=20261129-4" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-brand" href="../../">daeese<span>.</span></a>
+      <div class="nav-end">
+        <nav class="nav-links" aria-label="Sections" data-i18n-attr="aria-label:blog.nav.label">
+          <a href="../../#work" data-i18n="blog.nav.work">Work</a>
+          <a href="../" data-i18n="blog.nav.blog">Blog</a>
+        </nav>
+        <div data-i18n-switcher></div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <article class="post">
+        <a class="post-back" href="../" data-i18n="blog.allPosts">← All posts</a>
+        <div class="meta">
+          <time datetime="2026-12-09" data-i18n="blog.gakuran.date">December 9, 2026</time>
+          <ul class="tags"><li data-i18n="blog.tag.ginrose">Ginrose</li><li data-i18n="blog.tag.rosemary">Rosemary</li><li data-i18n="blog.tag.performance">Performance</li></ul>
+        </div>
+        <h1 data-i18n="blog.gakuran.title">Gakuran and the frame budget</h1>
+        <p class="dek" data-i18n="blog.gakuran.dek">Two profiling sessions of a heavy Roblox map under Ginrose: where each frame's time goes, why the school drops to 50 fps, what the graphics settings change, and what Rosemary can change.</p>
+
+        <div class="post-body">
+          <p data-i18n="blog.gakuran.p0">The target for this session was 150 fps in a heavy Roblox map, a school with cherry trees, snow, lamp posts and a few hundred students. Ginrose ran it on Linux through ginrose-rosemary with every Metal counter turned on, and a sampler watched the threads from outside. A second session then tried a fix in Rosemary and walked the graphics settings down from the top. This is the full report: the numbers, the logs, and what came out of both.</p>
+          <h2 data-i18n="blog.gakuran.h0">The setup</h2>
+          <ul>
+            <li data-i18n="blog.gakuran.l0">Ginrose on the dev channel, ginrose-rosemary from dev_production, Roblox 0.750.0.7502041.</li>
+            <li data-i18n="blog.gakuran.l1">1920 × 1080, mailbox presentation, no frame cap, GameMode on, guest threads pinned to the performance cores, Metal recorded on its own thread.</li>
+            <li data-i18n="blog.gakuran.l2">ROSEMARY_METAL_STATS=1 prints every Metal counter once a second. ROSEMARY_METAL_PROFILE=1 times every draw on the GPU and totals the time per pipeline.</li>
+            <li data-i18n="blog.gakuran.l3">Rosemary's own CPU sampler, ROSEMARY_PROFILE, exists only in the macOS build, so on Linux the threads were sampled with eu-stack.</li>
+          </ul>
+          <h2 data-i18n="blog.gakuran.h1">The test machine</h2>
+          <pre tabindex="0"><code>CPU        Intel Core i5-12600K, 6 performance + 4 efficiency cores, 16 threads,
+           up to 4.9 GHz, 20 MB L3, governor "performance"
+RAM        32 GB
+GPU        NVIDIA GeForce RTX 5060 Ti 16 GB, PCIe 5.0 x8
+driver     NVIDIA 595.112.07 (proprietary), Vulkan
+display    1920 x 1080 at 200 Hz over DisplayPort (the game's screen)
+OS         Gentoo Linux, kernel 6.18.65, Hyprland 0.57.2 (Wayland), GameMode 1.8.1
+launcher   Ginrose 26.1.1, dev channel
+runtime    ginrose-rosemary, dev channel build of December 9
+game       Roblox 0.750.0.7502041, graphics mode Manual
+Rosemary   mailbox presentation, no frame cap, Metal device 10de:2d04 (the RTX),
+           guest threads pinned to the performance cores, longer ulock spin</code></pre>
+          <p data-i18n="blog.gakuran.p1">The frame rate in this report depends on single-thread CPU speed more than on anything else: a faster core moves every number up, and a faster GPU moves none of them.</p>
+          <h2 data-i18n="blog.gakuran.h2">The first session</h2>
+          <pre tabindex="0"><code>seconds measured   866  (14 min 26 s)
+fps                mean 63   median 57   5th percentile 44   peak 204
+
+  below 60 fps     506 s   58%
+  60 to 100        302 s   35%
+  100 to 150        37 s    4%
+  150 and up        21 s    2%
+
+hitches            a gap above 50 ms in 30 s, above 100 ms in 12 s
+                   largest: 566, 462, 411, 385, 200, 195 ms
+textures created   0
+pipelines created  260 (all from the shader cache: 0 misses)</code></pre>
+          <p data-i18n="blog.gakuran.p2">Most of the time was spent around the school, so the median sits below 60. Above 150 fps happened only in the first seconds and in empty corners of the map.</p>
+          <h2 data-i18n="blog.gakuran.h3">Frame time follows the draw count</h2>
+          <p data-i18n="blog.gakuran.p3">Grouping each second by how many draw calls a frame had gives the clearest picture of the session:</p>
+          <pre tabindex="0"><code>draws per frame   seconds    fps    frame time   GPU time
+     0 – 1 000        45     119       8.4 ms     2.4 ms
+ 1 000 – 2 000       156      82      12.3 ms     2.3 ms
+ 2 000 – 3 000       246      60      16.5 ms     3.4 ms
+ 3 000 – 4 000       360      54      18.6 ms     4.0 ms
+ 4 000 – 5 000        34      47      21.4 ms     4.2 ms
+ 5 000 – 6 000         6      42      24.1 ms     4.7 ms
+ 6 000 – 8 000        16      34      29.2 ms     5.5 ms</code></pre>
+          <p data-i18n="blog.gakuran.p4">Every thousand draws add about 3 ms to the frame, while the GPU never needs more than 6 ms. The card is idle most of the time. The limit is the CPU work that comes with each draw. 150 fps means 6.7 ms per frame, which today only fits scenes under about a thousand draws.</p>
+          <p data-i18n="blog.gakuran.p5">Texture uploads were the first suspect, since the frame rate dropped when the camera turned to the school. The counters rule that out: no texture was created in the whole session, and buffer uploads stayed between 5 and 20 MB per second. The drop comes from the number of models on screen, not from their textures.</p>
+          <h2 data-i18n="blog.gakuran.h4">What Roblox says about itself</h2>
+          <figure><img src="school-stats.webp" width="1280" height="719" loading="lazy" alt="Gakuran&#x27;s school under Ginrose at 47 fps, with Roblox&#x27;s performance and render stats open." data-i18n-attr="alt:blog.gakuran.fig0alt" /><figcaption data-i18n="blog.gakuran.fig0">Roblox's own stats at the school: 47 fps, 3961 draws, CPU 19.1 ms against GPU 3.8 ms.</figcaption></figure>
+          <p data-i18n="blog.gakuran.p6">Roblox's render stats agree with Rosemary's counters, and add a few things Rosemary can't see:</p>
+          <ul>
+            <li data-i18n="blog.gakuran.l4">CPU 19.1 ms per frame: 2.5 ms to prepare, 15.8 ms to perform, 0.6 ms to present. GPU 3.8 ms. The frame is CPU time, and almost all of it is perform, the step that walks the scene and issues the draws.</li>
+            <li data-i18n="blog.gakuran.l5">3961 draws and 3.2 million triangles: 2357 for the scene, 765 for a depth pass, 770 for shadows and 273 for the UI. Depth and shadows are almost 40% of the draws.</li>
+            <li data-i18n="blog.gakuran.l6">Graphics mode Manual with the quality slider full, which the stats call level 21, and a render distance of 100000. That is the highest level Roblox has. Nothing is broken here, but it is the setting that changes the draw count the most, as the second session shows.</li>
+            <li data-i18n="blog.gakuran.l7">1801 live textures, 1405 MB, and 0 in the upload queue. The textures were all loaded when the map loaded.</li>
+            <li data-i18n="blog.gakuran.l8">15.8 ms for about 4000 draws is roughly 4 µs per draw. Part of that is Roblox's own work for each object, and part is Rosemary turning each Metal call into Vulkan.</li>
+          </ul>
+          <figure><img src="stats-panel.webp" width="560" height="585" loading="lazy" alt="A close view of Roblox&#x27;s graphics, performance, timing and draw count stats." data-i18n-attr="alt:blog.gakuran.fig1alt" /><figcaption data-i18n="blog.gakuran.fig1">The same panel, closer.</figcaption></figure>
+          <h2 data-i18n="blog.gakuran.h5">What Rosemary counts</h2>
+          <p data-i18n="blog.gakuran.p7">One second of ROSEMARY_METAL_STATS at the school, at 53 fps:</p>
+          <pre tabindex="0"><code>rosemary: Metal: stats command_buffers=152/s draws=158880/s dispatches=288/s
+  encoders=2877/s barriers=3094/s descriptor_sets=31689/s push_descriptor_writes=237834/s
+  buffers_created=17/s buffer_bytes=91006/s set_bytes_calls=128/s set_bytes_bytes=6151/s
+  submit_micros=6996/s submit_driver_micros=6769/s submission_queue_depth_peak=4
+  fence_wait_micros=205333/s fence_wake_to_retired_micros=17783/s
+  drawable_vended=53/s in_flight_contexts_peak=7 in_flight_transient_peak_bytes=863872
+  present_acquire_micros=1147/s present_record_micros=1658/s present_submit_micros=1757/s
+  queue_present_micros=1401/s frames=53/s bind_micros=21928/s frame_gap_micros_peak=20173
+  gpu_micros=173236/s completion_handlers=312/s completion_handler_queue_micros=19658/s
+  record_jobs=1654431/s record_drain_micros=9241/s
+rosemary: Metal: memory shared_buffers=27MiB gpu0 shared_heap(blocks/held/free)=1/64MiB/48MiB
+  private_heap=1/64MiB/51MiB image_heap=2/128MiB/12MiB host_imported=10MiB
+rosemary: Metal: shader cache total hits=1420 misses=0 writes=0 errors=0</code></pre>
+          <ul>
+            <li data-i18n="blog.gakuran.l9">gpu_micros=173236/s is 3.3 ms of GPU time per frame, the same as Roblox's 3.8 ms.</li>
+            <li data-i18n="blog.gakuran.l10">record_jobs=1654431/s is about 31 000 jobs per frame for the Metal recording thread: roughly ten per draw, one for each buffer, texture, sampler and state the game sets.</li>
+            <li data-i18n="blog.gakuran.l11">push_descriptor_writes=237834/s is about 4500 descriptor writes per frame, which bind_micros puts at 0.4 ms per frame.</li>
+            <li data-i18n="blog.gakuran.l12">The shader cache answered every lookup. The 260 pipelines built during the session came from shaders already translated, so the hitches when entering a new area are pipeline creation in the driver, not translation.</li>
+          </ul>
+          <p data-i18n="blog.gakuran.p8">ROSEMARY_METAL_PROFILE splits the GPU time by pipeline. Five seconds at the school:</p>
+          <pre tabindex="0"><code>rosemary: Metal: profile over 5.0s: 113808 us/s device time in 131 pipelines, 0 untimed
+rosemary: Metal: profile    15319 us/s  13.5%    7556/s      2.0 us each  air-6b49675c…#0:main0 + air-56660a23…#0:main0
+rosemary: Metal: profile     7496 us/s   6.6%   51520/s      0.1 us each  air-3d4cbaee…#0:main0 + air-e63fc01e…#0:main0
+rosemary: Metal: profile     7042 us/s   6.2%      48/s    145.5 us each  air-16f8c709…#0:main0 + air-93eaadc8…#0:main0
+rosemary: Metal: profile     5905 us/s   5.2%      48/s    122.0 us each  air-595009af…#0:main0 + air-700ef80b…#0:main0
+rosemary: Metal: profile     5752 us/s   5.1%      48/s    118.9 us each  air-1dc38816…#0:main0 [8x5x1 groups of 8x8x1]
+rosemary: Metal: profile     5513 us/s   4.8%      48/s    113.9 us each  air-a30a6ce4…#0:main0 + air-414bb682…#0:main0
+rosemary: Metal: profile     4827 us/s   4.2%    9293/s      0.5 us each  air-462defd5…#0:main0 + air-e7efc71a…#0:main0</code></pre>
+          <p data-i18n="blog.gakuran.p9">The most expensive pipeline runs 7556 times a second at 2 µs each: that is the bulk of the scene geometry. The ones at 48 per second and over 100 µs each are full-screen passes, once per frame. Together they are about 114 ms of GPU time per second, so even at 150 fps the card would be busy less than a fifth of the time.</p>
+          <h2 data-i18n="blog.gakuran.h6">Where the main thread goes</h2>
+          <pre tabindex="0"><code>top -H, at the school (about 54 fps)
+  Main                     86 %
+  RBX Worker (busiest)     56 %
+  metal:record             30 %
+  next RBX Workers         40, 30, 24, 20, 16 %
+
+60 samples of the Main thread (eu-stack), top frame
+  Roblox's own code                          63.3 %
+  waiting (futex, ulock)                     16.6 %
+  Rosemary, malloc                            5.0 %
+  Rosemary, objc::class::is_known             3.3 %
+  Rosemary, Metal (dealloc, mark_modified)    3.4 %
+  Rosemary, other                             8.3 %</code></pre>
+          <p data-i18n="blog.gakuran.p10">The main thread is the one that records the frame, and at the school it is busy 86% of the time. Almost two thirds of its samples are in Roblox's own code. About a fifth are in Rosemary. Even with Rosemary at zero cost, the school would reach about 70 fps on this CPU at graphics level 21.</p>
+          <h2 data-i18n="blog.gakuran.h7">A lock in every retain</h2>
+          <p data-i18n="blog.gakuran.p11">One Rosemary function stood out in the samples: objc::class::is_known, which every Objective-C retain and release calls to tell a class from an ordinary object. It should cost a compare. It first checks the arena where Rosemary builds its classes, and then a range that covers every class built outside it. Only a pointer inside that range goes on to a hash map behind a lock.</p>
+          <p data-i18n="blog.gakuran.p12">Reading the running process showed that range going from 0x107693818, inside Roblox's image, to 0x7fd1febc2bb9, in the host's own memory. That is nearly the whole address space, with 29 GB of it mapped. So every object fell inside, and every retain and release took a read lock on one of 64 shards, shared with the Roblox worker threads doing the same.</p>
+          <p data-i18n="blog.gakuran.p13">The fix puts a 16 KiB filter in front of the map: one bit for each hash of a page that holds such a class. An ordinary object lives on a page with no class, finds its bit clear, and gets its answer without a lock. A set bit only sends the question on to the map, so the answer is the same as before.</p>
+          <pre tabindex="0"><code>+/// One bit for each hash of a page that holds a class in `OUTSIDE`. The bounds
++/// above cover nearly all memory once a guest image and the host both have
++/// such classes, and then every retain and release locks a shard. A clear bit
++/// answers for an object without a lock.
++static OUTSIDE_PAGES: [AtomicU64; OUTSIDE_PAGE_WORDS] = …;
+
+     (OUTSIDE_LO.load(Ordering::Acquire)..OUTSIDE_HI.load(Ordering::Acquire)).contains(&amp;p)
++        &amp;&amp; OUTSIDE_PAGES[word].load(Ordering::Acquire) &amp; bit != 0
+         &amp;&amp; outside(p).read()…contains_key(&amp;p)</code></pre>
+          <p data-i18n="blog.gakuran.p14">The objc tests pass with it (74 of 74), and the second session ran with it. is_known left the samples, but objc::arc::retain still took about 10% of the main thread. retain asks for the object's class twice, once to find an inline count and once to check for a dispatch object, and each time is_known is asked about the class. A class from Roblox's own image lives outside the arena, so those two questions still go through the lock.</p>
+          <p data-i18n="blog.gakuran.p15">At the same draw counts, the second session was 9 to 19% slower than the first. That is not a clean comparison: the second session had far more stack sampling at graphics level 21, and each sample stops every thread of the game for a moment, and the crowd and the route were not the same. The controlled test below settles it: with and without the filter, the frame rate is the same. The slowdown came from the sampling, and the filter is not worth its code.</p>
+          <h2 data-i18n="blog.gakuran.h8">The second session: graphics settings</h2>
+          <p data-i18n="blog.gakuran.p16">The second session started at the top level, then turned on the game's own performance options, then went down to levels 5, 3 and 1. Each part is long enough to stand on its own:</p>
+          <pre tabindex="0"><code>graphics level            seconds   fps mean  median  5% low   draws/frame   GPU
+10 (stats: level 21)         545        54      52      44         2962     4.2 ms
+10 + in-game perf options    226        72      70      53         1796     2.5 ms
+ 5 + options                 274        82      82      70         1108     0.9 ms
+ 3 + options                 116        87      87      74         1142     0.7 ms
+ 1 + options                 174        97      96      78          664     0.6 ms</code></pre>
+          <p data-i18n="blog.gakuran.p17">The game's performance options cut about 40% of the draws and gave 33% more frames. Level 5 gave another 14%. Below 5, the draws hardly mattered: at level 1 the GPU worked 0.6 ms per frame and the game still stayed under 100 fps.</p>
+          <pre tabindex="0"><code>graphics level 5, main thread (60 samples)
+  Roblox's own code      56.7 %
+  waiting                31.7 %
+  Rosemary               11.7 %   (mostly malloc)
+
+busiest RBX Worker (60 samples)
+  Roblox's own code      43.3 %
+  darwin::wait_word      26.7 %
+  darwin::ulock::wait    25.0 %
+  Rosemary                5.0 %</code></pre>
+          <p data-i18n="blog.gakuran.p18">At level 5 the limit moved. The main thread spent a third of its samples waiting, and the busiest Roblox worker spent half of its samples in ulock waits, the way Roblox's job system hands work from one thread to another. From here, the frame rate is Roblox's own CPU work plus the time its threads take to wake each other. Rosemary's part of that is how long a guest __ulock_wait spins before it sleeps.</p>
+          <h2 data-i18n="blog.gakuran.h9">Controlled tests</h2>
+          <p data-i18n="blog.gakuran.p19">Walking around mixes too many things into each number, so the last three runs stood still at one spot facing the school, with the same settings, and nothing sampled the threads. Each run is a fresh start of the game, measured over the first minute and a half after stopping:</p>
+          <pre tabindex="0"><code>one spot facing the school, quality 10 + in-game performance options, standing still,
+no stack sampling, about 90 s per run, the first seconds after stopping
+
+run  build              Metal recorded on   seconds  fps mean  min  draws/frame  worst gap
+A    with the filter    the game's thread        86      73.6    53         2326      51 ms
+B    with the filter    its own thread          104      81.9    67         2219      36 ms
+C    without filter     its own thread           71      83.0    70         2153      44 ms</code></pre>
+          <ul>
+            <li data-i18n="blog.gakuran.l13">Metal on its own thread (B against A): about 6% more frames once the draw counts are matched, a minimum 26% higher, and a worst gap a third shorter. Ginrose keeps it on.</li>
+            <li data-i18n="blog.gakuran.l14">The is_known filter (B against C): no difference outside the noise. It is dropped.</li>
+            <li data-i18n="blog.gakuran.l15">Standing still for minutes, the frame rate drifted from 76 to 62 and back to 72 while memory, file descriptors and threads stayed flat. That movement is the game, not Rosemary.</li>
+          </ul>
+          <p data-i18n="blog.gakuran.p20">With Metal on its own thread, the game's thread hands over about 16 500 recording jobs per frame. That handover is the next thing to make cheaper.</p>
+          <h2 data-i18n="blog.gakuran.h10">Also in this build</h2>
+          <p data-i18n="blog.gakuran.p21">The same build fixes a hang in Ginrose Studio. When a toolkit freed a popup window, such as a menu or a tooltip, Rosemary only hid its SDL window. Each popup kept its Metal swapchain, two threads and about 27 GPU file descriptors, until Studio reached its file limit and froze after a while of use. A freed window now destroys its SDL window, unless a live popup still hangs from it.</p>
+          <h2 data-i18n="blog.gakuran.h11">Next</h2>
+          <ul>
+            <li data-i18n="blog.gakuran.l16">Make each job handed to the Metal recording thread cheaper, since there are about 16 500 of them per frame.</li>
+            <li data-i18n="blog.gakuran.l17">Ask for an object's class once per retain and release, not twice.</li>
+            <li data-i18n="blog.gakuran.l18">Try longer ulock spins at the low graphics levels, where the threads mostly wait for each other.</li>
+            <li data-i18n="blog.gakuran.l19">Look at the cost of each draw in Rosemary's encoder, the malloc in each command among them.</li>
+          </ul>
+          <p class="post-sign">daeese</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>daeese.me</span>
+        <a href="../../" data-i18n="blog.backHome">Back to daeese.me</a>
+      </div>
+    </footer>
+
+    <script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/blog.js?v=20261209-1"></script>
+  </body>
+</html>
