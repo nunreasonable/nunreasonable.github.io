@@ -206,14 +206,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-lit); ou
 
 /* Graficos dos posts: HTML puro, pra reflowar no celular e o i18n trocar o texto.
    s1 = acento do site, s2 = azul, s3 = cinza (espera/ocioso). */
-.post-body { --s1: #ff2d62; --s2: #338ced; --s3: #6b7280; --ink-dark: #0b0a0b; --ink-light: #ffffff; }
+.post-body { --s1: #ff2d62; --s2: #338ced; --s3: #6b7280; --s4: #00a888; --s5: #d28e05; --ink-dark: #0b0a0b; --ink-light: #ffffff; }
 .chart { margin-inline: 0; padding: 18px 18px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(0, 0, 0, 0.45); }
 .chart .chart-title { color: var(--text); font-weight: 500; font-size: 0.98rem; line-height: 1.4; }
 .chart .chart-note { margin: 4px 0 0; color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
 .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 0 0; padding: 0; list-style: none; color: var(--soft-text); font-size: 0.84rem; }
 .post-body .chart-legend li + li { margin-top: 0; }
 .chart-legend .key { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 2px; vertical-align: -1px; }
-.s1 { background: var(--s1); } .s2 { background: var(--s2); } .s3 { background: var(--s3); }
+.s1 { background: var(--s1); } .s2 { background: var(--s2); } .s3 { background: var(--s3); } .s4 { background: var(--s4); } .s5 { background: var(--s5); }
 .hbars { display: grid; gap: 10px; margin-top: 14px; }
 .hrow { display: grid; grid-template-columns: minmax(6.5em, 34%) 1fr; gap: 12px; align-items: center; }
 .hlabel { color: var(--soft-text); font-size: 0.86rem; line-height: 1.35; }
@@ -239,6 +239,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-lit); ou
 .chart-table th, .chart-table td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; color: var(--soft-text); }
 .chart-table thead th { color: var(--muted); }
 .raw-log pre { margin-top: 10px; }
+.chart .data-table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; color: var(--soft-text); vertical-align: top; }
+.data-table thead th { color: var(--muted); font-size: 0.8rem; }
+.data-table td.num, .data-table th.num { text-align: right; white-space: nowrap; }
+.data-table code { font: 0.8rem "IBM Plex Mono", ui-monospace, monospace; color: var(--text); }
+.chart-scroll { overflow-x: auto; }
 .specs { display: grid; gap: 0; margin: 0; padding: 4px 18px; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(0, 0, 0, 0.45); }
 .specs > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .specs > div:last-child { border-bottom: 0; }

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gakuran, spot by spot · daeese</title>
+    <meta name="description" content="A walk through Gakuran&#x27;s map with Roblox&#x27;s own stats open: the heaviest spots, the shadows inside the school, the interface, and whether the whole map loads at once." />
+    <link rel="canonical" href="https://daeese.me/blog/gakuran-spot-report/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="daeese.me" />
+    <meta property="og:title" content="Gakuran, spot by spot · daeese" />
+    <meta property="og:description" content="A walk through Gakuran&#x27;s map with Roblox&#x27;s own stats open: the heaviest spots, the shadows inside the school, the interface, and whether the whole map loads at once." />
+    <meta property="og:url" content="https://daeese.me/blog/gakuran-spot-report/" />
+    <meta property="og:image" content="https://daeese.me/filearchive/og-banner.png?v=5" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ff2d62" />
+    <link rel="icon" type="image/svg+xml" href="../../filearchive/brand/favicon.svg?v=20261015" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../filearchive/favicon-180.png?v=20261015" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../filearchive/i18n/i18n.css" />
+    <link rel="stylesheet" href="../blog.css?v=20261210-3" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-brand" href="../../">daeese<span>.</span></a>
+      <div class="nav-end">
+        <nav class="nav-links" aria-label="Sections" data-i18n-attr="aria-label:blog.nav.label">
+          <a href="../../#work" data-i18n="blog.nav.work">Work</a>
+          <a href="../" data-i18n="blog.nav.blog">Blog</a>
+        </nav>
+        <div data-i18n-switcher></div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <article class="post">
+        <a class="post-back" href="../" data-i18n="blog.allPosts">← All posts</a>
+        <div class="meta">
+          <time datetime="2026-12-10" data-i18n="blog.gkspots.date">December 10, 2026</time>
+          <ul class="tags"><li data-i18n="blog.tag.ginrose">Ginrose</li><li data-i18n="blog.tag.performance">Performance</li></ul>
+        </div>
+        <h1 data-i18n="blog.gkspots.title">Gakuran, spot by spot</h1>
+        <p class="dek" data-i18n="blog.gkspots.dek">A walk through Gakuran's map with Roblox's own stats open: the heaviest spots, the shadows inside the school, the interface, and whether the whole map loads at once.</p>
+
+        <div class="post-body">
+          <p data-i18n="blog.gkspots.p0">This is a report for Gakuran's developers. It follows a route through the map with Roblox's own performance stats open, standing still for about 30 seconds at each spot, and notes where the frame rate drops and why. The last part looks at memory: whether the whole map loads at once, and what takes the most space.</p>
+          <h2 data-i18n="blog.gkspots.h0">How this was measured</h2>
+          <ul>
+            <li data-i18n="blog.gkspots.l0">The same machine and launcher as the previous post, Gakuran and the frame budget: Ginrose on Linux, with Roblox's macOS client running through Rosemary. Graphics mode Manual at the top level (the stats call it level 21), render distance 100000, 1920 × 1080.</li>
+            <li data-i18n="blog.gkspots.l1">The frame rate is the mean and the minimum of Rosemary's per-second counters over the time at each spot. Draws, triangles and CPU and GPU time come from Roblox's render stats, read from a screenshot at the spot.</li>
+            <li data-i18n="blog.gkspots.l2">Memory comes from Roblox's Developer Console (F9), Memory tab. Its per-category counters only work when the client starts with the MicroProfiler on, so the game was restarted that way before the memory part.</li>
+            <li data-i18n="blog.gkspots.l3">Other players walked around during the route, so each number is one moment of one server, not a benchmark.</li>
+          </ul>
+          <h2 data-i18n="blog.gkspots.h1">The spots, worst first</h2>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gkspots.c0">Frame rate at each spot, worst first</figcaption>
+<p class="chart-note" data-i18n="blog.gkspots.c1">About 30 seconds standing still at each spot.</p>
+<ul class="chart-legend"><li><span class="key s1" aria-hidden="true"></span><span data-i18n="blog.gkspots.c2">Mean</span></li><li><span class="key s2" aria-hidden="true"></span><span data-i18n="blog.gkspots.c3">Minimum</span></li></ul>
+<div class="hbars">
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c4">Courtyard, center</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.4970" title="Courtyard, center, Mean: 49.7 fps" data-i18n-attr="title:blog.gkspots.c5"></span><span class="hval" data-i18n="blog.gkspots.c6">49.7 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.4500" title="Courtyard, center, Minimum: 45 fps" data-i18n-attr="title:blog.gkspots.c7"></span><span class="hval">45 fps</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c8">Rooftop</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.5620" title="Rooftop, Mean: 56.2 fps" data-i18n-attr="title:blog.gkspots.c9"></span><span class="hval" data-i18n="blog.gkspots.c10">56.2 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.4900" title="Rooftop, Minimum: 49 fps" data-i18n-attr="title:blog.gkspots.c11"></span><span class="hval">49 fps</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c12">Front of the school</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.6260" title="Front of the school, Mean: 62.6 fps" data-i18n-attr="title:blog.gkspots.c13"></span><span class="hval" data-i18n="blog.gkspots.c14">62.6 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.5600" title="Front of the school, Minimum: 56 fps" data-i18n-attr="title:blog.gkspots.c15"></span><span class="hval">56 fps</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c16">Inside, 3rd floor</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.6270" title="Inside, 3rd floor, Mean: 62.7 fps" data-i18n-attr="title:blog.gkspots.c17"></span><span class="hval" data-i18n="blog.gkspots.c18">62.7 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.5500" title="Inside, 3rd floor, Minimum: 55 fps" data-i18n-attr="title:blog.gkspots.c19"></span><span class="hval">55 fps</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c20">Classroom 1-E</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.6340" title="Classroom 1-E, Mean: 63.4 fps" data-i18n-attr="title:blog.gkspots.c21"></span><span class="hval" data-i18n="blog.gkspots.c22">63.4 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.5300" title="Classroom 1-E, Minimum: 53 fps" data-i18n-attr="title:blog.gkspots.c23"></span><span class="hval">53 fps</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c24">Inside, 2nd floor</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.6390" title="Inside, 2nd floor, Mean: 63.9 fps" data-i18n-attr="title:blog.gkspots.c25"></span><span class="hval" data-i18n="blog.gkspots.c26">63.9 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.4900" title="Inside, 2nd floor, Minimum: 49 fps" data-i18n-attr="title:blog.gkspots.c27"></span><span class="hval">49 fps</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c28">Inside, 1st floor, front</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.6580" title="Inside, 1st floor, front, Mean: 65.8 fps" data-i18n-attr="title:blog.gkspots.c29"></span><span class="hval" data-i18n="blog.gkspots.c30">65.8 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.5700" title="Inside, 1st floor, front, Minimum: 57 fps" data-i18n-attr="title:blog.gkspots.c31"></span><span class="hval">57 fps</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c32">Football field, corner</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.7250" title="Football field, corner, Mean: 72.5 fps" data-i18n-attr="title:blog.gkspots.c33"></span><span class="hval" data-i18n="blog.gkspots.c34">72.5 fps</span></div>
+<div class="htrack"><span class="hbar s2" style="--f:0.6200" title="Football field, corner, Minimum: 62 fps" data-i18n-attr="title:blog.gkspots.c35"></span><span class="hval">62 fps</span></div>
+</div></div>
+</div>
+<details class="chart-table">
+<summary data-i18n="blog.gkspots.c36">Show the numbers</summary>
+<table>
+<thead><tr><th scope="col" data-i18n="blog.gkspots.c37">Spot</th><th scope="col" data-i18n="blog.gkspots.c38">fps mean</th><th scope="col" data-i18n="blog.gkspots.c39">Minimum</th><th scope="col">CPU</th><th scope="col" data-i18n="blog.gkspots.c40">of which perform</th><th scope="col">GPU</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="blog.gkspots.c41">Courtyard, center</th><td data-i18n="blog.gkspots.c42">49.7</td><td>45</td><td data-i18n="blog.gkspots.c43">16.8 ms</td><td data-i18n="blog.gkspots.c44">14.5 ms</td><td data-i18n="blog.gkspots.c45">5.9 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c46">Rooftop</th><td data-i18n="blog.gkspots.c47">56.2</td><td>49</td><td data-i18n="blog.gkspots.c48">15.1 ms</td><td data-i18n="blog.gkspots.c49">13.6 ms</td><td data-i18n="blog.gkspots.c50">4.2 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c51">Front of the school</th><td data-i18n="blog.gkspots.c52">62.6</td><td>56</td><td data-i18n="blog.gkspots.c53">13.6 ms</td><td data-i18n="blog.gkspots.c54">11.3 ms</td><td data-i18n="blog.gkspots.c55">4.5 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c56">Inside, 3rd floor</th><td data-i18n="blog.gkspots.c57">62.7</td><td>55</td><td data-i18n="blog.gkspots.c58">14.3 ms</td><td data-i18n="blog.gkspots.c59">11.9 ms</td><td data-i18n="blog.gkspots.c60">2.3 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c61">Classroom 1-E</th><td data-i18n="blog.gkspots.c62">63.4</td><td>53</td><td data-i18n="blog.gkspots.c63">11.9 ms</td><td data-i18n="blog.gkspots.c64">9.5 ms</td><td data-i18n="blog.gkspots.c65">2.4 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c66">Inside, 2nd floor</th><td data-i18n="blog.gkspots.c67">63.9</td><td>49</td><td data-i18n="blog.gkspots.c68">12.6 ms</td><td data-i18n="blog.gkspots.c69">10.9 ms</td><td data-i18n="blog.gkspots.c70">2.4 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c71">Inside, 1st floor, front</th><td data-i18n="blog.gkspots.c72">65.8</td><td>57</td><td data-i18n="blog.gkspots.c73">12.8 ms</td><td data-i18n="blog.gkspots.c74">11.0 ms</td><td data-i18n="blog.gkspots.c75">2.2 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c76">Football field, corner</th><td data-i18n="blog.gkspots.c77">72.5</td><td>62</td><td data-i18n="blog.gkspots.c78">10.0 ms</td><td data-i18n="blog.gkspots.c79">8.5 ms</td><td data-i18n="blog.gkspots.c80">4.3 ms</td></tr>
+</tbody></table></details>
+</figure>
+          <p data-i18n="blog.gkspots.p1">Every spot is limited by the CPU, not by the GPU. The GPU never needed more than 6 ms per frame, while the CPU needed 10 to 17 ms, almost all of it in the step where Roblox walks the scene and issues the draw calls (perform, in the stats). So the number that predicts the frame rate is the draw count:</p>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gkspots.c81">Draw calls per frame at each spot</figcaption>
+<p class="chart-note" data-i18n="blog.gkspots.c82">Roblox's render stats, read at each spot. The table splits them by pass.</p>
+<div class="hbars">
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c83">Courtyard, center</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.9711" title="Courtyard, center: 4 370" data-i18n-attr="title:blog.gkspots.c84"></span><span class="hval">4 370</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c85">Rooftop</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.5004" title="Rooftop: 2 252" data-i18n-attr="title:blog.gkspots.c86"></span><span class="hval">2 252</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c87">Front of the school</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.6611" title="Front of the school: 2 975" data-i18n-attr="title:blog.gkspots.c88"></span><span class="hval">2 975</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c89">Inside, 3rd floor</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.4522" title="Inside, 3rd floor: 2 035" data-i18n-attr="title:blog.gkspots.c90"></span><span class="hval">2 035</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c91">Classroom 1-E</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.5389" title="Classroom 1-E: 2 425" data-i18n-attr="title:blog.gkspots.c92"></span><span class="hval">2 425</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c93">Inside, 2nd floor</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.5616" title="Inside, 2nd floor: 2 527" data-i18n-attr="title:blog.gkspots.c94"></span><span class="hval">2 527</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c95">Inside, 1st floor, front</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.5224" title="Inside, 1st floor, front: 2 351" data-i18n-attr="title:blog.gkspots.c96"></span><span class="hval">2 351</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c97">Football field, corner</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.5404" title="Football field, corner: 2 432" data-i18n-attr="title:blog.gkspots.c98"></span><span class="hval">2 432</span></div>
+</div></div>
+</div>
+<details class="chart-table">
+<summary data-i18n="blog.gkspots.c99">Show the numbers</summary>
+<table>
+<thead><tr><th scope="col" data-i18n="blog.gkspots.c100">Spot</th><th scope="col" data-i18n="blog.gkspots.c101">All</th><th scope="col" data-i18n="blog.gkspots.c102">Scene</th><th scope="col" data-i18n="blog.gkspots.c103">Depth</th><th scope="col" data-i18n="blog.gkspots.c104">Shadow</th><th scope="col" data-i18n="blog.gkspots.c105">UI</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="blog.gkspots.c106">Courtyard, center</th><td>4 370</td><td>2 510</td><td>837</td><td>871</td><td>378</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c107">Rooftop</th><td>2 252</td><td>900</td><td>263</td><td>823</td><td>394</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c108">Front of the school</th><td>2 975</td><td>1 790</td><td>554</td><td>478</td><td>222</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c109">Inside, 3rd floor</th><td>2 035</td><td>843</td><td>250</td><td>878</td><td>130</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c110">Classroom 1-E</th><td>2 425</td><td>1 128</td><td>417</td><td>630</td><td>712</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c111">Inside, 2nd floor</th><td>2 527</td><td>1 379</td><td>278</td><td>806</td><td>590</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c112">Inside, 1st floor, front</th><td>2 351</td><td>996</td><td>404</td><td>887</td><td>152</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c113">Football field, corner</th><td>2 432</td><td>1 942</td><td>298</td><td>68</td><td>417</td></tr>
+</tbody></table></details>
+</figure>
+          <figure><img src="courtyard.webp" width="1280" height="691" loading="lazy" alt="The center of Gakuran&#x27;s courtyard at night, with cherry trees, lamp posts and players, and Roblox&#x27;s render stats open." data-i18n-attr="alt:blog.gkspots.fig0alt" /><figcaption data-i18n="blog.gkspots.fig0">The center of the courtyard: 4370 draws and 3.4 million triangles per frame, at about 50 fps.</figcaption></figure>
+          <p data-i18n="blog.gkspots.p2">The center of the courtyard is the heaviest spot on the route. Cherry trees, lamp posts, benches, snow and players are all on screen at once, and the scene, depth and shadow passes each draw most of them again: 2510, 837 and 871 draws.</p>
+          <h2 data-i18n="blog.gkspots.h2">Shadows inside the school</h2>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gkspots.c114">Triangles per frame: the visible scene against the shadow pass</figcaption>
+<ul class="chart-legend"><li><span class="key s2" aria-hidden="true"></span><span data-i18n="blog.gkspots.c115">Scene</span></li><li><span class="key s1" aria-hidden="true"></span><span data-i18n="blog.gkspots.c116">Shadow</span></li></ul>
+<div class="hbars">
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c117">Courtyard, center</span><div class="hgroup">
+<div class="htrack"><span class="hbar s2" style="--f:0.9688" title="Courtyard, center, Scene: 1 211 k" data-i18n-attr="title:blog.gkspots.c118"></span><span class="hval">1 211 k</span></div>
+<div class="htrack"><span class="hbar s1" style="--f:0.8792" title="Courtyard, center, Shadow: 1 099 k" data-i18n-attr="title:blog.gkspots.c119"></span><span class="hval">1 099 k</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c120">Rooftop</span><div class="hgroup">
+<div class="htrack"><span class="hbar s2" style="--f:0.3056" title="Rooftop, Scene: 382 k" data-i18n-attr="title:blog.gkspots.c121"></span><span class="hval">382 k</span></div>
+<div class="htrack"><span class="hbar s1" style="--f:0.7360" title="Rooftop, Shadow: 920 k" data-i18n-attr="title:blog.gkspots.c122"></span><span class="hval">920 k</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c123">Front of the school</span><div class="hgroup">
+<div class="htrack"><span class="hbar s2" style="--f:0.6408" title="Front of the school, Scene: 801 k" data-i18n-attr="title:blog.gkspots.c124"></span><span class="hval">801 k</span></div>
+<div class="htrack"><span class="hbar s1" style="--f:0.6288" title="Front of the school, Shadow: 786 k" data-i18n-attr="title:blog.gkspots.c125"></span><span class="hval">786 k</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c126">Inside, 3rd floor</span><div class="hgroup">
+<div class="htrack"><span class="hbar s2" style="--f:0.2168" title="Inside, 3rd floor, Scene: 271 k" data-i18n-attr="title:blog.gkspots.c127"></span><span class="hval">271 k</span></div>
+<div class="htrack"><span class="hbar s1" style="--f:0.6952" title="Inside, 3rd floor, Shadow: 869 k" data-i18n-attr="title:blog.gkspots.c128"></span><span class="hval">869 k</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c129">Classroom 1-E</span><div class="hgroup">
+<div class="htrack"><span class="hbar s2" style="--f:0.3936" title="Classroom 1-E, Scene: 492 k" data-i18n-attr="title:blog.gkspots.c130"></span><span class="hval">492 k</span></div>
+<div class="htrack"><span class="hbar s1" style="--f:0.4400" title="Classroom 1-E, Shadow: 550 k" data-i18n-attr="title:blog.gkspots.c131"></span><span class="hval">550 k</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c132">Inside, 2nd floor</span><div class="hgroup">
+<div class="htrack"><span class="hbar s2" style="--f:0.2792" title="Inside, 2nd floor, Scene: 349 k" data-i18n-attr="title:blog.gkspots.c133"></span><span class="hval">349 k</span></div>
+<div class="htrack"><span class="hbar s1" style="--f:0.5784" title="Inside, 2nd floor, Shadow: 723 k" data-i18n-attr="title:blog.gkspots.c134"></span><span class="hval">723 k</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c135">Inside, 1st floor, front</span><div class="hgroup">
+<div class="htrack"><span class="hbar s2" style="--f:0.3840" title="Inside, 1st floor, front, Scene: 480 k" data-i18n-attr="title:blog.gkspots.c136"></span><span class="hval">480 k</span></div>
+<div class="htrack"><span class="hbar s1" style="--f:0.6024" title="Inside, 1st floor, front, Shadow: 753 k" data-i18n-attr="title:blog.gkspots.c137"></span><span class="hval">753 k</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c138">Football field, corner</span><div class="hgroup">
+<div class="htrack"><span class="hbar s2" style="--f:0.5376" title="Football field, corner, Scene: 672 k" data-i18n-attr="title:blog.gkspots.c139"></span><span class="hval">672 k</span></div>
+<div class="htrack"><span class="hbar s1" style="--f:0.0240" title="Football field, corner, Shadow: 30 k" data-i18n-attr="title:blog.gkspots.c140"></span><span class="hval">30 k</span></div>
+</div></div>
+</div>
+<details class="chart-table">
+<summary data-i18n="blog.gkspots.c141">Show the numbers</summary>
+<table>
+<thead><tr><th scope="col" data-i18n="blog.gkspots.c142">Spot</th><th scope="col" data-i18n="blog.gkspots.c143">Scene draws</th><th scope="col" data-i18n="blog.gkspots.c144">Scene triangles</th><th scope="col" data-i18n="blog.gkspots.c145">Shadow draws</th><th scope="col" data-i18n="blog.gkspots.c146">Shadow triangles</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="blog.gkspots.c147">Courtyard, center</th><td>2 510</td><td>1 211 k</td><td>871</td><td>1 099 k</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c148">Rooftop</th><td>900</td><td>382 k</td><td>823</td><td>920 k</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c149">Front of the school</th><td>1 790</td><td>801 k</td><td>478</td><td>786 k</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c150">Inside, 3rd floor</th><td>843</td><td>271 k</td><td>878</td><td>869 k</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c151">Classroom 1-E</th><td>1 128</td><td>492 k</td><td>630</td><td>550 k</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c152">Inside, 2nd floor</th><td>1 379</td><td>349 k</td><td>806</td><td>723 k</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c153">Inside, 1st floor, front</th><td>996</td><td>480 k</td><td>887</td><td>753 k</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c154">Football field, corner</th><td>1 942</td><td>672 k</td><td>68</td><td>30 k</td></tr>
+</tbody></table></details>
+</figure>
+          <p data-i18n="blog.gkspots.p3">In the school's hallways, the shadow pass draws 800 to 900 objects at every spot, with 1.6 to 3.2 times the triangles of the visible scene. On the third floor it draws 878 objects and 869 000 triangles for a scene of 843 objects and 271 000 triangles. At the football field, away from the building, the shadow pass is 68 draws.</p>
+          <figure><img src="floor-one.webp" width="1280" height="691" loading="lazy" alt="A hallway on the first floor of the school, with Roblox&#x27;s render stats open." data-i18n-attr="alt:blog.gkspots.fig1alt" /><figcaption data-i18n="blog.gkspots.fig1">First floor: 996 scene draws with 480 000 triangles, and 887 shadow draws with 753 000.</figcaption></figure>
+          <p data-i18n="blog.gkspots.p4">Shadows are drawn for what is around the camera, not only for what is on screen. So the school's walls and furniture, and the props outside, cast into the shadow map even when the player stands in a hallway where no sunlight reaches. Turning CastShadow off on small and interior parts, such as desks, chairs, benches, plants, ceiling lights and trims, would remove most of these draws. Each draw costs CPU time, so this helps every device, not only those with a slow GPU.</p>
+          <h2 data-i18n="blog.gkspots.h3">The interface</h2>
+          <p data-i18n="blog.gkspots.p5">The game's own interface is a large part of some frames. In classroom 1-E, 700 to 950 of the 2250 to 3070 draws per frame were UI, with 750 to 900 GUI objects in view. On the second floor, 590 UI draws came with 1128 GUI objects. It is worth checking that closed panels are hidden with Visible set to false, or with the whole ScreenGui disabled, rather than with transparency or by moving them off screen.</p>
+          <h2 data-i18n="blog.gkspots.h4">Does the whole map load?</h2>
+          <p data-i18n="blog.gkspots.p6">With StreamingEnabled on, the server sends each player only the parts of the map near them and takes far parts back out of the client. Comparing classroom 1-E with the far corner of the football field shows what this client got:</p>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gkspots.c155">The two ends of the route</figcaption>
+<p class="chart-note" data-i18n="blog.gkspots.c156">Roblox's Developer Console, Memory tab, and the render stats.</p>
+<div class="chart-scroll"><table class="data-table"><thead><tr>
+<th scope="col" data-i18n="blog.gkspots.c157">Measure</th><th class="num" scope="col" data-i18n="blog.gkspots.c158">Classroom 1-E</th><th class="num" scope="col" data-i18n="blog.gkspots.c159">Football field corner</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="blog.gkspots.c160">Instances sent by the server (network/replicatedInstances)</th><td class="num" data-i18n="blog.gkspots.c161">35.2 MB</td><td class="num" data-i18n="blog.gkspots.c162">35.6 MB</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c163">Instances in the client</th><td class="num" data-i18n="blog.gkspots.c164">95.3 MB</td><td class="num" data-i18n="blog.gkspots.c165">102.4 MB</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c166">Renderable instances (render stats)</th><td class="num">30 481</td><td class="num">36 681</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c167">Textures (GraphicsTexture)</th><td class="num">1 191 MB</td><td class="num">971 MB</td></tr>
+<tr><th scope="row">PlaceMemory</th><td class="num">2 774 MB</td><td class="num">2 721 MB</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c168">Client memory</th><td class="num">3 149 MB</td><td class="num">3 337 MB</td></tr>
+</tbody></table></div></figure>
+          <p data-i18n="blog.gkspots.p7">What the server sent stayed the same at both ends of the map, and nothing about the place went down as the player walked away from the school. Only the textures went down, and Roblox's renderer does that on its own when they leave the view. That is what Roblox does when StreamingEnabled is off, or when the streaming radius covers the whole map: every player's device holds the whole map from the moment it joins. The counters can't show the place's settings, so the developers can confirm this in Workspace.</p>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gkspots.c169">Client memory along the route</figcaption>
+<p class="chart-note" data-i18n="blog.gkspots.c170">This total includes Rosemary's own memory. PlaceMemory, the game's part, stayed between 2.70 and 2.78 GB.</p>
+<div class="hbars">
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c171">1 minute after joining, rooftop</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.8829" title="1 minute after joining, rooftop: 3 090 MB" data-i18n-attr="title:blog.gkspots.c172"></span><span class="hval">3 090 MB</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c173">Classroom 1-E</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.8997" title="Classroom 1-E: 3 149 MB" data-i18n-attr="title:blog.gkspots.c174"></span><span class="hval">3 149 MB</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c175">Football field corner</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.9534" title="Football field corner: 3 337 MB" data-i18n-attr="title:blog.gkspots.c176"></span><span class="hval">3 337 MB</span></div>
+</div></div>
+<div class="hrow"><span class="hlabel" data-i18n="blog.gkspots.c177">Football field, a minute later</span><div class="hgroup">
+<div class="htrack"><span class="hbar s1" style="--f:0.9769" title="Football field, a minute later: 3 419 MB" data-i18n-attr="title:blog.gkspots.c178"></span><span class="hval">3 419 MB</span></div>
+</div></div>
+</div>
+<details class="chart-table">
+<summary data-i18n="blog.gkspots.c179">Show the numbers</summary>
+<table>
+<thead><tr><th scope="col" data-i18n="blog.gkspots.c180">When</th><th scope="col" data-i18n="blog.gkspots.c181">Client memory</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="blog.gkspots.c182">1 minute after joining, rooftop</th><td>3 090 MB</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c183">Classroom 1-E</th><td>3 149 MB</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c184">Football field corner</th><td>3 337 MB</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c185">Football field, a minute later</th><td>3 419 MB</td></tr>
+</tbody></table></details>
+</figure>
+          <p data-i18n="blog.gkspots.p8">Turning StreamingEnabled on, with a StreamingTargetRadius that covers what a player can see from the courtyard, would keep the school, the field and the rest of the map off the devices of players who are somewhere else. Models that must arrive whole can use ModelStreamingMode Atomic, things every script needs can be Persistent, and client scripts then need WaitForChild for anything that may not have arrived yet. On phones and computers with little memory, this is the change most likely to shorten loading and prevent crashes.</p>
+          <h2 data-i18n="blog.gkspots.h5">What the memory is</h2>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gkspots.c186">PlaceMemory in classroom 1-E: 2774 MB</figcaption>
+<div class="segbar">
+<span class="seg s1 ink-dark" style="flex-basis:42.9%" title="Textures, 1191 MB: 42.9%" data-i18n-attr="title:blog.gkspots.c187"><span>43%</span></span>
+<span class="seg s2 ink-dark" style="flex-basis:17.4%" title="Scripts, 483 MB: 17.4%" data-i18n-attr="title:blog.gkspots.c188"><span>17%</span></span>
+<span class="seg s4 ink-dark" style="flex-basis:6.0%" title="Other graphics, 166 MB: parts, meshes, particles, character textures: 6%" data-i18n-attr="title:blog.gkspots.c189"></span>
+<span class="seg s5 ink-dark" style="flex-basis:3.4%" title="Instances, 95 MB: 3.4%" data-i18n-attr="title:blog.gkspots.c190"></span>
+<span class="seg s3 ink-light" style="flex-basis:30.2%" title="Everything else under PlaceMemory, 839 MB: 30.2%" data-i18n-attr="title:blog.gkspots.c191"><span>30%</span></span>
+</div>
+<ul class="chart-legend"><li><span class="key s1" aria-hidden="true"></span><span data-i18n="blog.gkspots.c192">Textures, 1191 MB</span></li><li><span class="key s2" aria-hidden="true"></span><span>Scripts, 483 MB</span></li><li><span class="key s4" aria-hidden="true"></span><span data-i18n="blog.gkspots.c193">Other graphics, 166 MB: parts, meshes, particles, character textures, 6%</span></li><li><span class="key s5" aria-hidden="true"></span><span data-i18n="blog.gkspots.c194">Instances, 95 MB, 3.4%</span></li><li><span class="key s3" aria-hidden="true"></span><span data-i18n="blog.gkspots.c195">Everything else under PlaceMemory, 839 MB</span></li></ul>
+<details class="chart-table">
+<summary data-i18n="blog.gkspots.c196">Show the numbers</summary>
+<table>
+<thead><tr><th scope="col" data-i18n="blog.gkspots.c197">Part</th><th scope="col" data-i18n="blog.gkspots.c198">Share</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="blog.gkspots.c199">Textures, 1191 MB</th><td data-i18n="blog.gkspots.c200">42.9%</td></tr>
+<tr><th scope="row">Scripts, 483 MB</th><td data-i18n="blog.gkspots.c201">17.4%</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c202">Other graphics, 166 MB: parts, meshes, particles, character textures</th><td>6%</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c203">Instances, 95 MB</th><td data-i18n="blog.gkspots.c204">3.4%</td></tr>
+<tr><th scope="row" data-i18n="blog.gkspots.c205">Everything else under PlaceMemory, 839 MB</th><td data-i18n="blog.gkspots.c206">30.2%</td></tr>
+</tbody></table></details>
+</figure>
+          <figure><img src="classroom-graphics.webp" width="1280" height="691" loading="lazy" alt="Roblox&#x27;s Developer Console in classroom 1-E, Memory tab, filtered to the graphics categories." data-i18n-attr="alt:blog.gkspots.fig2alt" /><figcaption data-i18n="blog.gkspots.fig2">The graphics categories in classroom 1-E: textures 1191 MB, everything else under 50 MB each.</figcaption></figure>
+          <p data-i18n="blog.gkspots.p9">Textures are the largest part. The list under GraphicsTexture shows why: several textures take 21.3 MB each and many take 10.7 MB. 21.3 MB is 16 MiB plus its mipmaps, which is a 2048 × 2048 image at 4 bytes per pixel, or a 4096 × 4096 one compressed. A 1024 × 1024 version takes a quarter of that, and on a wall, a floor or a prop that never fills the screen it looks the same.</p>
+          <figure><img src="field-textures.webp" width="1280" height="693" loading="lazy" alt="Roblox&#x27;s Developer Console at the football field, listing textures by asset ID with their size." data-i18n-attr="alt:blog.gkspots.fig3alt" /><figcaption data-i18n="blog.gkspots.fig3">The top of the texture list at the football field.</figcaption></figure>
+<figure class="chart">
+<figcaption class="chart-title" data-i18n="blog.gkspots.c207">The largest textures in the list</figcaption>
+<p class="chart-note" data-i18n="blog.gkspots.c208">From the GraphicsTexture list in classroom 1-E and at the football field. The list is longer; these are the entries at the top.</p>
+<div class="chart-scroll"><table class="data-table"><thead><tr>
+<th scope="col" data-i18n="blog.gkspots.c209">Asset ID</th><th scope="col" data-i18n="blog.gkspots.c210">Entries in the list</th></tr></thead><tbody>
+<tr><th scope="row">126419509705058</th><td data-i18n="blog.gkspots.c211">21.3 MB, and again at 10.7 MB</td></tr>
+<tr><th scope="row">95778950321631</th><td data-i18n="blog.gkspots.c212">21.3 MB, and twice more at 10.7 MB</td></tr>
+<tr><th scope="row">101807586520302</th><td data-i18n="blog.gkspots.c213">21.3 MB, and again at 10.7 MB</td></tr>
+<tr><th scope="row">105028190267704</th><td data-i18n="blog.gkspots.c214">21.3 MB, and twice more at 10.7 MB</td></tr>
+<tr><th scope="row">96604124129622</th><td data-i18n="blog.gkspots.c215">10.7 MB, twice</td></tr>
+<tr><th scope="row">115513453888572</th><td data-i18n="blog.gkspots.c216">10.7 MB, twice</td></tr>
+<tr><th scope="row">134897052014314</th><td data-i18n="blog.gkspots.c217">10.7 MB, twice</td></tr>
+<tr><th scope="row">119803152845291</th><td data-i18n="blog.gkspots.c218">10.7 MB</td></tr>
+<tr><th scope="row">117130768492159</th><td data-i18n="blog.gkspots.c219">10.7 MB</td></tr>
+<tr><th scope="row">116699997600955</th><td data-i18n="blog.gkspots.c220">10.7 MB</td></tr>
+<tr><th scope="row">109597402136169</th><td data-i18n="blog.gkspots.c221">10.7 MB</td></tr>
+<tr><th scope="row">132686302472064</th><td data-i18n="blog.gkspots.c222">10.7 MB</td></tr>
+<tr><th scope="row">120151626211878</th><td data-i18n="blog.gkspots.c223">10.7 MB</td></tr>
+<tr><th scope="row">92918973415757</th><td data-i18n="blog.gkspots.c224">10.7 MB</td></tr>
+<tr><th scope="row">119769234967439</th><td data-i18n="blog.gkspots.c225">10.7 MB</td></tr>
+<tr><th scope="row">128677323464165</th><td data-i18n="blog.gkspots.c226">10.7 MB</td></tr>
+<tr><th scope="row">122154386731554</th><td data-i18n="blog.gkspots.c227">10.7 MB</td></tr>
+<tr><th scope="row">119153869833660</th><td data-i18n="blog.gkspots.c228">10.7 MB, twice</td></tr>
+</tbody></table></div></figure>
+          <p data-i18n="blog.gkspots.p10">The same asset ID often appears more than once, at 21.3 MB and again at 10.7 MB. That may be the same image used in two places with different settings, for example as a decal and inside a SurfaceAppearance, with each use loaded on its own.</p>
+          <p data-i18n="blog.gkspots.p11">Scripts hold 483 MB (PlaceScriptMemory). That is a lot for a game's Luau heap. Tables that are filled and never cleared, such as caches kept per player or per part, are a common cause.</p>
+          <h2 data-i18n="blog.gkspots.h6">Summary for the developers</h2>
+          <ul>
+            <li data-i18n="blog.gkspots.l4">Shadows: turn off CastShadow on small and interior parts. Inside the school, the shadow pass has more triangles than the scene itself.</li>
+            <li data-i18n="blog.gkspots.l5">Streaming: turn on StreamingEnabled. Today every device holds the whole map, about 2.7 GB of place memory, from the moment it joins.</li>
+            <li data-i18n="blog.gkspots.l6">Textures: bring the 2048-pixel textures down to 1024 or 512 where they never fill the screen, and load each image once.</li>
+            <li data-i18n="blog.gkspots.l7">Courtyard: 4370 draws per frame. Repeated props (trees, lamps, benches) that share one mesh and one material can be drawn together by Roblox; many unique ones can't.</li>
+            <li data-i18n="blog.gkspots.l8">Interface: check that closed panels are hidden with Visible or a disabled ScreenGui.</li>
+            <li data-i18n="blog.gkspots.l9">Scripts: 483 MB of script memory is worth a look for tables that only grow.</li>
+          </ul>
+          <h2 data-i18n="blog.gkspots.h7">About these numbers</h2>
+          <p data-i18n="blog.gkspots.p12">These numbers come from Linux, with Roblox's macOS client running through Rosemary, which turns every Metal call into Vulkan. Each draw call costs more CPU time here than on a Mac or a Windows PC, so the frame rates above are lower than most players see. The draw counts, the triangles, the shadow and UI passes and the memory are what the game asks for at the highest graphics level. At the same settings they would be about the same on other machines, and lower graphics levels cut them, as the previous post shows.</p>
+          <p class="post-sign">daeese</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>daeese.me</span>
+        <a href="../../" data-i18n="blog.backHome">Back to daeese.me</a>
+      </div>
+    </footer>
+
+    <script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/blog.js?v=20261210-3"></script>
+  </body>
+</html>
