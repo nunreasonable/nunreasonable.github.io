@@ -822,7 +822,7 @@ function renderComposer() {
   const kinds = el("div", { class: "choices" }, ["question", "bug", "idea", "discussion"].map((k, i) => choice("kind", k, t(`kind_${k}`), i === 0)));
   const title = el("input", { type: "text", id: "f-title", maxlength: 120, minlength: 8, required: true });
   const body = el("textarea", { id: "f-body", maxlength: 8000 });
-  const version = el("input", { type: "text", id: "f-version", maxlength: 40, placeholder: "26.1.1.1" });
+  const version = el("input", { type: "text", id: "f-version", maxlength: 40, placeholder: "26.1.2.0" });
   const system = el("input", { type: "text", id: "f-system", maxlength: 120, placeholder: t("fSystemPh") });
   const install = el("select", { id: "f-install" }, ["flatpak", "native", "script", "aur", "gentoo", "freebsd", "other"].map((k) => el("option", { value: k }, t(`install_${k}`))));
   const steps = el("textarea", { id: "f-steps", maxlength: 3000 });
