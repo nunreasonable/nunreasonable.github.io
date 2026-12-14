@@ -905,7 +905,7 @@ els.loginBtn.addEventListener("click", submitLogin);
 
 /*
  * Login com o Discord. O botao so aparece se o bot tiver o client secret
- * configurado. O `state` aleatorio fica no sessionStorage e precisa voltar
+ * configurado. O `state` vem do bot (uso unico, 10 min), fica no sessionStorage e precisa voltar
  * igual: sem isso, um link forjado logaria a pessoa na sessao de outro.
  */
 const OAUTH_STATE_KEY = "dashboardOauthState";
@@ -924,13 +924,18 @@ async function setupDiscordLogin() {
   }
 }
 
-function startDiscordLogin() {
+async function startDiscordLogin() {
   const config = state.discordOauth;
   if (!config) {
     return;
   }
-  const bytes = crypto.getRandomValues(new Uint8Array(16));
-  const oauthState = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  let oauthState;
+  try {
+    ({ state: oauthState } = await apiRequest("/api/auth/discord/state", { method: "POST", body: "{}" }));
+  } catch (err) {
+    setMessage(els.loginMessage, err.message, true);
+    return;
+  }
   sessionStorage.setItem(OAUTH_STATE_KEY, oauthState);
   const url = new URL("https://discord.com/oauth2/authorize");
   url.search = new URLSearchParams({
@@ -973,7 +978,7 @@ async function finishDiscordLogin() {
   try {
     const data = await apiRequest("/api/auth/discord", {
       method: "POST",
-      body: JSON.stringify({ code })
+      body: JSON.stringify({ code, state: expected })
     });
     state.token = data.token;
     sessionStorage.setItem("dashboardToken", state.token);
