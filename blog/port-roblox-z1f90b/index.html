@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Post nao listado: so abre por link direto. Fica fora do blog/index.html e do
+         sitemap.xml; tools/checar-nao-listados.sh confere isso. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="daeese:unlisted" content="true" />
+    <title>Port do CORO SOLTO para o Roblox: o plano · daeese</title>
+    <meta name="description" content="Análise do repositório do CORO SOLTO e plano para portar o jogo inteiro para o Roblox: decisões, etapas, mapa do sistema e onde procurar quando quebrar." />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="daeese.me" />
+    <meta property="og:title" content="Port do CORO SOLTO para o Roblox: o plano" />
+    <meta property="og:description" content="Decisões, etapas, mapa do sistema e onde procurar quando quebrar." />
+    <meta property="og:image" content="https://daeese.me/filearchive/og-banner.png?v=5" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ff2d62" />
+    <link rel="icon" type="image/svg+xml" href="../../filearchive/brand/favicon.svg?v=20261015" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../filearchive/favicon-180.png?v=20261015" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../blog.css?v=20261214-1" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-brand" href="../../">daeese<span>.</span></a>
+      <div class="nav-end">
+        <nav class="nav-links" aria-label="Seções">
+          <a href="../../#work">Trabalhos</a>
+          <a href="../">Blog</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <article class="post">
+        <a class="post-back" href="../">← Todos os posts</a>
+        <div class="meta">
+          <time datetime="2026-12-14">14 de dezembro de 2026</time>
+          <ul class="tags"><li>CORO SOLTO</li><li>Roblox</li></ul>
+        </div>
+        <h1>Port do CORO SOLTO para o Roblox: o plano</h1>
+        <p class="dek">Análise do repositório corosolto/client (versão 2.1.0-alpha.160, último commit de 28/11/2026) e plano para portar o jogo inteiro para o Roblox, cobrindo políticas, arquitetura, pipeline de assets, Rojo, apps externos e monetização.</p>
+        <div class="post-body">
+          <p class="aviso">Não sou advogado. As partes de licença e de política são uma leitura técnica das regras, não parecer jurídico.</p>
+
+          <p>Este post começa pelo que depende de você: os bloqueios da seção 0 e as decisões da seção 11. Depois vêm as etapas, o mapa do sistema e a tabela de onde procurar quando algo quebrar. O resto do plano, com os detalhes técnicos, fica no final.</p>
+
+          <h2 id="secao-0">0. Antes de escrever qualquer linha: os bloqueios</h2>
+          <p>São três coisas que podem derrubar o port inteiro, e nenhuma é técnica.</p>
+
+          <h3>0.1 Direitos sobre o projeto</h3>
+          <p>O próprio repositório separa três camadas (<code>docs/LICENCA.md</code>):</p>
+          <div class="tabela">
+            <table class="data-table">
+              <thead><tr><th scope="col">Camada</th><th scope="col">Regime</th><th scope="col">O que isso significa pro port</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Código</th><td>AGPL-3.0</td><td>Pode ser portado por qualquer um, mas o port (tradução para Luau) continua sendo obra derivada sob AGPL.</td></tr>
+                <tr><th scope="row">Arte paga (skins, mapas, itens vendidos)</th><td>proprietária, fora do repo público</td><td>Não está no repositório; só com autorização do dono.</td></tr>
+                <tr><th scope="row">Marca ("CORO SOLTO: Treta Suprema", o canarinho, o logo)</th><td>não licenciada</td><td>Sem autorização do dono, o port não pode usar o nome nem o logo.</td></tr>
+                <tr><th scope="row">Áudio</th><td>não versionado; vozes e memes com "direitos incertos"; sons do CS 1.6 são da Valve</td><td>Não sobe para o Roblox. Áudio precisa ser refeito ou licenciado.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Se você faz parte do time do CORO SOLTO, confirme com quem detém a marca e a arte paga. Se não faz, o port possível é o motor sob outro nome.</p>
+
+          <h3>0.2 AGPL dentro do Roblox</h3>
+          <p>A AGPL (§13) exige oferecer o código-fonte a quem joga pela rede. No Roblox você só pode linkar para sites aprovados (Discord, YouTube, X etc.) e só via Social Links ou PolicyService, então o caminho é: código do port num repositório público, linkado a partir do Discord do jogo. Se o dono do código for você ou o time, a saída mais limpa é o dono licenciar o port Luau separadamente (dono pode relicenciar o próprio código); contribuições de terceiros sob AGPL continuam exigindo cumprimento da AGPL.</p>
+
+          <h3>0.3 Conteúdo político (o maior bloqueio)</h3>
+          <p>As Community Standards proíbem a discussão ou representação de figuras e entidades políticas: autoridades atuais ou recentes, candidatos, partidos e organizações ligadas a partidos. O jogo hoje é construído em cima disso:</p>
+          <ul>
+            <li>Facções TIME E ("Esquerda") e TIME B ("Direita").</li>
+            <li>Caricaturas de políticos e autoridades reais: Barbudo do Planalto, Capitão do Cercadinho, Dama da Mandioca, Professor do Arcabouço, Zero Um, Xandão da Toga, Juiz do Conje, Deputado da Peruca, Deputada da Tiara (o próprio repo tem <code>tools/render-politicos-avatars.mjs</code>).</li>
+            <li>Nomes reais no código ("lula", "bolsonaro") e referências a "8 de janeiro".</li>
+            <li>Mapas como <code>praca_poderes</code> e <code>operacao_flavio</code>.</li>
+          </ul>
+          <p>Isso não passa com ajuste de rótulo: personagens que são reconhecíveis como políticos reais continuam sendo representação de figura política. E "8 de janeiro" esbarra também na regra de eventos sensíveis do mundo real. <strong>Decisão necessária:</strong> remover essa camada inteira ou substituí-la por facções 100% fictícias, sem eixo esquerda/direita.</p>
+
+          <h2 id="secao-11">11. Decisões que são suas</h2>
+          <ol>
+            <li>Você tem autorização do dono para a marca e a arte paga? Se não, qual o nome do port?</li>
+            <li>O que substitui as facções políticas: novas facções fictícias, ou o jogo fica só com Tribos, Palhaços, Funkeiros, Míticos e Nerdolas?</li>
+            <li>Licença do port Luau: AGPL (com o código público linkado pelo Discord) ou licença própria, se o dono do código autorizar?</li>
+            <li>Faixa etária alvo: sangue estilizado e rótulo mais baixo (mais público), ou realismo com rótulo alto?</li>
+          </ol>
+
+          <h2 id="secao-9">9. Etapas detalhadas</h2>
+          <p>O port anda em 10 etapas. Cada uma termina num critério de pronto que dá pra testar e lista os módulos (códigos P, R, S e C da <a href="#secao-10">seção 10</a>) onde procurar quando algo quebrar. Da etapa 1 à 4, a trilha de código e a trilha de assets podem andar em paralelo.</p>
+          <figure class="diagram">
+            <div class="diagram-scroll"><svg viewBox="0 0 660 196" role="img" aria-labelledby="diag-etapas-t diag-etapas-d" xmlns="http://www.w3.org/2000/svg"><title id="diag-etapas-t">As 10 etapas do port, da 0 à 9</title><desc id="diag-etapas-d">Fluxo em sequência: etapa 0, Decisões (sem código); etapa 1, Fundação (R1-R3, P1-P4); etapa 2, Núcleo FPS (C1, C2, S2); etapa 3, Personagens (P1-P4, C3); etapa 4, Primeiro mapa (P2, C4); etapa 5, Bots (S3); etapa 6, Multiplayer (S1, S2, S6); etapa 7, Conteúdo (P1-P4, C2-C6); etapa 8, Monetização (S4, S5, C5); etapa 9, Lançamento (todos). A etapa 0 está em destaque porque bloqueia todas as outras.</desc><defs><marker id="diag-etapas-ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ponta" d="M0 0L10 5L0 10z"/></marker></defs><g class="n destaque"><rect x="0" y="1" width="120" height="74" rx="6"/><text class="t" x="60.0" y="27.0" text-anchor="middle">Etapa 0</text><text class="t" x="60.0" y="42.0" text-anchor="middle">Decisões</text><text class="s" x="60.0" y="57.0" text-anchor="middle">sem código</text></g><g class="n"><rect x="135" y="1" width="120" height="74" rx="6"/><text class="t" x="195.0" y="27.0" text-anchor="middle">Etapa 1</text><text class="t" x="195.0" y="42.0" text-anchor="middle">Fundação</text><text class="s" x="195.0" y="57.0" text-anchor="middle">R1-R3, P1-P4</text></g><g class="n"><rect x="270" y="1" width="120" height="74" rx="6"/><text class="t" x="330.0" y="27.0" text-anchor="middle">Etapa 2</text><text class="t" x="330.0" y="42.0" text-anchor="middle">Núcleo FPS</text><text class="s" x="330.0" y="57.0" text-anchor="middle">C1, C2, S2</text></g><g class="n"><rect x="405" y="1" width="120" height="74" rx="6"/><text class="t" x="465.0" y="27.0" text-anchor="middle">Etapa 3</text><text class="t" x="465.0" y="42.0" text-anchor="middle">Personagens</text><text class="s" x="465.0" y="57.0" text-anchor="middle">P1-P4, C3</text></g><g class="n"><rect x="540" y="1" width="120" height="74" rx="6"/><text class="t" x="600.0" y="27.0" text-anchor="middle">Etapa 4</text><text class="t" x="600.0" y="42.0" text-anchor="middle">Primeiro mapa</text><text class="s" x="600.0" y="57.0" text-anchor="middle">P2, C4</text></g><g class="n"><rect x="0" y="121" width="120" height="74" rx="6"/><text class="t" x="60.0" y="147.0" text-anchor="middle">Etapa 5</text><text class="t" x="60.0" y="162.0" text-anchor="middle">Bots</text><text class="s" x="60.0" y="177.0" text-anchor="middle">S3</text></g><g class="n"><rect x="135" y="121" width="120" height="74" rx="6"/><text class="t" x="195.0" y="147.0" text-anchor="middle">Etapa 6</text><text class="t" x="195.0" y="162.0" text-anchor="middle">Multiplayer</text><text class="s" x="195.0" y="177.0" text-anchor="middle">S1, S2, S6</text></g><g class="n"><rect x="270" y="121" width="120" height="74" rx="6"/><text class="t" x="330.0" y="147.0" text-anchor="middle">Etapa 7</text><text class="t" x="330.0" y="162.0" text-anchor="middle">Conteúdo</text><text class="s" x="330.0" y="177.0" text-anchor="middle">P1-P4, C2-C6</text></g><g class="n"><rect x="405" y="121" width="120" height="74" rx="6"/><text class="t" x="465.0" y="147.0" text-anchor="middle">Etapa 8</text><text class="t" x="465.0" y="162.0" text-anchor="middle">Monetização</text><text class="s" x="465.0" y="177.0" text-anchor="middle">S4, S5, C5</text></g><g class="n"><rect x="540" y="121" width="120" height="74" rx="6"/><text class="t" x="600.0" y="147.0" text-anchor="middle">Etapa 9</text><text class="t" x="600.0" y="162.0" text-anchor="middle">Lançamento</text><text class="s" x="600.0" y="177.0" text-anchor="middle">todos</text></g><path class="seta" d="M120 38.0H134" marker-end="url(#diag-etapas-ponta)"/><path class="seta" d="M255 38.0H269" marker-end="url(#diag-etapas-ponta)"/><path class="seta" d="M390 38.0H404" marker-end="url(#diag-etapas-ponta)"/><path class="seta" d="M525 38.0H539" marker-end="url(#diag-etapas-ponta)"/><path class="seta" d="M600.0 75V98.0H60.0V120" marker-end="url(#diag-etapas-ponta)"/><path class="seta" d="M120 158.0H134" marker-end="url(#diag-etapas-ponta)"/><path class="seta" d="M255 158.0H269" marker-end="url(#diag-etapas-ponta)"/><path class="seta" d="M390 158.0H404" marker-end="url(#diag-etapas-ponta)"/><path class="seta" d="M525 158.0H539" marker-end="url(#diag-etapas-ponta)"/></svg></div>
+            <figcaption>Etapas do port, de 0 a 9. A etapa 0 é a única que bloqueia todas as outras: sem a autorização e a lista fechada, o resto pode ter que ser refeito.</figcaption>
+          </figure>
+
+          <h3>Etapa 0: Decisões (sem código)</h3>
+          <ol>
+            <li>Confirmar por escrito com o dono: uso da marca, da arte paga e a licença do port em Luau.</li>
+            <li>Definir o nome do jogo no Roblox e o grupo dono. Todos os assets sobem nesse grupo.</li>
+            <li>Fechar a lista de facções, personagens e mapas que entram (<a href="#secao-2">seção 2</a>).</li>
+            <li>Escolher a classificação etária alvo.</li>
+          </ol>
+          <p class="pronto"><strong>Pronto quando:</strong> a lista fechada está aprovada pelo dono. <strong>Se quebrar:</strong> não há módulo; volte à <a href="#secao-0">seção 0</a>.</p>
+
+          <h3>Etapa 1: Fundação (R1, R2, R3, P1 a P4)</h3>
+          <ol>
+            <li>Criar o repositório do port com Rojo e o <code>default.project.json</code> da <a href="#secao-5">seção 5</a>.</li>
+            <li>Instalar Wally, Lune, Selene e StyLua, com versões fixas num gerenciador de toolchain (Rokit).</li>
+            <li>Criar a API key do Open Cloud com permissão de assets no grupo e guardá-la fora do Git.</li>
+            <li>Escrever o pipeline: ler GLB, otimizar, subir, gravar <code>assets.lock.json</code>, gerar <code>Assets.luau</code>.</li>
+            <li>Testar o pipeline com 1 prop e 1 textura.</li>
+            <li>Configurar testes da lógica pura e um CI rodando lint e testes.</li>
+          </ol>
+          <p class="pronto"><strong>Pronto quando:</strong> um prop sai do GLB e aparece no Studio só com comandos. <strong>Se quebrar:</strong> R1 (sync), P3 (upload), P4 (manifesto).</p>
+
+          <h3>Etapa 2: Núcleo FPS (C1, C2, S2)</h3>
+          <ol>
+            <li>Montar um mapa cinza de teste com Parts.</li>
+            <li>Movimento: andar, correr, agachar e pular com os mesmos valores do jogo web.</li>
+            <li>Câmera em primeira pessoa e viewmodel local de 1 arma.</li>
+            <li>Portar balística, recuo e molas (<code>ballistics.js</code>, <code>recoil.js</code>, <code>springs.js</code>), com testes que comparam os números com o JS.</li>
+            <li>Tiro: o cliente dispara e mostra o efeito; o servidor valida o raycast e aplica o dano.</li>
+            <li>Morte, respawn e HUD mínimo (vida e munição).</li>
+          </ol>
+          <p class="pronto"><strong>Pronto quando:</strong> um 1v1 funciona no Studio com 2 jogadores (Test, Players: 2). <strong>Se quebrar:</strong> C1, C2, S2.</p>
+
+          <h3>Etapa 3: Personagens e animação (P1 a P4, C3)</h3>
+          <ol>
+            <li>Escolher 1 facção completa como piloto (por exemplo, Tribos Urbanas, com 9 personagens).</li>
+            <li>Padronizar o rig: nomes de bones, escala em studs e orientação.</li>
+            <li>Converter os clipes para KeyframeSequence e subir como Animation no grupo.</li>
+            <li>Criar um StarterCharacter por personagem, com Animator, e a tela de seleção.</li>
+            <li>Ligar as animações de terceira pessoa ao estado (parado, andando, atirando, morte).</li>
+          </ol>
+          <p class="pronto"><strong>Pronto quando:</strong> os 9 personagens aparecem animados e replicados entre 2 jogadores. <strong>Se quebrar:</strong> P2 (rig), P3 (dono do asset), C3.</p>
+
+          <h3>Etapa 4: Primeiro mapa (P2, C4)</h3>
+          <ol>
+            <li>Escolher um mapa jogável e sem problema de política (por exemplo, <code>ferro_velho</code>).</li>
+            <li>Rodar o gerador procedural num Three.js headless e exportar GLB em pedaços de até 20 mil triângulos.</li>
+            <li>Importar, montar e salvar como <code>.rbxm</code> versionado no Rojo.</li>
+            <li>Colisão com Parts invisíveis, spawns, zonas de compra e limites do mapa.</li>
+            <li>Iluminação com Atmosphere, Bloom e ColorCorrection.</li>
+          </ol>
+          <p class="pronto"><strong>Pronto quando:</strong> uma partida inteira roda no mapa sem cair nem atravessar parede, com desempenho bom no celular. <strong>Se quebrar:</strong> P2, C4.</p>
+
+          <h3>Etapa 5: Bots (S3)</h3>
+          <ol>
+            <li>Exportar <code>weights.bin</code> e <code>norm.json</code> para uma tabela Luau.</li>
+            <li>Reescrever os sensores (<code>sense.js</code>, <code>features.js</code>) para gerar as 27 entradas.</li>
+            <li>Inferir em Luau e conferir contra a saída do TF.js com as mesmas entradas.</li>
+            <li>Navegar com PathfindingService e waypoints do mapa.</li>
+            <li>Ajustar dificuldade e o limite de bots por servidor.</li>
+          </ol>
+          <p class="pronto"><strong>Pronto quando:</strong> os bots completam rounds e se comportam como no web. <strong>Se quebrar:</strong> S3, e C4 se o problema for navegação.</p>
+
+          <h3>Etapa 6: Multiplayer (S1, S2, S6)</h3>
+          <ol>
+            <li>Times, rounds, placar e economia da partida (<code>compra-partida.js</code>).</li>
+            <li>Lag compensation: histórico de posições no servidor.</li>
+            <li>Anti-trapaça básico no servidor (cadência, alcance, munição), ou integração com o seu serviço de anti-cheat.</li>
+            <li>Salas privadas com código (Reserved Servers) e fila de partida (MemoryStoreService).</li>
+            <li>Teste 6v6 no jogo publicado; o TeleportService não funciona dentro do Studio.</li>
+          </ol>
+          <p class="pronto"><strong>Pronto quando:</strong> um 6v6 roda estável no jogo publicado. <strong>Se quebrar:</strong> S1, S2, S6.</p>
+
+          <h3>Etapa 7: Conteúdo (P1 a P4, C2, C3, C4, C6)</h3>
+          <ol>
+            <li>Restante das facções aprovadas, uma por vez, com o checklist da etapa 3.</li>
+            <li>Restante das 27 armas.</li>
+            <li>Restante dos mapas aprovados.</li>
+            <li>Áudio refeito ou licenciado e enviado.</li>
+            <li>Tradução com LocalizationTable (pt-BR e inglês).</li>
+          </ol>
+          <p class="pronto"><strong>Pronto quando:</strong> há paridade com o web, menos o que saiu na etapa 0. <strong>Se quebrar:</strong> tabela da <a href="#secao-10">seção 10</a>.</p>
+
+          <h3>Etapa 8: Meta e monetização (S4, S5, C5)</h3>
+          <ol>
+            <li>Perfil, carreira e ranking em DataStore e OrderedDataStore, com trava de sessão para não perder dados.</li>
+            <li>Developer Products, Game Passes e Subscriptions configurados.</li>
+            <li><code>ProcessReceipt</code> gravando a posse antes de confirmar a compra.</li>
+            <li>Loja, passe e inventário na interface.</li>
+            <li>Social Links do Discord na página do jogo.</li>
+          </ol>
+          <p class="pronto"><strong>Pronto quando:</strong> uma compra funciona de ponta a ponta no jogo publicado. <strong>Se quebrar:</strong> S4, S5.</p>
+
+          <h3>Etapa 9: Lançamento</h3>
+          <ol>
+            <li>Preencher o Maturity &amp; Compliance Questionnaire.</li>
+            <li>Testar em PC, celular, tablet e console.</li>
+            <li>Página do jogo, ícone e thumbnails sem marcas de terceiros.</li>
+            <li>Lançamento fechado com amigos, depois público.</li>
+          </ol>
+          <p class="pronto"><strong>Pronto quando:</strong> o jogo está publicado com a classificação correta. <strong>Se quebrar:</strong> tabela da <a href="#secao-10">seção 10</a>.</p>
+
+          <h2 id="secao-10">10. Mapa do sistema e onde procurar quando quebrar</h2>
+          <p>O port inteiro cabe em 19 módulos, cada um com um código: P (pipeline, fora do Roblox), R (repositório), S (servidor) e C (cliente). Quando algo quebrar, ache o sintoma na tabela, vá direto ao módulo e confira primeiro o que está na última coluna.</p>
+          <figure class="diagram">
+            <div class="diagram-scroll"><svg viewBox="0 0 660 548" role="img" aria-labelledby="diag-mapa-t diag-mapa-d" xmlns="http://www.w3.org/2000/svg"><title id="diag-mapa-t">Mapa do port: 19 módulos em 4 camadas</title><desc id="diag-mapa-d">Quatro camadas. Pipeline, fora do Roblox: P1 fontes de arte, P2 otimização, P3 upload, P4 manifesto, em sequência. P4 alimenta o repositório do port: R1 código Luau e Rojo, R2 pacotes e ferramentas, R3 testes. R1 leva o código ao servidor (S1 partida, S2 combate, S3 bots, S4 dados, S5 loja, S6 salas) e ao cliente (C1 câmera, C2 armas, C3 personagens, C4 mapas, C5 interface, C6 áudio). Servidor e cliente conversam nos dois sentidos por RemoteEvents.</desc><defs><marker id="diag-mapa-ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ponta" d="M0 0L10 5L0 10z"/></marker></defs><rect class="grupo" x="0.5" y="0.5" width="659" height="112" rx="8"/><text class="grupo-nome" x="12.5" y="20.5">Pipeline, fora do Roblox</text><rect class="grupo" x="0.5" y="150" width="659" height="112" rx="8"/><text class="grupo-nome" x="12.5" y="170">Repositório do port</text><rect class="grupo" x="0.5" y="300" width="299" height="246" rx="8"/><text class="grupo-nome" x="12.5" y="320">Servidor (Roblox)</text><rect class="grupo" x="360" y="300" width="299.5" height="246" rx="8"/><text class="grupo-nome" x="372" y="320">Cliente (Roblox)</text><g class="n"><rect x="17" y="32" width="146" height="62" rx="6"/><text class="t" x="90.0" y="59.5" text-anchor="middle">P1 Fontes de arte</text><text class="s" x="90.0" y="74.5" text-anchor="middle">GLBs, IA, Blender</text></g><g class="n"><rect x="177" y="32" width="146" height="62" rx="6"/><text class="t" x="250.0" y="59.5" text-anchor="middle">P2 Otimização</text><text class="s" x="250.0" y="74.5" text-anchor="middle">20k tris e escala</text></g><path class="seta" d="M163 63H176" marker-end="url(#diag-mapa-ponta)"/><g class="n"><rect x="337" y="32" width="146" height="62" rx="6"/><text class="t" x="410.0" y="59.5" text-anchor="middle">P3 Upload</text><text class="s" x="410.0" y="74.5" text-anchor="middle">Open Cloud no grupo</text></g><path class="seta" d="M323 63H336" marker-end="url(#diag-mapa-ponta)"/><g class="n"><rect x="497" y="32" width="146" height="62" rx="6"/><text class="t" x="570.0" y="59.5" text-anchor="middle">P4 Manifesto</text><text class="s" x="570.0" y="74.5" text-anchor="middle">IDs em Assets.luau</text></g><path class="seta" d="M483 63H496" marker-end="url(#diag-mapa-ponta)"/><g class="n"><rect x="17" y="182" width="200" height="62" rx="6"/><text class="t" x="117.0" y="209.5" text-anchor="middle">R1 Código Luau + Rojo</text><text class="s" x="117.0" y="224.5" text-anchor="middle">sincroniza com o Studio</text></g><g class="n"><rect x="230" y="182" width="200" height="62" rx="6"/><text class="t" x="330.0" y="209.5" text-anchor="middle">R2 Pacotes e ferramentas</text><text class="s" x="330.0" y="224.5" text-anchor="middle">Wally, Lune, Selene</text></g><g class="n"><rect x="443" y="182" width="200" height="62" rx="6"/><text class="t" x="543.0" y="209.5" text-anchor="middle">R3 Testes</text><text class="s" x="543.0" y="224.5" text-anchor="middle">lógica pura e CI</text></g><g class="n"><rect x="12" y="336" width="133" height="58" rx="6"/><text class="t" x="78.5" y="361.5" text-anchor="middle">S1 Partida</text><text class="s" x="78.5" y="376.5" text-anchor="middle">rounds e economia</text></g><g class="n"><rect x="155" y="336" width="133" height="58" rx="6"/><text class="t" x="221.5" y="361.5" text-anchor="middle">S2 Combate</text><text class="s" x="221.5" y="376.5" text-anchor="middle">valida tiro e dano</text></g><g class="n"><rect x="12" y="404" width="133" height="58" rx="6"/><text class="t" x="78.5" y="429.5" text-anchor="middle">S3 Bots</text><text class="s" x="78.5" y="444.5" text-anchor="middle">pathfinding e rede</text></g><g class="n"><rect x="155" y="404" width="133" height="58" rx="6"/><text class="t" x="221.5" y="429.5" text-anchor="middle">S4 Dados</text><text class="s" x="221.5" y="444.5" text-anchor="middle">DataStore e ranking</text></g><g class="n"><rect x="12" y="472" width="133" height="58" rx="6"/><text class="t" x="78.5" y="497.5" text-anchor="middle">S5 Loja</text><text class="s" x="78.5" y="512.5" text-anchor="middle">produtos e posse</text></g><g class="n"><rect x="155" y="472" width="133" height="58" rx="6"/><text class="t" x="221.5" y="497.5" text-anchor="middle">S6 Salas</text><text class="s" x="221.5" y="512.5" text-anchor="middle">fila e teleport</text></g><g class="n"><rect x="372" y="336" width="133" height="58" rx="6"/><text class="t" x="438.5" y="361.5" text-anchor="middle">C1 Câmera</text><text class="s" x="438.5" y="376.5" text-anchor="middle">input PC e mobile</text></g><g class="n"><rect x="515" y="336" width="133" height="58" rx="6"/><text class="t" x="581.5" y="361.5" text-anchor="middle">C2 Armas</text><text class="s" x="581.5" y="376.5" text-anchor="middle">viewmodel e recuo</text></g><g class="n"><rect x="372" y="404" width="133" height="58" rx="6"/><text class="t" x="438.5" y="429.5" text-anchor="middle">C3 Personagens</text><text class="s" x="438.5" y="444.5" text-anchor="middle">rig e animação</text></g><g class="n"><rect x="515" y="404" width="133" height="58" rx="6"/><text class="t" x="581.5" y="429.5" text-anchor="middle">C4 Mapas</text><text class="s" x="581.5" y="444.5" text-anchor="middle">geometria e colisão</text></g><g class="n"><rect x="372" y="472" width="133" height="58" rx="6"/><text class="t" x="438.5" y="497.5" text-anchor="middle">C5 Interface</text><text class="s" x="438.5" y="512.5" text-anchor="middle">HUD, menus e chat</text></g><g class="n"><rect x="515" y="472" width="133" height="58" rx="6"/><text class="t" x="581.5" y="497.5" text-anchor="middle">C6 Áudio</text><text class="s" x="581.5" y="512.5" text-anchor="middle">sons e partículas</text></g><path class="seta" d="M570 94V131H190V181" marker-end="url(#diag-mapa-ponta)"/><path class="seta" d="M117 244V299" marker-end="url(#diag-mapa-ponta)"/><path class="seta" d="M117 244V272H510V299" marker-end="url(#diag-mapa-ponta)"/><path class="seta" d="M302 470H358" marker-start="url(#diag-mapa-ponta)" marker-end="url(#diag-mapa-ponta)"/><text class="rotulo" x="330" y="452" text-anchor="middle">Remote</text><text class="rotulo" x="330" y="464" text-anchor="middle">Events</text></svg></div>
+            <figcaption>Mapa do port: 19 módulos em 4 camadas. As setas mostram por onde cada coisa passa: um asset quebrado se procura de P1 a P4; um comportamento errado no jogo, em S ou C.</figcaption>
+          </figure>
+
+          <h3>Onde procurar quando quebrar</h3>
+          <div class="tabela">
+            <table class="data-table">
+              <thead><tr><th scope="col">Sintoma</th><th scope="col">Módulo provável</th><th scope="col">Onde olhar primeiro</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Código editado não aparece no Studio</th><td>R1</td><td>O <code>rojo serve</code> está rodando? O plugin está conectado? O caminho no <code>default.project.json</code> está certo?</td></tr>
+                <tr><th scope="row">Erro de <code>require</code> ou pacote faltando</th><td>R2</td><td>Rodou <code>wally install</code>? A pasta <code>Packages</code> está mapeada no projeto?</td></tr>
+                <tr><th scope="row">Teste de lógica falha depois de portar um arquivo</th><td>R3</td><td>Compare a saída do Luau com a do JS original com as mesmas entradas</td></tr>
+                <tr><th scope="row">Upload falha ou o modelo vem simplificado e deformado</th><td>P2, P3</td><td>Contagem de triângulos acima de 20 mil, arquivo acima de 20 MB, escala errada</td></tr>
+                <tr><th scope="row">Modelo aparece cinza ou some no jogo</th><td>P3, P4</td><td>O ID está no <code>Assets.luau</code>? O asset está moderado ou pendente? Foi enviado pelo grupo?</td></tr>
+                <tr><th scope="row">Animação toca no Studio mas não no jogo publicado</th><td>P3, C3</td><td>A animação foi enviada por uma conta pessoal em vez do grupo dono do jogo</td></tr>
+                <tr><th scope="row">Personagem em T-pose ou com membros torcidos</th><td>C3</td><td>Nomes de bones do rig diferentes dos nomes no clipe</td></tr>
+                <tr><th scope="row">Câmera tremendo ou controles errados no celular</th><td>C1</td><td>Ordem de atualização no RenderStepped; ações de toque no ContextActionService</td></tr>
+                <tr><th scope="row">Recuo ou dispersão diferente do web</th><td>C2</td><td>Constantes de <code>recoil.js</code> e <code>springs.js</code> portadas com unidade errada (studs vs metros)</td></tr>
+                <tr><th scope="row">Tiro acerta na tela mas não dá dano</th><td>S2</td><td>O servidor está rejeitando o tiro na validação; tolerância de lag compensation curta demais</td></tr>
+                <tr><th scope="row">Jogador atravessa parede ou cai do mapa</th><td>C4</td><td>Parts de colisão faltando, <code>CanCollide</code> desligado, peça sem <code>Anchored</code></td></tr>
+                <tr><th scope="row">Bots parados ou andando em círculo</th><td>S3, C4</td><td>Caminho do PathfindingService falhando; pesos da rede não carregados</td></tr>
+                <tr><th scope="row">Round não termina ou placar errado</th><td>S1</td><td>Máquina de estados da partida; evento de morte não chegando ao servidor</td></tr>
+                <tr><th scope="row">Progresso não salva</th><td>S4</td><td>Limite de requisições do DataStore; acesso a API Services desligado no Studio</td></tr>
+                <tr><th scope="row">Compra cobra e não entrega o item</th><td>S5</td><td>O <code>ProcessReceipt</code> precisa gravar a posse antes de devolver PurchaseGranted</td></tr>
+                <tr><th scope="row">Sala privada não abre</th><td>S6</td><td>TeleportService não funciona no Studio: teste no jogo publicado</td></tr>
+                <tr><th scope="row">HUD ou menu quebrado em tela pequena</th><td>C5</td><td>Tamanhos em escala em vez de pixels; UIAspectRatioConstraint</td></tr>
+                <tr><th scope="row">Sem som</th><td>C6, P3</td><td>Permissão de uso do áudio no grupo; volume do SoundGroup</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>O resto do plano, em detalhe</h2>
+          <p>As seções abaixo explicam de onde saem as etapas: o tamanho do projeto, o que choca com as regras do Roblox e como cada parte do jogo web vira uma parte do jogo no Roblox.</p>
+
+          <h3 id="secao-1">1. Raio-X do projeto</h3>
+          <div class="tabela">
+            <table class="data-table">
+              <thead><tr><th scope="col">O quê</th><th scope="col">Quanto</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Código do jogo</th><td>~85 mil linhas JS em 218 arquivos (<code>game.js</code> com 10 mil, <code>main.js</code> com 5,8 mil)</td></tr>
+                <tr><th scope="row">Motor</th><td>Three.js r160, ES modules sem build</td></tr>
+                <tr><th scope="row">Personagens jogáveis</th><td>63, em 7 grupos/facções</td></tr>
+                <tr><th scope="row">Mapas</th><td>22 no registro, 14 jogáveis (8 em <code>MAPAS_PARADOS</code>)</td></tr>
+                <tr><th scope="row">GLBs</th><td>1.501 arquivos, 434 MB (74 personagens, 27 armas, 274 props)</td></tr>
+                <tr><th scope="row">Clipes de animação</th><td>925</td></tr>
+                <tr><th scope="row">Vídeo</th><td>44 MB</td></tr>
+                <tr><th scope="row">Bots</th><td><code>botbrain/</code> + uma rede neural minúscula em TF.js (27 entradas, camada de 64, ~6,4 mil pesos)</td></tr>
+                <tr><th scope="row">Multiplayer</th><td>servidor próprio por região, WebSocket/WebTransport, snapshots e interpolação</td></tr>
+                <tr><th scope="row">Backend</th><td>Postgres gerenciado (Supabase), Astro SSR em Cloudflare Workers, cron em Worker</td></tr>
+                <tr><th scope="row">Geração de assets</th><td>mint.gg, Tripo3D, Meshy, OpenRouter, Gemini, Blender scripts</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="secao-2">2. Conteúdo × políticas do Roblox</h3>
+          <div class="tabela">
+            <table class="data-table">
+              <thead><tr><th scope="col">Item</th><th scope="col">Regra do Roblox</th><th scope="col">Ação</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Facções Esquerda/Direita e políticos caricatos</th><td>Proibida representação de figuras e entidades políticas</td><td>Remover ou trocar por facções fictícias</td></tr>
+                <tr><th scope="row">"8 de janeiro", <code>praca_poderes</code></th><td>Proibido recriar eventos sensíveis reais</td><td>Remover referências; o mapa pode virar uma praça genérica fictícia</td></tr>
+                <tr><th scope="row">Marcas reais: Havan (<code>loja_h</code>), Atacadão, Dollynho, Zé Gotinha, Canarinho Pistola, Leão do Proerd, paródias de Teletubbies</th><td>Propriedade intelectual de terceiros (risco de DMCA e moderação)</td><td>Renomear e redesenhar para versões genéricas</td></tr>
+                <tr><th scope="row">Armas realistas, tiro, sangue</th><td>Permitido, mas define a classificação; violência e sangue realistas pedem rótulo mais alto e podem ser moderados mesmo assim</td><td>Preencher o Maturity &amp; Compliance Questionnaire com honestidade; preferir sangue estilizado</td></tr>
+                <tr><th scope="row">Personagens tipo "Satanista de Talk Show", "Padre Parapsicólogo"</th><td>Conteúdo religioso/ocultista é tratado com cuidado</td><td>Revisar caso a caso</td></tr>
+                <tr><th scope="row">Personagens folclóricos (Saci, Curupira, Lampião, Maria Bonita, Zumbi dos Palmares, Bandeirante)</th><td>Permitidos</td><td>Cuidado com Zumbi e Bandeirante para não cair em discriminação ou glorificação de violência histórica</td></tr>
+                <tr><th scope="row">Links para site, Telegram, loja web</th><td>Só sites aprovados, via Social Links ou PolicyService</td><td>Remover links do jogo; manter só Discord/YouTube nos Social Links</td></tr>
+                <tr><th scope="row">Chat de sala</th><td>Texto precisa passar pelo filtro do Roblox</td><td>Usar TextChatService</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="secao-3">3. Arquitetura alvo: o que vira o quê</h3>
+          <div class="tabela">
+            <table class="data-table">
+              <thead><tr><th scope="col">No jogo web</th><th scope="col">No Roblox</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Three.js, render, câmera</th><td>Engine do Roblox. Câmera FPS com viewmodel local (braços e arma presos na câmera, só no cliente)</td></tr>
+                <tr><th scope="row"><code>game.js</code>, <code>main.js</code> (loop)</th><td><code>RunService</code> (Heartbeat/RenderStepped) em ModuleScripts Luau</td></tr>
+                <tr><th scope="row">Servidor próprio + <code>net.js</code>, <code>netcodec.js</code>, <code>transporte.js</code></th><td>Servidor do Roblox + RemoteEvents/UnreliableRemoteEvents. Servidor autoritativo para dano; cliente prediz tiro e o servidor valida com histórico de posições (lag compensation)</td></tr>
+                <tr><th scope="row">Salas, códigos de convite, nós regionais</th><td>TeleportService + Reserved Servers (sala privada com código), MemoryStoreService para fila de matchmaking; regiões são automáticas</td></tr>
+                <tr><th scope="row"><code>ballistics.js</code>, <code>recoil.js</code>, <code>springs.js</code>, <code>hitboxes.js</code></th><td>Port direto para Luau (é matemática). Raycasts com <code>workspace:Raycast</code> e hitboxes como Parts invisíveis</td></tr>
+                <tr><th scope="row"><code>collider_grid.js</code></th><td>Física do Roblox. Use caixas de colisão simples (Parts invisíveis) em vez de colisão por malha para desempenho</td></tr>
+                <tr><th scope="row">Bots (<code>botbrain/</code>, modelo TF.js)</th><td>NPCs com PathfindingService. A rede neural é pequena o bastante para rodar em Luau: exporta os pesos de <code>weights.bin</code> para uma tabela e faz as multiplicações à mão. Reescrever <code>sense.js</code>/<code>features.js</code> para gerar as 27 entradas</td></tr>
+                <tr><th scope="row">Shaders próprios (bloom, água, vento, decal, partículas GPU, grafite)</th><td>Recursos nativos: Bloom/ColorCorrection/Atmosphere, água do Terrain, ParticleEmitter, Decal, SurfaceAppearance (PBR). Grafite: Decals ou EditableImage (tem requisitos de uso)</td></tr>
+                <tr><th scope="row"><code>audio.js</code>, <code>soundscape.js</code></th><td>SoundService + SoundGroups; áudio precisa ser refeito/licenciado e enviado</td></tr>
+                <tr><th scope="row"><code>i18n.js</code></th><td>LocalizationTable</td></tr>
+                <tr><th scope="row"><code>chat.js</code>, <code>chat-painel.js</code></th><td>TextChatService</td></tr>
+                <tr><th scope="row">Ranking, carreira, clãs (Supabase)</th><td>DataStoreService (perfil), OrderedDataStore (ranking). Clãs podem virar Roblox Groups ou ficar em DataStore</td></tr>
+                <tr><th scope="row">Loja Treta, passe, assinatura</th><td>Developer Products, Game Passes e Subscriptions (<a href="#secao-7">seção 7</a>)</td></tr>
+                <tr><th scope="row">Telemetria, <code>gameplay-recorder.js</code></th><td>AnalyticsService nativo; nada de enviar dado pessoal para fora</td></tr>
+                <tr><th scope="row">PWA, controles touch, <code>qa-mobile.js</code></th><td>Mobile nativo do Roblox + UI de toque própria (ContextActionService)</td></tr>
+                <tr><th scope="row">Site Astro, login, contas, privacidade/cookies</th><td>Não portam. A identidade é a conta Roblox</td></tr>
+                <tr><th scope="row">Vídeos (<code>charvideo</code>, <code>remote-video</code>)</th><td>VideoFrame exige upload de vídeo (com requisitos) ou troca por imagens/animações</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="secao-4">4. Pipeline de assets: como os modelos entram no Studio</h3>
+          <p>Limites que mandam em tudo: cada malha pode ter no máximo 20 mil triângulos; uploads via Open Cloud têm limite de 20 MB por arquivo. MeshId e AnimationId são IDs de asset hospedados no Roblox: não existe "arquivo de malha no projeto".</p>
+          <p><strong>4.1 Três formas de entrar</strong></p>
+          <ol>
+            <li><strong>Manual (Studio):</strong> 3D Importer / Import Queue. Aceita <code>.fbx</code>, <code>.gltf/.glb</code> e <code>.obj</code>, com rig, skinning, animação e PBR. Bom para testar, ruim para 1.501 arquivos.</li>
+            <li><strong>Automatizada (recomendada):</strong> Open Cloud Assets API. Um script sobe cada GLB como asset do tipo Model (glTF é aceito), recebe o asset ID e grava num manifesto. Também aceita <code>.rbxm</code>/<code>.rbxmx</code> para Models e Animations.</li>
+            <li><strong>Em runtime:</strong> com o ID em mãos, <code>InsertService:LoadAsset</code> carrega o modelo, ou <code>AssetService:CreateMeshPartAsync(meshId)</code> cria a MeshPart no servidor.</li>
+          </ol>
+          <p><strong>4.2 Pipeline proposto (Node ou Lune, roda fora do Roblox)</strong></p>
+          <pre><code>public/models/*.glb
+  → otimizar (gltf-transform: dedup, simplificar para ≤20k tris por malha,
+dividir malhas grandes)
+  → validar (escala em studs, eixo Y-up, nomes de bones)
+  → upload via Open Cloud (API key do grupo dono do jogo)
+  → assets.lock.json (hash do arquivo → assetId, para não subir duas vezes)
+  → gerar src/shared/Assets.luau (tabela nome → rbxassetid://...)
+  → Rojo sincroniza Assets.luau para o ReplicatedStorage</code></pre>
+          <p>O repositório já tem <code>gltf-transform</code>, <code>meshoptimizer</code> e 116 scripts que usam gltf-transform. Dá pra reaproveitar boa parte para o passo de otimização. Suba tudo no grupo que vai ser dono do jogo, senão animações e áudio não funcionam no jogo publicado.</p>
+          <p><strong>4.3 Por tipo de asset</strong></p>
+          <div class="tabela">
+            <table class="data-table">
+              <thead><tr><th scope="col">Tipo</th><th scope="col">Como portar</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Props (274)</th><td>Os mais simples: otimizar, subir como Model, montar no mapa</td></tr>
+                <tr><th scope="row">Armas (27)</th><td>Dois modelos por arma: viewmodel (primeira pessoa, cliente) e worldmodel (terceira pessoa, replicado)</td></tr>
+                <tr><th scope="row">Personagens (74 GLBs, 63 jogáveis)</th><td>StarterCharacter customizado por personagem (Humanoid + rig com Bones ou Motor6D). Personagens fora do padrão R15 usam AnimationController. Respeitar 20k tris por malha</td></tr>
+                <tr><th scope="row">Animações (925 clipes)</th><td>Precisam virar KeyframeSequence (via 3D Importer ou um conversor glTF → <code>.rbxm</code> com Lune/rbx-dom) e ser enviadas como Animation pelo Open Cloud. Garanta nomes de bones idênticos entre rig e clipe</td></tr>
+                <tr><th scope="row">Mapas (22)</th><td>A maioria dos mapas é procedural em JS (<code>map_*.js</code>). Caminho mais rápido: rodar os geradores num Three.js headless (o repo já usa Playwright para isso) e exportar com GLTFExporter, em pedaços de ≤20k tris → importar. Colisão com Parts invisíveis. Terreno e água podem virar Terrain do Roblox</td></tr>
+                <tr><th scope="row">Texturas</th><td>Upload como Image/Decal; PBR via SurfaceAppearance</td></tr>
+                <tr><th scope="row">Áudio</th><td>Refazer/licenciar e subir pelo Open Cloud (mp3/ogg)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="secao-5">5. Onde o Rojo entra (e onde não entra)</h3>
+          <p>O Rojo sincroniza código e estrutura do disco para o Studio. Ele não hospeda malhas nem anima; para isso existe o pipeline da <a href="#secao-4">seção 4</a>.</p>
+          <p>O que o Rojo faz:</p>
+          <ul>
+            <li>Mantém todo o Luau no Git, editável no seu editor, com live-sync para o Studio (<code>rojo serve</code> + plugin).</li>
+            <li>Mapeia pastas para serviços (<code>ServerScriptService</code>, <code>ReplicatedStorage</code>, <code>StarterPlayer</code>...).</li>
+            <li>Inclui <code>.rbxm</code>/<code>.rbxmx</code> e <code>.model.json</code> (instâncias declaradas em JSON) no projeto.</li>
+            <li>Mapas montados no Studio podem ser salvos como <code>.rbxm</code> e versionados.</li>
+            <li><code>rojo build</code> gera o <code>.rbxl</code>, e <code>rojo upload</code> publica o place.</li>
+          </ul>
+          <p>Estrutura sugerida (<code>default.project.json</code>):</p>
+          <pre><code>{
+  "name": "treta-roblox",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": { "$path": "src/shared" },
+      "Packages": { "$path": "Packages" },
+      "Models": { "$path": "assets/rbxm" }
+    },
+    "ServerScriptService": { "Server": { "$path": "src/server" } },
+    "StarterPlayer": {
+      "StarterPlayerScripts": { "Client": { "$path": "src/client" } }
+    },
+    "Workspace": { "Maps": { "$path": "assets/maps" } }
+  }
+}</code></pre>
+          <p><strong>Fluxo diário:</strong> você edita Luau → Rojo sincroniza → testa no Studio. Asset novo → roda o pipeline → <code>Assets.luau</code> atualiza → Rojo sincroniza. Ferramentas que ajudam: Wally (pacotes Luau), Lune (scripts de automação em Luau, incluindo ler/escrever <code>.rbxm</code>), Selene/StyLua (lint e formatação) e, para imagens/áudio, uploaders como o Asphalt.</p>
+          <p><strong>Traduzindo o JS:</strong> 85 mil linhas não se traduzem automaticamente com qualidade. Portar por módulo, começando pelos de lógica pura (balística, recuo, economia, catálogos), que são quase 1:1 para Luau. Os módulos de render (Three.js) não se traduzem: são reescritos em cima das APIs do Roblox.</p>
+
+          <h3 id="secao-6">6. Apps e scripts externos</h3>
+          <div class="tabela">
+            <table class="data-table">
+              <thead><tr><th scope="col">Externo</th><th scope="col">Destino</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Geração de assets por IA (mint.gg, Tripo3D, Meshy, OpenRouter, Gemini)</th><td>Continua fora do Roblox, como etapa offline do pipeline. Confirmar que os termos de cada serviço permitem uso comercial no Roblox; o uploader é responsável pela propriedade intelectual</td></tr>
+                <tr><th scope="row">Scripts Blender e <code>tools/*.mjs</code></th><td>Continuam offline; alimentam a etapa de otimização</td></tr>
+                <tr><th scope="row">Supabase/Postgres</th><td>Substituído por DataStore/OrderedDataStore. Se quiser manter algo externo, <code>HttpService</code> pode chamar sua API, mas mande só o mínimo (UserId), nada que monte perfil do jogador</td></tr>
+                <tr><th scope="row">Cloudflare Workers (site, cron <code>vigia-cron</code>)</th><td>Não porta. Tarefas agendadas viram lógica no servidor do jogo ou Open Cloud (por exemplo, MessagingService para anúncios entre servidores)</td></tr>
+                <tr><th scope="row">Servidor multiplayer próprio</th><td>Substituído pelos servidores do Roblox</td></tr>
+                <tr><th scope="row">Discord, Telegram, site</th><td>Só Discord/YouTube etc. via Social Links ou PolicyService. Telegram e site não podem aparecer no jogo</td></tr>
+                <tr><th scope="row">Playwright (testes visuais)</th><td>Substituído por testes no Studio e TestEZ/Jest-Lua para lógica</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="secao-7">7. Monetização dentro das regras</h3>
+          <div class="tabela">
+            <table class="data-table">
+              <thead><tr><th scope="col">Hoje</th><th scope="col">No Roblox</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Skins (armas, luvas, personagens, óculos)</th><td>Developer Products + posse gravada em DataStore (ou Game Pass para itens fixos)</td></tr>
+                <tr><th scope="row">Passe de temporada (<code>passe.js</code>)</th><td>Developer Product por temporada</td></tr>
+                <tr><th scope="row">Assinatura (<code>assinatura</code> em <code>compra-partida.js</code>)</th><td>Roblox Subscriptions</td></tr>
+                <tr><th scope="row">Moeda Treta comprável</th><td>Vendida por Developer Products. Se um dia houver qualquer recompensa aleatória comprada direta ou indiretamente com Robux, valem as regras de Paid Random Items: odds visíveis antes da compra, soma de 100%, declaração no questionário e checagem de elegibilidade com PolicyService</td></tr>
+                <tr><th scope="row">Economia da partida (compra estilo CS com dinheiro ganho no round)</th><td>Pode ficar igual: é moeda ganha jogando, não comprada</td></tr>
+                <tr><th scope="row">Loja do site / pagamento externo</th><td>Proibido contornar o sistema de pagamento do Roblox, inclusive dar benefício no jogo por compra feita fora</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>O repo já registra que a proteção real de skin paga é server-side (posse no servidor). No Roblox isso fica natural: o servidor checa a posse antes de equipar.</p>
+
+          <h3 id="secao-8">8. Dados e privacidade</h3>
+          <ul>
+            <li>A identidade é o UserId do Roblox. Não colete e-mail, nome real ou outros dados pessoais.</li>
+            <li>Os termos do Roblox restringem usar dados de usuários para montar perfis ou repassar a terceiros. Remover a telemetria própria e usar o AnalyticsService.</li>
+            <li>Banner de cookies e <code>privacy-preferences.js</code> saem: o Roblox cuida disso na plataforma.</li>
+          </ul>
+
+          <h2>Fontes</h2>
+          <ul>
+            <li><a href="https://about.roblox.com/community-standards">Roblox Community Standards ↗</a></li>
+            <li><a href="https://create.roblox.com/docs/production/monetization/paid-random-items">Paid random items ↗</a></li>
+            <li><a href="https://create.roblox.com/docs/production/promotion/experience-guidelines">Content maturity and compliance ↗</a></li>
+            <li><a href="https://create.roblox.com/docs/cloud/guides/usage-assets">Open Cloud, usage guide for assets ↗</a></li>
+            <li><a href="https://create.roblox.com/docs/studio/importer">Studio Importer ↗</a></li>
+            <li><a href="https://create.roblox.com/docs/art/modeling/specifications">Especificações de malha ↗</a></li>
+            <li><a href="https://github.com/corosolto/client">Repositório analisado: corosolto/client ↗</a> (<code>README.md</code>, <code>docs/LICENCA.md</code>, <code>public/js/</code>)</li>
+          </ul>
+          <p class="post-sign">daeese</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>daeese.me</span>
+        <a href="../../">Voltar ao daeese.me</a>
+      </div>
+    </footer>
+  </body>
+</html>
