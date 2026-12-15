@@ -272,3 +272,30 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-lit); ou
   .post-card { transition: none; }
   .post-card:hover { transform: none; }
 }
+
+/* --- Diagramas e tabelas soltas (post do port pro Roblox) ------------- */
+/* Os diagramas sao SVG dentro do HTML: as cores vem das variaveis do tema,
+   entao valem para o tema padrao e para o sollarety. No celular, rolam de lado. */
+.diagram { margin-inline: 0; }
+.diagram .diagram-scroll { overflow-x: auto; padding: 16px; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(0, 0, 0, 0.45); }
+.diagram svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.diagram text { fill: var(--text); font-family: "Space Grotesk", system-ui, sans-serif; }
+.diagram .n rect { fill: rgba(0, 0, 0, 0.55); stroke: var(--line-strong); stroke-width: 1.2; }
+.diagram .n.destaque rect { fill: var(--accent-soft); stroke: var(--accent-lit); stroke-width: 2; }
+.diagram .n .t { font-size: 12.5px; font-weight: 700; }
+.diagram .n .s { font-size: 11px; fill: var(--muted); }
+.diagram .grupo { fill: color-mix(in srgb, var(--text) 3%, transparent); stroke: var(--line); stroke-dasharray: 4 4; }
+.diagram .grupo-nome { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; fill: var(--muted); text-transform: uppercase; }
+.diagram .seta { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.diagram .ponta { fill: var(--muted); }
+.diagram .rotulo { font-size: 10.5px; fill: var(--muted); }
+.post-body .tabela { overflow-x: auto; }
+.post-body .tabela .data-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.post-body .tabela .data-table th[scope="row"] { color: var(--text); }
+.post-body .data-table code, .post-body p code, .post-body li code { font: 0.86em "IBM Plex Mono", ui-monospace, monospace; color: var(--text); }
+.post-body ol { padding-left: 1.4em; color: var(--soft-text); }
+.post-body h3 { font-size: 1.08rem; line-height: 1.35; color: var(--text); }
+.post-body > * + h3 { margin-top: 1.6em; }
+.post-body .aviso { padding: 12px 16px; border-left: 3px solid var(--accent-lit); border-radius: 0 8px 8px 0; background: var(--accent-soft); color: var(--soft-text); }
+.post-body .pronto { padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; font-size: 0.94rem; }
+.post-body h2[id], .post-body h3[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
