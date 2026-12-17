@@ -3437,7 +3437,7 @@
             // lugares sempre que o dicionario mudar - o GitHub Pages guarda o
             // arquivo em cache por 10 minutos, e um dicionario velho com o
             // HTML novo trocava legendas de lugar.
-            pagePt = (await import("./filearchive/i18n/dict/home.js?v=20261215-1")).pt;
+            pagePt = (await import("./filearchive/i18n/dict/home.js?v=20261217-1")).pt;
           } catch (error) {
             pagePt = null;
           }
@@ -3727,10 +3727,10 @@
             slug: "ginrose-studio",
             title: "Ginrose Studio",
             tagline: "A community open-source launcher for the official Roblox Studio macOS app on Linux and FreeBSD.",
-            version: "v26.1.3.0",
+            version: "v26.1.3.1",
             format: "Linux & FreeBSD",
             state: "Experimental",
-            keys: { tagline: "taglineBsd", d0: "d0Bsd", d1: "d1v26130" },
+            keys: { tagline: "taglineBsd", d0: "d0Bsd", d1: "d1v26131" },
             tags: ["Rust", "Linux", "FreeBSD", "Flatpak"],
             image: "./apps/ginrose-studio/assets/ginrose-studio.webp?v=20261031-1",
             images: [
@@ -3739,7 +3739,7 @@
             ],
             details: [
               "Ginrose Studio is an independent community launcher, not affiliated with or endorsed by Roblox Corporation. Built from the same source as Ginrose, it downloads the official Roblox Studio for macOS directly from Roblox and runs it through Rosemary on Linux and FreeBSD.",
-              "It is a development tool, so it is permissive: any FastFlag, any environment variable for Rosemary, extra launch arguments and a Rosemary binary of your choice, and Control acts as Command in all shortcuts by default. Version 26.1.3.0 brings Ginrose’s performance panel. Version 26.1.2.0 gets ginrose-rosemary from its own releases, with a version picker, and brings the switches and Rosemary of Ginrose 26.1.1.1. Version 26.1.1.0 brings tabs, Ginrose’s new look, a launch wrapper and three new switches. Version 26.1.0.0 can choose the GPU that runs Studio, in place of NVIDIA only, and moves to ginrose-rosemary. Version 26.0.6.2 keeps dialogs floating on tiling desktops and brings aarch64 builds. Version 26.0.6.1 was the first with a FreeBSD build, where it logs in and opens places, and fixed the NVIDIA only option on machines without an NVIDIA card. Version 26.0.6.0 stopped Studio from crashing when the Properties panel is scrolled. Since 26.0.5.0, Studio's dialogs float on tiling compositors such as Hyprland. Logging in, opening places and Team Create work; it is still experimental."
+              "It is a development tool, so it is permissive: any FastFlag, any environment variable for Rosemary, extra launch arguments and a Rosemary binary of your choice, and Control acts as Command in all shortcuts by default. Version 26.1.3.1 fixes a crash on GNOME and brings an Uninstall button. Version 26.1.3.0 brings Ginrose’s performance panel. Version 26.1.2.0 gets ginrose-rosemary from its own releases, with a version picker, and brings the switches and Rosemary of Ginrose 26.1.1.1. Version 26.1.1.0 brings tabs, Ginrose’s new look, a launch wrapper and three new switches. Version 26.1.0.0 can choose the GPU that runs Studio, in place of NVIDIA only, and moves to ginrose-rosemary. Version 26.0.6.2 keeps dialogs floating on tiling desktops and brings aarch64 builds. Version 26.0.6.1 was the first with a FreeBSD build, where it logs in and opens places, and fixed the NVIDIA only option on machines without an NVIDIA card. Version 26.0.6.0 stopped Studio from crashing when the Properties panel is scrolled. Since 26.0.5.0, Studio's dialogs float on tiling compositors such as Hyprland. Logging in, opening places and Team Create work; it is still experimental."
             ],
             links: [
               { label: "Website & download", href: "https://apps.daeese.me/ginrose-studio/", primary: true }
@@ -5858,6 +5858,6 @@
     <!-- Seletor EN/PT, o mesmo modulo das paginas do Sollarety e do ccore. Roda
          depois do script acima (modulo e sempre adiado), entao os cards de
          projeto ja existem quando ele le o ingles do DOM. -->
-    <script type="module" src="./filearchive/i18n/i18n.js" data-dict="dict/home.js?v=20261215-1"></script>
+    <script type="module" src="./filearchive/i18n/i18n.js" data-dict="dict/home.js?v=20261217-1"></script>
   </body>
 </html>
