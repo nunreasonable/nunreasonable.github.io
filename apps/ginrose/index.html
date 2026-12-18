@@ -232,7 +232,7 @@ pre code{font:inherit}
     <nav aria-label="Navigation">
       <a data-i18n="ginrose.downloadNav" href="#download">Download</a>
       <a data-i18n="ginrose.releasesNav" href="#releases">Releases</a>
-      <a data-i18n="ginrose.docs" href="#docs">Documentation</a>
+      <a data-i18n="ginrose.docs" href="docs/">Documentation</a>
       <a data-i18n="ginrose.troubleNav" href="troubleshooting/">Common problems</a>
       <a data-i18n="ginrose.forumNav" href="forum/">Forum</a>
       <a data-i18n="ginrose.studio" href="https://apps.daeese.me/ginrose-studio/">Ginrose Studio</a>
@@ -261,8 +261,8 @@ pre code{font:inherit}
             <a class="btn btn-primary" data-for="linux" hidden data-i18n="ginrose.heroLinux" href="#download">Download for Linux</a>
             <a class="btn btn-primary" data-for="freebsd" hidden data-i18n="ginrose.heroFreebsd" href="#bsd-downloads">Download for FreeBSD</a>
             <a class="btn btn-line" data-for="windows macos android ios" hidden data-i18n="ginrose.heroNoBuild" href="#download">No builds for your system</a>
-            <a class="btn btn-line" data-i18n="ginrose.readDocs" href="#docs">Read the docs</a>
-            <a class="text-link" data-i18n="ginrose.devDownload" href="#dev-build">Dev build</a>
+            <a class="btn btn-line" data-i18n="ginrose.readDocs" href="docs/">Read the docs</a>
+            <a class="text-link" data-i18n="ginrose.devDownload" href="docs/#dev-build">Dev build</a>
             <a class="fp-badge" href="https://flatpark.org/apps/me.daeese.apps.ginrose/" data-i18n-attr="aria-label:ginrose.flatpakBadgeLabel" aria-label="Get it on FlatPark"><svg class="fp-logo" viewBox="6 6 52 52" width="32" height="32" aria-hidden="true" focusable="false"><defs><linearGradient id="fp-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a90e8"/><stop offset="1" stop-color="#1c71d8"/></linearGradient></defs><rect x="6" y="6" width="52" height="52" rx="14" fill="url(#fp-g)"/><path d="M32 15 46.7 23.5V40.5L32 49 17.3 40.5V23.5Z" fill="#fff"/><rect x="25.5" y="25.5" width="13" height="13" rx="3" fill="#2f7fe0"/></svg><span class="fp-text"><span class="fp-small" data-i18n="ginrose.flatpakBadgeSmall">Get it on</span><span class="fp-big">FlatPark</span></span></a>
           </div>
         </div>
@@ -409,135 +409,6 @@ fetch -o - https://raw.githubusercontent.com/nunreasonable/ginrose/main/install.
     </div>
   </section>
 
-  <section class="manual" id="docs" aria-labelledby="docs-title">
-    <div class="wrap">
-      <p class="man-head"><span>GINROSE(1)</span><span data-i18n="ginrose.manSystems">Linux, FreeBSD and GhostBSD</span><span>GINROSE(1)</span></p>
-      <h2 id="docs-title" data-i18n="ginrose.documentation">Documentation</h2>
-
-      <aside class="caveat" aria-labelledby="caveat-title">
-        <h3 id="caveat-title" data-i18n="ginrose.experimental">Experimental. Please read first.</h3>
-        <p data-i18n="ginrose.warning">Ginrose is only tested on Fedora with Hyprland and an NVIDIA GPU. Other distributions, desktops and GPUs have not been tested. Rosemary and running Roblox through it are experimental too. Support and fixes are not guaranteed.</p>
-      </aside>
-
-      <section class="man-sec">
-        <h3 data-i18n="ginrose.manName">Name</h3>
-        <div>
-          <p><code>ginrose</code> — <span data-i18n="ginrose.lead">A community open-source launcher for the official Roblox macOS client.</span></p>
-        </div>
-      </section>
-
-      <section class="man-sec">
-        <h3 data-i18n="ginrose.systemsLabel">Systems</h3>
-        <div>
-          <p data-i18n="ginrose.systemsText4">Linux on x86_64 and aarch64, through the Flatpak or a native package for Arch, Debian, Ubuntu, Fedora or openSUSE, plus a Nix flake and a Gentoo ebuild. FreeBSD 14.5 and later, natively, with builds of its own; GhostBSD is built on FreeBSD and runs the same builds.</p>
-        </div>
-      </section>
-
-      <section class="man-sec">
-        <h3 data-i18n="ginrose.install">Install</h3>
-        <div>
-          <p data-i18n="ginrose.requirements">You need Flatpak and an x86_64 computer. Download me.daeese.apps.ginrose.flatpak and SHA256SUMS from the latest release, then run these commands in the download folder:</p>
-<pre tabindex="0"><code>sha256sum -c --ignore-missing SHA256SUMS
-flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user flathub org.gnome.Platform//51
-flatpak install --user me.daeese.apps.ginrose.flatpak</code></pre>
-          <p data-i18n="ginrose.oneLineAlt">Or let the installer do it: it downloads the latest release, checks it against SHA256SUMS and installs Ginrose for your user, without root:</p>
-<pre tabindex="0"><code>curl -fsSL https://raw.githubusercontent.com/nunreasonable/ginrose/main/install-flatpak.sh | sh</code></pre>
-          <p data-i18n="ginrose.installResult">The Flatpak includes Ginrose’s Rosemary build. On the first run, setup downloads the official Roblox client. To update Ginrose, download and install the latest Flatpak again; the update command below updates Roblox only.</p>
-        </div>
-      </section>
-
-      <section class="man-sec">
-        <h3 data-i18n="ginrose.native">Native packages</h3>
-        <div>
-          <p data-i18n="ginrose.nativeText">Each release also has the same build as a distribution package, for those who would rather not use Flatpak. They need glibc 2.39, GTK 4.14 and libadwaita 1.6 or newer: Debian 13, Ubuntu 25.04, Fedora 42 or later, openSUSE Tumbleweed and Arch have them. Download the one for your distribution from the latest release, then run:</p>
-<pre tabindex="0"><code>sudo pacman -U ginrose-bin-26.1.4.0-1-x86_64.pkg.tar.zst   # Arch
-sudo apt install ./ginrose_26.1.4.0_amd64.deb              # Debian, Ubuntu
-sudo dnf install ./ginrose-26.1.4.0-1.x86_64.rpm           # Fedora
-sudo zypper install ./ginrose-26.1.4.0-1.x86_64.rpm        # openSUSE</code></pre>
-          <p data-i18n="ginrose.nativeRosemary">Rosemary is not part of these packages: Ginrose uses a rosemary on your PATH, such as the one in the AUR, or downloads one in its setup, which then needs SDL 3.4 and OpenAL. NixOS has a flake that builds Ginrose with Rosemary included, and Gentoo has an ebuild in rosemary-gentoo-overlay; both build from source.</p>
-          <a data-i18n="ginrose.packaging" href="https://github.com/nunreasonable/ginrose/tree/main/packaging">Packaging recipes ↗</a>
-        </div>
-      </section>
-
-      <section class="man-sec" id="bsd">
-        <h3 data-i18n="ginrose.bsd">FreeBSD and GhostBSD</h3>
-        <div>
-          <p data-i18n="ginrose.freebsdText">Flatpak doesn’t run on FreeBSD, so Ginrose is installed natively there, for your user. Each release has FreeBSD builds of Ginrose and of Ginrose’s Rosemary, built on FreeBSD 14.5 for 14.5 and later:</p>
-<pre tabindex="0"><code>sudo pkg install gtk4 libadwaita sdl3 curl mesa-libs dejavu
-fetch -o - https://raw.githubusercontent.com/nunreasonable/ginrose/main/install.sh | sh -s -- --with-rosemary</code></pre>
-          <p data-i18n="ginrose.freebsdNote2">Vulkan needs the GPU’s driver: nvidia-driver with an NVIDIA card, or mesa-dri with AMD or Intel. GTK needs at least one font, which FreeBSD’s gtk4 package doesn’t bring: without one, Ginrose’s window has no text at all, and dejavu is enough. FreeBSD support is new in both Rosemary and Ginrose, so expect rough edges. Ginrose Studio has FreeBSD builds too, since 26.0.6.1.</p>
-          <p data-i18n="ginrose.ghostbsd">GhostBSD is built on FreeBSD, so the same builds and the same commands work there.</p>
-        </div>
-      </section>
-
-      <section class="man-sec">
-        <h3 data-i18n="ginrose.rosemary">Rosemary in the Flatpak</h3>
-        <div>
-          <p data-i18n="ginrose.official">The Flatpak bundles ginrose-rosemary, Ginrose’s fork of Rosemary, which the setup recommends: upstream main plus Ginrose’s fixes and open pull requests for cursor sync, video playback, drag and drop and lower CPU use while idle, plus the server location notice. Frame pacing, Wayland pointer warps, microphone input and Ctrl-based copy and paste come from upstream Rosemary. Rosemary is a separate GPL-3.0 component.</p>
-          <p data-i18n="ginrose.withRosemary">If another app opens Roblox links, select Ginrose as the handler after installing:</p>
-<pre tabindex="0"><code>xdg-mime default me.daeese.apps.ginrose.player.desktop x-scheme-handler/roblox-player x-scheme-handler/roblox</code></pre>
-        </div>
-      </section>
-
-      <section class="man-sec" id="dev-build">
-        <h3 data-i18n="ginrose.dev">Rosemary dev build</h3>
-        <div>
-          <p data-i18n="ginrose.devText">The dev build is Rosemary with fixes that were tested in games but are not in a release yet. It is not an official release, it changes without notice, and it can break. It is for native installs only: the Flatpak always runs the Rosemary it comes with. Download rosemary-ginrose-x86_64 and SHA256SUMS from the dev-production release, then run these commands in the download folder:</p>
-<pre tabindex="0"><code>sha256sum -c --ignore-missing SHA256SUMS
-ginrose rosemary rosemary-ginrose-x86_64</code></pre>
-          <p data-i18n="ginrose.devBack">To go back, run ginrose setup and choose Download Ginrose’s Rosemary.</p>
-          <a data-i18n="ginrose.devRelease" href="https://github.com/nunreasonable/ginrose-rosemary/releases/tag/dev-production">Dev build and what it changes ↗</a>
-        </div>
-      </section>
-
-      <section class="man-sec">
-        <h3 data-i18n="ginrose.commands">Commands</h3>
-        <div>
-          <p data-i18n="ginrose.flatpakCommands">For the Flatpak, run these commands in a terminal after installation:</p>
-          <dl class="cmds">
-            <div><dt><code>flatpak run me.daeese.apps.ginrose</code></dt><dd data-i18n="ginrose.command0">Open the launcher; setup runs on first launch.</dd></div>
-            <div><dt><code>flatpak run me.daeese.apps.ginrose setup</code></dt><dd data-i18n="ginrose.command1">Run setup again.</dd></div>
-            <div><dt><code>flatpak run me.daeese.apps.ginrose launch [link]</code></dt><dd data-i18n="ginrose.command2">Launch Roblox and join the game named in a link.</dd></div>
-            <div><dt><code>flatpak run me.daeese.apps.ginrose update</code></dt><dd data-i18n="ginrose.command3">Download the current Roblox client.</dd></div>
-            <div><dt><code>flatpak run me.daeese.apps.ginrose repair</code></dt><dd data-i18n="ginrose.command4">Download a clean Roblox client and restore Rosemary’s system files.</dd></div>
-            <div><dt><code>flatpak run me.daeese.apps.ginrose status</code></dt><dd data-i18n="ginrose.command5">Check what is installed and what may block launch.</dd></div>
-          </dl>
-        </div>
-      </section>
-
-      <section class="man-sec">
-        <h3 data-i18n="ginrose.usage">Once installed</h3>
-        <div>
-          <p data-i18n="ginrose.features">Open Ginrose from your app menu or use the Play buttons on roblox.com. The launcher supports per-game graphics profiles, frame caps and allowlisted FastFlags. Discord Rich Presence works while the Discord app is open, and an optional notice shows where the server you join is.</p>
-          <p data-i18n="ginrose.client">Roblox is downloaded directly from Roblox. Ginrose does not patch the client or inject code; it writes only allowlisted local settings to ClientAppSettings.json.</p>
-          <p data-i18n="ginrose.integrity">Before every launch, Ginrose checks Roblox’s code signature and client files, as well as Rosemary’s system files. Modified clients are refused. If an integrity check fails, use the repair command to restore clean files, then try again.</p>
-        </div>
-      </section>
-
-      <section class="man-sec">
-        <h3 data-i18n="ginrose.troubleTitle">Common problems</h3>
-        <div>
-          <p data-i18n="ginrose.troublePointer">Links that open another app, a client Ginrose refuses, blank videos, FreeBSD’s missing font and more, each with its fix, plus where the logs are.</p>
-          <a data-i18n="ginrose.troubleLink" href="troubleshooting/">Common problems</a>
-        </div>
-      </section>
-
-      <section class="man-sec">
-        <h3 data-i18n="ginrose.seeAlso">See also</h3>
-        <div>
-          <ul class="see-also">
-            <li><a href="https://apps.daeese.me/ginrose-studio/"><code>ginrose-studio(1)</code></a> <span data-i18n="ginrose.seeStudio">Ginrose Studio, the launcher for Roblox Studio.</span></li>
-            <li><a href="https://github.com/microlift/rosemary"><code>rosemary</code></a> <span data-i18n="ginrose.seeRosemary">Rosemary, the upstream project Ginrose runs the Roblox client through.</span></li>
-            <li><a href="https://github.com/nunreasonable/ginrose"><code>nunreasonable/ginrose</code></a> <span data-i18n="ginrose.seeSource">Source code, issues and packaging recipes.</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <p class="man-foot"><span>ginrose 26.1.4.0</span><span data-i18n="ginrose.manDate">December 11, 2026</span><span>GINROSE(1)</span></p>
-    </div>
-  </section>
-
 </main>
 
 <footer class="site-footer">
@@ -591,7 +462,7 @@ ginrose rosemary rosemary-ginrose-x86_64</code></pre>
   }
 })();
 </script>
-<script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261218-1"></script>
+<script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261218-2"></script>
 <script>/* Logo de Natal ate o fim de dezembro de 2026; depois volta sozinho ao normal. */if(new Date()>=new Date(2027,0,1))document.querySelectorAll("[data-xmas]").forEach(function(e){e[e.tagName==="LINK"?"href":"src"]=e.getAttribute("data-xmas")});</script>
 </body>
 </html>

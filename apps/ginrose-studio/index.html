@@ -226,7 +226,7 @@ pre code{font:inherit}
     <nav aria-label="Navigation">
       <a data-i18n="studio.downloadNav" href="#download">Download</a>
       <a data-i18n="studio.releasesNav" href="#releases">Releases</a>
-      <a data-i18n="studio.docs" href="#docs">Documentation</a>
+      <a data-i18n="studio.docs" href="docs/">Documentation</a>
       <a data-i18n="studio.troubleNav" href="troubleshooting/">Common problems</a>
       <a data-i18n="studio.forumNav" href="https://apps.daeese.me/ginrose/forum/">Forum</a>
       <a data-i18n="studio.player" href="https://apps.daeese.me/ginrose/">Ginrose</a>
@@ -256,7 +256,7 @@ pre code{font:inherit}
             <a class="btn btn-primary" data-for="linux" hidden data-i18n="studio.heroLinux" href="#download">Download for Linux</a>
             <a class="btn btn-primary" data-for="freebsd" hidden data-i18n="studio.heroFreebsd" href="#bsd-downloads">Download for FreeBSD</a>
             <a class="btn btn-line" data-for="windows macos android ios" hidden data-i18n="studio.heroNoBuild" href="#download">No builds for your system</a>
-            <a class="btn btn-line" data-i18n="studio.readDocs" href="#docs">Read the docs</a>
+            <a class="btn btn-line" data-i18n="studio.readDocs" href="docs/">Read the docs</a>
           </div>
         </div>
         <figure class="stage">
@@ -396,113 +396,6 @@ fetch -o - https://raw.githubusercontent.com/nunreasonable/ginrose/main/install.
     </div>
   </section>
 
-  <section class="manual" id="docs" aria-labelledby="docs-title">
-    <div class="wrap">
-      <p class="man-head"><span>GINROSE-STUDIO(1)</span><span data-i18n="studio.manSystems">Linux and FreeBSD</span><span>GINROSE-STUDIO(1)</span></p>
-      <h2 id="docs-title" data-i18n="studio.documentation">Documentation</h2>
-
-      <aside class="caveat" aria-labelledby="caveat-title">
-        <h3 id="caveat-title" data-i18n="studio.experimental">Experimental. Please read first.</h3>
-        <p data-i18n="studio.warning">Ginrose Studio is only tested on Fedora with Hyprland and an NVIDIA GPU. Roblox Studio on Rosemary is newer than the Roblox client and less tested: logging in, opening places, Team Create and dragging models work, but some tools may misbehave. Support and fixes are not guaranteed.</p>
-      </aside>
-
-      <section class="man-sec">
-        <h3 data-i18n="studio.manName">Name</h3>
-        <div>
-          <p><code>ginrose-studio</code> — <span data-i18n="studio.lead">A community open-source launcher for the official Roblox Studio macOS app.</span></p>
-        </div>
-      </section>
-
-      <section class="man-sec">
-        <h3 data-i18n="studio.systemsLabel">Systems</h3>
-        <div>
-          <p data-i18n="studio.systemsText3">Linux on x86_64 and aarch64, through the Flatpak or a native package for Arch, Debian, Ubuntu, Fedora or openSUSE, plus a Nix flake and a Gentoo ebuild. FreeBSD on x86_64, natively, since 26.0.6.1; the downloads section above has the install command.</p>
-        </div>
-      </section>
-
-      <section class="man-sec">
-        <h3 data-i18n="studio.install">Install</h3>
-        <div>
-          <p data-i18n="studio.oneLine">You need Flatpak and an x86_64 computer. The installer downloads the latest release, checks it against SHA256SUMS, installs the GNOME runtime from Flathub and Ginrose Studio for your user, and preserves any app already assigned to Studio links. If needed, use the handler command below to select Ginrose Studio. Nothing needs root:</p>
-<pre tabindex="0"><code>curl -fsSL https://raw.githubusercontent.com/nunreasonable/ginrose/main/install-flatpak.sh | sh -s -- --studio</code></pre>
-          <p data-i18n="studio.manual">Or download me.daeese.apps.ginrose.studio.flatpak and SHA256SUMS from the latest release and run these commands in the download folder:</p>
-<pre tabindex="0"><code>sha256sum -c --ignore-missing SHA256SUMS
-flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user flathub org.gnome.Platform//51
-flatpak install --user me.daeese.apps.ginrose.studio.flatpak</code></pre>
-          <p data-i18n="studio.installResult">On the first run, setup downloads the official Roblox Studio (about 600 MB). Ginrose and Ginrose Studio can be installed side by side; each keeps its own settings and files.</p>
-        </div>
-      </section>
-
-      <section class="man-sec">
-        <h3 data-i18n="studio.native">Native packages</h3>
-        <div>
-          <p data-i18n="studio.nativeText">Each release also has the same build as a distribution package, for those who would rather not use Flatpak. They need glibc 2.39, GTK 4.14 and libadwaita 1.6 or newer: Debian 13, Ubuntu 25.04, Fedora 42 or later, openSUSE Tumbleweed and Arch have them. Download the one for your distribution from the latest release, then run:</p>
-<pre tabindex="0"><code>sudo pacman -U ginrose-studio-bin-26.1.4.0-1-x86_64.pkg.tar.zst   # Arch
-sudo apt install ./ginrose-studio_26.1.4.0_amd64.deb              # Debian, Ubuntu
-sudo dnf install ./ginrose-studio-26.1.4.0-1.x86_64.rpm           # Fedora
-sudo zypper install ./ginrose-studio-26.1.4.0-1.x86_64.rpm        # openSUSE</code></pre>
-          <p data-i18n="studio.nativeRosemary">Rosemary is not part of these packages: Ginrose Studio uses a rosemary on your PATH, such as the one in the AUR, or downloads one in its setup, which then needs SDL 3.4 and OpenAL, and Studio's login needs WebKitGTK 6.0. NixOS has a flake that builds Ginrose Studio with Rosemary included, and Gentoo has an ebuild in rosemary-gentoo-overlay; both build from source.</p>
-          <a data-i18n="studio.packaging" href="https://github.com/nunreasonable/ginrose/tree/main/packaging">Packaging recipes ↗</a>
-        </div>
-      </section>
-
-      <section class="man-sec">
-        <h3 data-i18n="studio.rosemary">Rosemary in the Flatpak</h3>
-        <div>
-          <p data-i18n="studio.rosemaryText">The Flatpak bundles ginrose-rosemary, Ginrose’s fork of Rosemary: upstream main plus Ginrose’s fixes and open pull requests, including drag and drop between Studio’s panels and lower CPU use while idle. Rosemary is a separate GPL-3.0 component. Unlike Ginrose, Ginrose Studio also lets you choose any other Rosemary binary.</p>
-          <p data-i18n="studio.handlers">If another app opens Roblox Studio links, select Ginrose Studio as the handler after installing:</p>
-<pre tabindex="0"><code>xdg-mime default me.daeese.apps.ginrose.studio.editor.desktop x-scheme-handler/roblox-studio x-scheme-handler/roblox-studio-auth</code></pre>
-        </div>
-      </section>
-
-      <section class="man-sec">
-        <h3 data-i18n="studio.commands">Commands</h3>
-        <div>
-          <p data-i18n="studio.flatpakCommands">For the Flatpak, run these commands in a terminal after installation:</p>
-          <dl class="cmds">
-            <div><dt><code>flatpak run me.daeese.apps.ginrose.studio</code></dt><dd data-i18n="studio.command0">Open the launcher; setup runs on first launch.</dd></div>
-            <div><dt><code>flatpak run me.daeese.apps.ginrose.studio setup</code></dt><dd data-i18n="studio.command1">Run setup again.</dd></div>
-            <div><dt><code>flatpak run me.daeese.apps.ginrose.studio launch [link or file]</code></dt><dd data-i18n="studio.command2">Start Roblox Studio, opening a Studio link or a place file; a running Studio is handed the link instead.</dd></div>
-            <div><dt><code>flatpak run me.daeese.apps.ginrose.studio update</code></dt><dd data-i18n="studio.command3">Download the current Roblox Studio.</dd></div>
-            <div><dt><code>flatpak run me.daeese.apps.ginrose.studio repair</code></dt><dd data-i18n="studio.command4">Download a clean Roblox Studio and restore Rosemary’s system files.</dd></div>
-            <div><dt><code>flatpak run me.daeese.apps.ginrose.studio status</code></dt><dd data-i18n="studio.command5">Show what is installed, and where the plugins and logs are.</dd></div>
-          </dl>
-        </div>
-      </section>
-
-      <section class="man-sec">
-        <h3 data-i18n="studio.usage">Once installed</h3>
-        <div>
-          <p data-i18n="studio.login">Open Ginrose Studio from your app menu. Studio asks you to log in on Roblox’s own page; the website’s “Edit in Studio” buttons and browser logins come back to the running Studio.</p>
-          <p data-i18n="studio.settings">Ginrose Studio is yours to tune. It accepts any FastFlag, not only Roblox’s allowlist, any environment variable for Rosemary, extra launch arguments and a Rosemary binary of your choice, and it has buttons for Studio’s plugins folder and Documents.</p>
-          <p data-i18n="studio.noIntegrity">Unlike Ginrose, Ginrose Studio does not check Studio’s signature or refuse modified files: it is a development tool. Studio is still downloaded directly from Roblox, and the repair command restores clean files when you want them.</p>
-        </div>
-      </section>
-
-      <section class="man-sec">
-        <h3 data-i18n="studio.troubleTitle">Common problems</h3>
-        <div>
-          <p data-i18n="studio.troublePointer">Links and logins that open another app, shortcuts, dialogs on tiling compositors, crashes fixed by an update and more, each with its fix, plus where the logs are.</p>
-          <a data-i18n="studio.troubleLink" href="troubleshooting/">Common problems</a>
-        </div>
-      </section>
-
-      <section class="man-sec">
-        <h3 data-i18n="studio.seeAlso">See also</h3>
-        <div>
-          <ul class="see-also">
-            <li><a href="https://apps.daeese.me/ginrose/"><code>ginrose(1)</code></a> <span data-i18n="studio.seeGinrose">Ginrose, the launcher for the Roblox client.</span></li>
-            <li><a href="https://github.com/microlift/rosemary"><code>rosemary</code></a> <span data-i18n="studio.seeRosemary">Rosemary, the upstream project Ginrose Studio runs Roblox Studio through.</span></li>
-            <li><a href="https://github.com/nunreasonable/ginrose"><code>nunreasonable/ginrose</code></a> <span data-i18n="studio.seeSource">Source code, shared with Ginrose, with issues and packaging recipes.</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <p class="man-foot"><span>ginrose-studio 26.1.4.0</span><span data-i18n="studio.manDate">December 9, 2026</span><span>GINROSE-STUDIO(1)</span></p>
-    </div>
-  </section>
-
 </main>
 
 <footer class="site-footer">
@@ -556,6 +449,6 @@ sudo zypper install ./ginrose-studio-26.1.4.0-1.x86_64.rpm        # openSUSE</co
   }
 })();
 </script>
-<script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/ginrose-studio.js?v=20261218-1"></script>
+<script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/ginrose-studio.js?v=20261218-2"></script>
 </body>
 </html>
