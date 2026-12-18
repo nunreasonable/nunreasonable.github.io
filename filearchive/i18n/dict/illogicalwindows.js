@@ -13,6 +13,7 @@
  * Quickshell, Tauri...) ficam em ingles, como no original.
  */
 export const pt = {
+  "iw.releases.v26202": "Opções novas e correções em cima da 26.2.0.1. A barra de tarefas do próprio Windows agora pode ficar escondida de vez (Settings → Windows taskbar → Hide it completely), sem voltar na borda da tela. No layout Scrolling, as janelas deslizam até o novo lugar quando a faixa rola ou uma coluna muda de posição, com um botão para desligar em Settings → System → Scrolling → Animate columns. O seletor de papel de parede ganha dois estilos novos, Carousel e Fan, inspirados no skwd-wall de liixini, os dois com filtro por cor. As correções mantêm a dock de um monitor na frente quando um app está em tela cheia no outro, impedem o Modo jogo de salvar os espaços do tiling como 0 e guardam os papéis de parede aleatórios do Konachan no modo Spicy Stuff na pasta do Spicy Stuff.",
   "iw.releases.v26201": "Uma versão de correções da 26.2.0.0. Com a barra de tarefas do Windows configurada para aparecer só quando o cursor toca a borda da tela, o ii agora acompanha todas as barras, também com mais de um monitor, e com revelar ao passar o mouse ligado, a dock não aparece mais quando você clica na área de trabalho vazia. A busca de apps tolera erros de digitação, então “calculater” encontra a Calculadora. Os papéis de parede aleatórios não apagam mais os que você baixou antes. As gravações de tela usam tamanhos em múltiplos de 16 pixels, então os codificadores da GPU não acrescentam uma faixa nas bordas direita e de baixo. Uma barra no topo chega até a borda da tela quando a dock fica na lateral, os painéis em máquinas sem driver de vídeo não tentam mais desfocar o fundo e Relatar um problema volta a anexar o log do shell. Inclui o Fix 1 da 26.2.0.0.",
   "iw.releases.v26200": "Sete visuais novos — Mainel, Tinta, Caractere, Riso, Quadrinho, Aquário e Aparelho — se juntam a ii, end4-pC, NabyScape e SekaiPop em Configurações → Básico → Estilo; trocar de visual agora lembra os botões da barra, os números das áreas de trabalho, o relógio e as outras configurações que cada um muda. Com o layout de Configurações do end4-pC, as Configurações passam a ser o dashboard em cartões do pctrade: uma página inicial com seu PC, atualizações, a agenda e as tarefas, com as opções exclusivas do Windows no próprio grupo Sistema. Um painel opcional do Claude Code (Configurações → Serviços → IA), inspirado no Anserin de lukpednoi, lista as sessões recentes com modelo, uso de contexto, custo e checklist de tarefas, e retoma uma ou inicia outra no Windows Terminal. Uma nova tela de boas-vindas (Win+Shift+H) traz uma saudação, o que o seu PC está fazendo e os atalhos mais úteis, e as saudações da tela de boas-vindas e de um widget novo agora mudam com a hora do dia. Um relógio de data grande entra nos widgets do desktop, junto com os novos widgets de Frase e Saudação, ambos desligados por padrão. As correções trazem de volta o Esc no popup de mídia, fazem downloads em pastas acentuadas funcionarem para capas e presets, acabam com a falha imediata do reconhecimento de música por stack overflow e mantêm os presets da galeria online instalando mesmo com nomes de arquivo que o Windows não aceita. Continua sem assinatura; o ARM64 segue experimental.",
 
@@ -131,9 +132,9 @@ export const pt = {
   "iw.nav.install": "Instalar",
   "iw.hero.eyebrow": "Port não oficial",
   "iw.hero.title": "Illogical Windows",
-  "iw.hero.codename": "Tiptoeing Accordion",
+  "iw.hero.codename": "Misscommunicated Racoon",
   "iw.hero.pitch": "O desktop illogical-impulse do end-4, rodando nativamente no Windows 11 e no Windows 10.",
-  "iw.hero.download": "Baixar a 26.2.0.1",
+  "iw.hero.download": "Baixar a 26.2.0.2",
   "iw.hero.github": "Ver no GitHub",
   "iw.hero.versionLabel": "Versão",
   "iw.hero.requirements": "Windows 11, ou Windows 10 versão 2004 ou mais recente (22H2 recomendado)",
