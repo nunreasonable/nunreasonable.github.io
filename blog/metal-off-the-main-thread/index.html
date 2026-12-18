@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Metal off the main thread · daeese</title>
+    <meta name="description" content="How Rosemary&#x27;s Metal translation left Roblox&#x27;s main thread: a first queue that lost to a cheaper baseline, a second recorder from another fork, and what ended up in Ginrose." />
+    <link rel="canonical" href="https://daeese.me/blog/metal-off-the-main-thread/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="daeese.me" />
+    <meta property="og:title" content="Metal off the main thread · daeese" />
+    <meta property="og:description" content="How Rosemary&#x27;s Metal translation left Roblox&#x27;s main thread: a first queue that lost to a cheaper baseline, a second recorder from another fork, and what ended up in Ginrose." />
+    <meta property="og:url" content="https://daeese.me/blog/metal-off-the-main-thread/" />
+    <meta property="og:image" content="https://daeese.me/filearchive/og-banner.png?v=5" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ff2d62" />
+    <link rel="icon" type="image/svg+xml" href="../../filearchive/brand/favicon.svg?v=20261015" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../filearchive/favicon-180.png?v=20261015" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../filearchive/i18n/i18n.css" />
+    <link rel="stylesheet" href="../blog.css?v=20261129-4" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-brand" href="../../">daeese<span>.</span></a>
+      <div class="nav-end">
+        <nav class="nav-links" aria-label="Sections" data-i18n-attr="aria-label:blog.nav.label">
+          <a href="../../#work" data-i18n="blog.nav.work">Work</a>
+          <a href="../" data-i18n="blog.nav.blog">Blog</a>
+        </nav>
+        <div data-i18n-switcher></div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <article class="post">
+        <a class="post-back" href="../" data-i18n="blog.allPosts">← All posts</a>
+        <div class="meta">
+          <time datetime="2026-12-18" data-i18n="blog.rthread.date">December 18, 2026</time>
+          <ul class="tags"><li data-i18n="blog.tag.ginrose">Ginrose</li><li data-i18n="blog.tag.rosemary">Rosemary</li><li data-i18n="blog.tag.performance">Performance</li></ul>
+        </div>
+        <h1 data-i18n="blog.rthread.title">Metal off the main thread</h1>
+        <p class="dek" data-i18n="blog.rthread.dek">How Rosemary&#x27;s Metal translation left Roblox&#x27;s main thread: a first queue that lost to a cheaper baseline, a second recorder from another fork, and what ended up in Ginrose.</p>
+
+        <div class="post-body">
+          <p data-i18n="blog.rthread.p0">Roblox draws with Metal, and on Linux Rosemary turns every Metal call into Vulkan. Until this month that translation ran on the thread that made the call: Roblox&#x27;s main thread, the one that also runs the game. This is the story of moving it off, in the order it happened: a first try that lost to a cheaper baseline, a second design from another fork, and the version that ended up in Ginrose.</p>
+          <h2 data-i18n="blog.rthread.h0">Recording and submitting</h2>
+          <p data-i18n="blog.rthread.p1">Two kinds of work sit behind a Metal frame. Recording turns each encoder call, a draw or a buffer bind, into Vulkan commands. Submitting hands the finished command buffer to the GPU with vkQueueSubmit. Upstream Rosemary had just started submitting from a thread of its own, early in November. Recording still happened inline, on whatever thread called the encoder.</p>
+          <h2 data-i18n="blog.rthread.h1">November 3: a queue that lost</h2>
+          <p data-i18n="blog.rthread.p2">The first record thread was simple. Each encoder call became a small job on a queue, a worker turned the jobs into Vulkan in the order they were made, and -commit waited for the queue before it submitted. Parallel render encoders kept recording on the caller&#x27;s thread. It sat behind ROSEMARY_METAL_RECORD_THREAD, off by default.</p>
+          <p data-i18n="blog.rthread.p3">Within a day, upstream made direct recording much cheaper: written descriptor sets are reused, per-draw bookkeeping was trimmed, and a recording benchmark landed with it. When the record thread was brought onto the new code at the end of November, that benchmark gave a clear answer:</p>
+          <figure>
+<figcaption data-i18n="blog.rthread.cap0">Cost on the game&#x27;s thread per call, recording_cost benchmark</figcaption>
+<div class="chart-table"><table>
+<thead><tr><th scope="col" data-i18n="blog.rthread.c0">Call</th><th scope="col" data-i18n="blog.rthread.c1">Recorded inline</th><th scope="col" data-i18n="blog.rthread.c2">Queued</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="blog.rthread.c3">A draw</th><td>0.21 µs</td><td>0.65 µs</td></tr>
+<tr><th scope="row" data-i18n="blog.rthread.c4">A draw with resources bound</th><td>0.44 µs</td><td>1.48 µs</td></tr>
+<tr><th scope="row" data-i18n="blog.rthread.c5">A compute dispatch</th><td>1.03 µs</td><td>0.33 µs</td></tr>
+</tbody></table></div>
+          </figure>
+          <p data-i18n="blog.rthread.p4">Putting a draw on the queue cost the game&#x27;s thread three times what recording it did. Only compute dispatches came out ahead, and a game like Roblox issues thousands of draws per frame. The thread stayed in as a switch to compare against, Translate Metal on its own thread (experimental) in Ginrose&#x27;s settings, and its documentation said plainly that most games would run the same or slower.</p>
+          <h2 data-i18n="blog.rthread.h2">December 9: the school</h2>
+          <p data-i18n="blog.rthread.p5">The frame budget session in Gakuran&#x27;s school showed where the main thread&#x27;s time actually goes. It was busy 86% of the time at about 54 fps. Almost two thirds of its samples were in Roblox&#x27;s own code, about a fifth in Rosemary, and the Metal record thread took another 30% of a core on its own. The queue had become worth working on, and three changes went in that day: a queued call no longer allocates or retains anything of its own, -synchronizeResource waits behind the copies queued before it, and the commit itself happens on the record thread instead of the game&#x27;s thread waiting for the queue to empty.</p>
+          <h2 data-i18n="blog.rthread.h3">December 10: a second recorder</h2>
+          <p data-i18n="blog.rthread.p6">The next day, the Quadra fork of Rosemary landed a recorder of its own, written independently and on by default. Its calls are fixed-size ops of up to 48 bytes in chunks of 512, the guest&#x27;s half of each object is split from the recorder&#x27;s half, bytes from -setBytes go into an upload arena on the game&#x27;s thread, and the queue pushes back once it is 256 chunks deep. The recorder spins for a while before it sleeps, so a burst of calls does not wake it each time. Its commit reports 18 to 24% more average FPS in Roblox on a Ryzen 7 5800X with an RTX 3060 Ti.</p>
+          <h2 data-i18n="blog.rthread.h4">December 11: reading both side by side</h2>
+          <p data-i18n="blog.rthread.p7">Two recorders for the same problem made a good review. Reading them side by side turned up holes in ours:</p>
+          <ul>
+            <li data-i18n="blog.rthread.l0">Since the commit had moved to the record thread, a game that committed and then called -[CAMetalDrawable present] itself could have the frame presented before it was submitted. Present now drains the queue first.</li>
+            <li data-i18n="blog.rthread.l1">A panic on the record thread left the game waiting on a queue nobody would empty. It now ends the process, so the game crashes instead of freezing.</li>
+            <li data-i18n="blog.rthread.l2">Nothing closed the queue when the game quit. It is closed at exit now.</li>
+            <li data-i18n="blog.rthread.l3">A managed buffer merged every range the game modified into one span, so a copy could overwrite bytes the GPU had written between them. It keeps up to eight ranges apart now, as Quadra&#x27;s does.</li>
+          </ul>
+          <p data-i18n="blog.rthread.p8">Some of Quadra&#x27;s choices did not come over. The spin before sleeping was measured at the school, and there it cost 15% of the frame rate, likely by taking a core the game wanted, so it was left out. The record thread now wakes only when someone is waiting on it.</p>
+          <h2 data-i18n="blog.rthread.h5">Not queuing what the encoder already has</h2>
+          <p data-i18n="blog.rthread.p9">Every setter went on the queue, even when it set exactly what the encoder already had, and the worker then found nothing to change. Roblox does this a lot. The encoder now keeps, on the game&#x27;s side, what the game last set on it, and a setter that repeats it is not queued at all. Calls the copy cannot follow, such as -setBytes: and the ranged setters, make it forget the slots they touch.</p>
+          <p data-i18n="blog.rthread.p10">A smaller bug hid in the same queue. A batch skipped retaining an object it already held by looking in 16 slots chosen from the low bits of the object&#x27;s address. Objects of the same class share those bits, so they fought over one slot and nearly every call retained again. A multiplicative hash over 64 slots fixed it.</p>
+<div class="tiles">
+<div class="tile"><span class="tile-label" data-i18n="blog.rthread.t0">Frame rate at the school, before</span><span class="tile-value">57.7 fps</span></div>
+<div class="tile"><span class="tile-label" data-i18n="blog.rthread.t1">After</span><span class="tile-value">64.3 fps</span></div>
+<div class="tile"><span class="tile-label" data-i18n="blog.rthread.t2">Fewer jobs on the queue</span><span class="tile-value">30%</span></div>
+</div>
+          <p data-i18n="blog.rthread.p11">One more idea, letting a command buffer&#x27;s first hold on an object cover the later calls that name it, halved the retains but did not move the frame rate. It stayed as a separate switch, off. A byte stream in place of fixed jobs was dropped after counting what it would save: three -setBytes and 52 boxed calls a frame.</p>
+          <h2 data-i18n="blog.rthread.h6">Where it stands</h2>
+          <p data-i18n="blog.rthread.p12">Ginrose 26.1.1.1 shipped all of this, and in a busy game the switch ran about 10% faster than without it. It is still a switch: a game that issues mostly draws on a lightly loaded thread can still do better recording inline, so it is worth comparing before keeping it on. Upstream Rosemary still records on the caller&#x27;s thread, and Quadra keeps its own recorder.</p>
+          <p data-i18n="blog.rthread.p13">The larger share of the main thread is still Roblox&#x27;s own code. Taking the translation off it buys a real margin, but past that point a faster CPU core moves the frame rate more than anything Rosemary can do.</p>
+          <p><a href="../gakuran-frame-budget/" data-i18n="blog.rthread.link0">Gakuran and the frame budget</a></p>
+          <p><a href="https://github.com/nunreasonable/ginrose-rosemary/blob/ginrose-26.1.4.0/crates/metal/src/encoder/record.rs" target="_blank" rel="noopener" data-i18n="blog.rthread.link1">The record thread in ginrose-rosemary ↗</a></p>
+          <p class="post-sign">daeese</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>daeese.me</span>
+        <a href="../../" data-i18n="blog.backHome">Back to daeese.me</a>
+      </div>
+    </footer>
+
+    <script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/blog.js?v=20261218-1"></script>
+  </body>
+</html>
