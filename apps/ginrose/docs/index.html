@@ -334,10 +334,10 @@ flatpak install --user me.daeese.apps.ginrose.flatpak</code></pre>
         <h3 data-i18n="ginrose.native">Native packages</h3>
         <div>
           <p data-i18n="ginrose.nativeText">Each release also has the same build as a distribution package, for those who would rather not use Flatpak. They need glibc 2.39, GTK 4.14 and libadwaita 1.6 or newer: Debian 13, Ubuntu 25.04, Fedora 42 or later, openSUSE Tumbleweed and Arch have them. Download the one for your distribution from the latest release, then run:</p>
-<pre tabindex="0"><code>sudo pacman -U ginrose-bin-26.1.5.0-1-x86_64.pkg.tar.zst   # Arch
-sudo apt install ./ginrose_26.1.5.0_amd64.deb              # Debian, Ubuntu
-sudo dnf install ./ginrose-26.1.5.0-1.x86_64.rpm           # Fedora
-sudo zypper install ./ginrose-26.1.5.0-1.x86_64.rpm        # openSUSE</code></pre>
+<pre tabindex="0"><code>sudo pacman -U ginrose-bin-26.1.5.1-1-x86_64.pkg.tar.zst   # Arch
+sudo apt install ./ginrose_26.1.5.1_amd64.deb              # Debian, Ubuntu
+sudo dnf install ./ginrose-26.1.5.1-1.x86_64.rpm           # Fedora
+sudo zypper install ./ginrose-26.1.5.1-1.x86_64.rpm        # openSUSE</code></pre>
           <p data-i18n="ginrose.d.tarball">Each release also has the same files as a tarball, for other distributions: unpack it and run this in its folder:</p>
 <pre tabindex="0"><code>sudo ./install-files.sh /</code></pre>
           <p data-i18n="ginrose.nativeRosemary">Rosemary is not part of these packages: Ginrose uses a rosemary on your PATH, such as the one in the AUR, or downloads one in its setup, which then needs SDL 3.4 and OpenAL. NixOS has a flake that builds Ginrose with Rosemary included, and Gentoo has an ebuild in rosemary-gentoo-overlay; both build from source.</p>
@@ -604,7 +604,7 @@ sudo pacman -R ginrose-bin                        # Arch</code></pre>
           <p data-i18n="ginrose.d.verify0">Official builds come only from the releases on GitHub. Each release has SHA256SUMS; check a download against it before installing:</p>
 <pre tabindex="0"><code>sha256sum -c --ignore-missing SHA256SUMS</code></pre>
           <p data-i18n="ginrose.d.verify1">Releases are also built reproducibly, with the toolchain pinned and machine-specific paths dropped. From the source, verify-release.sh downloads a release, checks it, builds its tag and compares the released binary with the one it built:</p>
-<pre tabindex="0"><code>tools/verify-release.sh v26.1.5.0</code></pre>
+<pre tabindex="0"><code>tools/verify-release.sh v26.1.5.1</code></pre>
         </div>
       </section>
       <section class="man-sec" id="problems">
@@ -626,7 +626,7 @@ sudo pacman -R ginrose-bin                        # Arch</code></pre>
         </div>
       </section>
 
-      <p class="man-foot"><span>ginrose 26.1.5.0</span><span data-i18n="ginrose.d.manDate">December 22, 2026</span><span>GINROSE(1)</span></p>
+      <p class="man-foot"><span>ginrose 26.1.5.1</span><span data-i18n="ginrose.d.manDate">December 22, 2026</span><span>GINROSE(1)</span></p>
     </div>
   </section>
 
@@ -639,7 +639,7 @@ sudo pacman -R ginrose-bin                        # Arch</code></pre>
   </div>
 </footer>
 
-<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261222-1"></script>
+<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261222-2"></script>
 <script>/* Logo de Natal ate o fim de dezembro de 2026; depois volta sozinho ao normal. */if(new Date()>=new Date(2027,0,1))document.querySelectorAll("[data-xmas]").forEach(function(e){e[e.tagName==="LINK"?"href":"src"]=e.getAttribute("data-xmas")});</script>
 </body>
 </html>

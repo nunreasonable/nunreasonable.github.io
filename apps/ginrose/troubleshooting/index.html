@@ -248,7 +248,7 @@ pre code{font:inherit}
         <div>
           <p data-i18n="ginrose.troubleText">Known problems and what fixes them. Commands are shown for native installs; for the Flatpak, start them with flatpak run me.daeese.apps.ginrose.</p>
           <div class="fixes">
-            <details><summary><span data-i18n="ginrose.fixAds">Games that show ads close</span></summary><div class="fix"><p data-i18n="ginrose.fixAds0">Some games that show ads, such as Entrenched, close when an ad opens, because Rosemary is missing one of the calls Roblox’s ad window makes. A fix is being prepared; follow it in issue #18.</p><p><a href="https://github.com/nunreasonable/ginrose/issues/18">nunreasonable/ginrose#18 ↗</a></p></div></details>
+            <details><summary><span data-i18n="ginrose.fixAds">A game with ads still closes</span></summary><div class="fix"><p data-i18n="ginrose.fixAds0">Roblox crashed in games that show ads, such as Entrenched. Ginrose 26.1.5.1 has a fix, but it has not been seen working in a game yet. Update to 26.1.5.1 or later; if a game with ads still crashes, open an issue with the name of the game.</p><p><a href="https://github.com/nunreasonable/ginrose/issues" data-i18n="ginrose.fixAdsLink">Open an issue ↗</a></p></div></details>
             <details><summary><span data-i18n="ginrose.fixLinks">Play buttons on roblox.com open another app</span></summary><div class="fix"><p data-i18n="ginrose.fixLinks0">Another app is registered for Roblox links. Make Ginrose the handler:</p><pre tabindex="0"><code>xdg-mime default me.daeese.apps.ginrose.player.desktop x-scheme-handler/roblox-player x-scheme-handler/roblox</code></pre></div></details>
             <details><summary><span data-i18n="ginrose.fixSigned">“Ginrose only runs Roblox exactly as Roblox signed it”</span></summary><div class="fix"><p data-i18n="ginrose.fixSigned0">The Roblox client was changed or damaged on disk, and Ginrose refuses to run a modified client. Download a clean copy and restore Rosemary’s system files:</p><pre tabindex="0"><code>ginrose repair
 flatpak run me.daeese.apps.ginrose repair   # Flatpak</code></pre></div></details>
@@ -296,7 +296,7 @@ ginrose update</code></pre></div></details>
         </div>
       </section>
 
-      <p class="man-foot"><span>ginrose 26.1.5.0</span><span data-i18n="ginrose.manDate">December 11, 2026</span><span>GINROSE(1)</span></p>
+      <p class="man-foot"><span>ginrose 26.1.5.1</span><span data-i18n="ginrose.manDate">December 11, 2026</span><span>GINROSE(1)</span></p>
     </div>
   </section>
 </main>
@@ -308,7 +308,7 @@ ginrose update</code></pre></div></details>
   </div>
 </footer>
 
-<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261222-1"></script>
+<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261222-2"></script>
 <script>/* Logo de Natal ate o fim de dezembro de 2026; depois volta sozinho ao normal. */if(new Date()>=new Date(2027,0,1))document.querySelectorAll("[data-xmas]").forEach(function(e){e[e.tagName==="LINK"?"href":"src"]=e.getAttribute("data-xmas")});</script>
 </body>
 </html>
