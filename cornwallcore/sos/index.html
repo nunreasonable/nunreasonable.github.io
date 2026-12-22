@@ -80,7 +80,7 @@
 			.cmd:last-child { border-bottom: 1px solid var(--line); }
 			.cmd-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 6px; }
 			.cmd-name { font-family: var(--term); font-size: 1.12rem; font-weight: 700; color: var(--text); }
-			.cmd p { margin: 0; max-width: 68ch; font-size: 1.05rem; }
+			.cmd p { margin: 0; max-width: 68ch; font-size: 1.02rem; }
 			.cmd .try { margin-top: 8px; color: var(--muted); font-size: 0.95rem; }
 			.cmd .try code { font-family: var(--term); color: var(--text); background: var(--raised); padding: 2px 7px; border-radius: 4px; overflow-wrap: anywhere; }
 
@@ -89,6 +89,37 @@
 			.who-staff { border-color: var(--mark); color: var(--mark); background: var(--mark-soft); }
 			.who-ai { border-style: dashed; }
 
+			.cmd-sum { font-size: 1.08rem; }
+			.lbl { margin: 14px 0 6px !important; font-size: 0.82rem !important; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); }
+			.mini { margin: 0; padding-left: 1.4rem; display: grid; gap: 6px; max-width: 68ch; }
+			.mini li::marker { color: var(--mark); font-family: var(--term); font-weight: 700; }
+			.opts { margin: 0; display: grid; gap: 6px; max-width: 72ch; }
+			.opts > div { display: grid; grid-template-columns: minmax(7.5rem, max-content) 1fr; gap: 4px 14px; align-items: baseline; }
+			.opts dt code { font-family: var(--term); font-weight: 700; color: var(--mark); }
+			.opts dd { margin: 0; }
+			.note { margin-top: 10px !important; padding: 8px 12px; border-left: 3px solid var(--mark); background: var(--mark-soft); border-radius: 0 var(--radius) var(--radius) 0; font-size: 0.98rem !important; }
+			.note-tag { font-weight: 700; color: var(--mark); margin-right: 4px; }
+			div.note p.note-tag { margin: 0 0 4px !important; font-size: 0.98rem !important; }
+			div.note ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 5px; font-size: 0.98rem; max-width: 68ch; }
+			.paste { margin: 10px 0 0; padding: 12px 14px; background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; max-width: 68ch; }
+			.paste code { font-family: var(--term); font-size: 0.95rem; }
+			.concept { margin: 0 0 28px; max-width: 72ch; }
+			.concept h3, .sub-h { margin: 0 0 10px; font-size: 1.15rem; letter-spacing: -0.01em; }
+			.sub-h { margin-top: 8px; }
+			.concept p { margin: 0 0 10px; }
+			.concept .strong { font-weight: 700; }
+			.dots { margin: 0 0 10px; padding-left: 1.2rem; display: grid; gap: 4px; }
+			.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+			.flow .step-box { padding: 5px 11px; border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: 0.95rem; }
+			.flow .step-cmd { padding: 5px 11px; border-radius: var(--radius); background: var(--mark); color: var(--bg); font-family: var(--term); font-weight: 700; font-size: 0.92rem; }
+			.flow .arrow { color: var(--muted); }
+			.table-wrap { overflow-x: auto; }
+			table { border-collapse: collapse; width: 100%; max-width: 640px; font-variant-numeric: tabular-nums; }
+			th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+			thead th { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+			tbody th { font-weight: 500; }
+			.trap { margin-top: 32px; padding: 18px 20px; border: 1px solid var(--mark); border-radius: var(--radius); }
+			.cheat td code { font-family: var(--term); font-weight: 700; }
 			.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 32px 0 0; color: var(--muted); }
 			@media (max-width: 640px) { .nav-links { display: none; } }
 			@media (prefers-reduced-motion: reduce) { .term .caret { animation: none; } }
@@ -117,7 +148,7 @@
 			<section class="term" aria-labelledby="sos-title">
 				<h1 id="sos-title"><span class="prompt">$</span> echo "SOS"<span class="caret" aria-hidden="true"></span></h1>
 				<p class="out" data-i18n="sos.out">Help is here! Every ccore command, explained so simply that a five-year-old gets it.</p>
-				<p class="sub" data-i18n="sos.sub">ccore is the robot that helps run the 12° Regimento de Infantaria “Chaves” on Discord. You talk to it with commands. Here is what each one does, with no hard words.</p>
+				<p class="sub" data-i18n="sos.sub">ccore is the robot that helps run the 12° Regimento de Infantaria “Chaves” on Discord. You talk to it with commands. Here is what each one does, how to use it, what you can fill in and what to watch out for, with no hard words.</p>
 				<p class="count"><span data-i18n="sos.countPre">commands on this page:</span> 41</p>
 			</section>
 
@@ -128,6 +159,7 @@
 					<li><p data-i18n="sos.step2">Pick a command from the ccore part of the list, or keep typing its name.</p></li>
 					<li><p data-i18n="sos.step3">If little boxes show up, fill them in. Then press Enter. Done!</p></li>
 				</ol>
+				<p class="sub" style="margin:18px 0 0" data-i18n="sos.howOpts">Options with True or False are yes-or-no switches: True is yes, False is no. Options you leave empty use the normal choice the page tells you about.</p>
 			</section>
 
 			<section class="block" aria-labelledby="who-t">
@@ -145,206 +177,423 @@
 			</section>
 
 			<nav class="jumps" aria-label="Command groups" data-i18n-attr="aria-label:sos.groups">
-				<a href="#everyone" data-i18n="sos.g.everyone">Things anyone can do</a> <a href="#staff" data-i18n="sos.g.staff">Joining and messages (staff)</a> <a href="#audit" data-i18n="sos.g.audit">Battle records and ranks (staff)</a> <a href="#special" data-i18n="sos.g.special">Special jobs</a> <a href="#bot" data-i18n="sos.g.bot">Peeking inside the bot (staff)</a>
+				<a href="#everyone" data-i18n="sos.g.everyone">Things anyone can do</a> <a href="#staff" data-i18n="sos.g.staff">Joining and messages (staff)</a> <a href="#audit" data-i18n="sos.g.audit">Battle records and ranks (staff)</a> <a href="#special" data-i18n="sos.g.special">Special jobs</a> <a href="#bot" data-i18n="sos.g.bot">Peeking inside the bot (staff)</a> <a href="#cheat" data-i18n="sos.cheatT">Cheat sheet</a>
 			</nav>
 
 			<section class="group" id="everyone" aria-labelledby="everyone-t">
 				<h2 id="everyone-t" data-i18n="sos.g.everyone">Things anyone can do</h2>
 				<ul class="cmds">
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/ping</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
-					  <p data-i18n="sos.c.ping">Asks the bot “are you awake?”. It answers “yes!” and says how fast it heard you, in milliseconds, which are tiny pieces of a second. Small number, happy bot.</p>
+					<div class="cmd-head"><code class="cmd-name">/ping</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.ping">Asks the bot “are you awake?”. It answers and says how fast it heard you, in milliseconds (tiny pieces of a second). Small number, happy bot.</p>
+					<p class="note"><span class="note-tag" data-i18n="sos.lblNote">Heads up</span> <span data-i18n="sos.c.ping.n0">If it doesn’t answer at all, the bot is probably off. The status page tells you.</span></p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/alistar-se</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
-					  <p data-i18n="sos.c.alistar">Your ticket to join the regiment. The bot looks at your Roblox account to make sure it is really you and not a fake account, then gives you a little form to fill in. If everything is fine, you are in!</p>
+					<div class="cmd-head"><code class="cmd-name">/alistar-se</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.alistar">Your ticket to join the regiment. The bot checks that your Roblox account is really yours and not a fake one, asks you a few questions, and if everything is fine, you are in.</p>
+					<p class="lbl" data-i18n="sos.lblSteps">Step by step</p><ol class="mini">
+					<li data-i18n="sos.c.alistar.st0">Go to the enlistment channel. The command only works there.</li>
+					<li data-i18n="sos.c.alistar.st1">If the server asks you to verify with Bloxlink first, do that before anything else.</li>
+					<li data-i18n="sos.c.alistar.st2">Type /alistar-se. Three little menus show up: your nationality, if you are in other groups or regiments, and if you want the social role. Answer all three and click Continuar.</li>
+					<li data-i18n="sos.c.alistar.st3">A box opens. Write your Roblox name exactly as it appears. The second field, who recruited you, is optional.</li>
+					<li data-i18n="sos.c.alistar.st4">The bot checks everything. If it passes, you get the roles and your nickname becomes “[12°] YourName”.</li>
+					</ol>
+					<div class="note"><p class="note-tag" data-i18n="sos.lblNote">Heads up</p><ul>
+					<li data-i18n="sos.c.alistar.n0">What the bot checks: the Roblox account is at least 90 days old, has at least 1 friend and is not banned; the Discord account is at least 14 days old; the account is not on the blacklist; and you are not already in another regiment (then you ask for a transfer instead).</li>
+					<li data-i18n="sos.c.alistar.n1">Took too long and the form expired? Just run /alistar-se again.</li>
+					</ul></div>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/checar-contas</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
-					  <p data-i18n="sos.c.checar">Look at up to 5 Roblox accounts like a detective, without signing anyone up. For each one, the bot says if it would pass the joining test and which NW factions it belongs to.</p>
-					  <p class="try"><span data-i18n="sos.try">Try:</span> <code>/checar-contas usernames: Builderman, Roblox</code></p>
+					<div class="cmd-head"><code class="cmd-name">/checar-contas</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.checar">Looks at up to 5 Roblox accounts like a detective, without signing anyone up.</p>
+					<p class="lbl" data-i18n="sos.lblOpts">Options you can fill in</p><dl class="opts">
+					<div><dt><code>usernames</code></dt><dd data-i18n="sos.c.checar.o0">the Roblox names, separated by a space or a comma.</dd></div>
+					</dl>
+					<div class="note"><p class="note-tag" data-i18n="sos.lblNote">Heads up</p><ul>
+					<li data-i18n="sos.c.checar.n0">For each account you see its age, friends, if it is banned, its British Army rank, the NW factions it is in, and server members whose nickname has that name. That last one is only a hint: the bot can’t know who owns which account.</li>
+					<li data-i18n="sos.c.checar.n1">Wait 10 seconds between uses.</li>
+					</ul></div>
+					<p class="try"><span data-i18n="sos.try">Try:</span> <code>/checar-contas usernames: Builderman, Roblox</code></p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/exercito numeros</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
-					  <p data-i18n="sos.c.exNum">Counts how many people are in the British Army group on Roblox, and how many of them are officers.</p>
+					<div class="cmd-head"><code class="cmd-name">/exercito numeros</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.exNum">Counts how many people are in the British Army group on Roblox, and how many of them are officers.</p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/exercito membro</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
-					  <p data-i18n="sos.c.exMembro">Tell it a Roblox name. It tells you if that person is in the British Army and what their rank is.</p>
-					  <p class="try"><span data-i18n="sos.try">Try:</span> <code>/exercito membro roblox_username: Builderman</code></p>
+					<div class="cmd-head"><code class="cmd-name">/exercito membro</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.exMembro">Tell it a Roblox name. It tells you if that person is in the British Army and what their rank is.</p>
+					<p class="lbl" data-i18n="sos.lblOpts">Options you can fill in</p><dl class="opts">
+					<div><dt><code>roblox_username</code></dt><dd data-i18n="sos.c.exMembro.o0">the Roblox name to look up.</dd></div>
+					</dl>
+					<p class="try"><span data-i18n="sos.try">Try:</span> <code>/exercito membro roblox_username: Builderman</code></p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/desempenho</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span><span class="who who-ai" data-i18n="sos.aiTag">Uses the AI</span></div>
-					  <p data-i18n="sos.c.desempenho">Shows your own numbers from the battle records, like a report card, with a little comment from the bot’s AI. Staff can also look at another player’s numbers.</p>
+					<div class="cmd-head"><code class="cmd-name">/desempenho</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span><span class="who who-other who-ai" data-i18n="sos.aiTag">Uses the AI</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.desempenho">Your report card from the battle records: battles, kills, deaths, your rank and how far the next one is, with a little comment from the bot’s AI.</p>
+					<p class="lbl" data-i18n="sos.lblOpts">Options you can fill in</p><dl class="opts">
+					<div><dt><code>jogador</code></dt><dd data-i18n="sos.c.desempenho.o0">look at another player instead of you. Only staff can use this one.</dd></div>
+					<div><dt><code>publico</code></dt><dd data-i18n="sos.c.desempenho.o1">True shows the answer to everyone in the channel. Without it, only you see it.</dd></div>
+					</dl>
+					<p class="note"><span class="note-tag" data-i18n="sos.lblNote">Heads up</span> <span data-i18n="sos.c.desempenho.n0">Battles still waiting for /audit-push show up apart: they don’t count yet.</span></p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/resumo</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span><span class="who who-ai" data-i18n="sos.aiTag">Uses the AI</span></div>
-					  <p data-i18n="sos.c.resumo">Too many messages to read? The bot reads the last messages in this channel, 50 if you don’t say how many, and tells you the short version. Only you can see it.</p>
-					  <p class="try"><span data-i18n="sos.try">Try:</span> <code>/resumo mensagens: 30</code></p>
+					<div class="cmd-head"><code class="cmd-name">/resumo</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span><span class="who who-other who-ai" data-i18n="sos.aiTag">Uses the AI</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.resumo">Too many messages to read? The bot reads the last messages in this channel and tells you the short version. Only you see it.</p>
+					<p class="lbl" data-i18n="sos.lblOpts">Options you can fill in</p><dl class="opts">
+					<div><dt><code>mensagens</code></dt><dd data-i18n="sos.c.resumo.o0">how many messages to read, from 10 to 100. If you leave it empty, 50.</dd></div>
+					</dl>
+					<p class="try"><span data-i18n="sos.try">Try:</span> <code>/resumo mensagens: 30</code></p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">Traduzir</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span><span class="who who-ai" data-i18n="sos.aiTag">Uses the AI</span></div>
-					  <p data-i18n="sos.c.traduzir">Not a slash command: right-click a message (or hold your finger on it on the phone), go to Apps and pick Traduzir. English turns into Portuguese, and anything else turns into English. Only you can see it.</p>
+					<div class="cmd-head"><code class="cmd-name">Traduzir</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span><span class="who who-other who-ai" data-i18n="sos.aiTag">Uses the AI</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.traduzir">A translator inside a message. English turns into Portuguese, and anything else turns into English. Only you see it.</p>
+					<p class="lbl" data-i18n="sos.lblSteps">Step by step</p><ol class="mini">
+					<li data-i18n="sos.c.traduzir.st0">Right-click a message. On the phone, hold your finger on it.</li>
+					<li data-i18n="sos.c.traduzir.st1">Go to Apps and pick Traduzir.</li>
+					</ol>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/tts</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
-					  <p data-i18n="sos.c.tts">Join a voice call first. Then the bot joins too and reads out loud what people type in that call’s text chat, like a robot reading a story.</p>
+					<div class="cmd-head"><code class="cmd-name">/tts</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.tts">The bot joins your voice call and reads out loud what people type in that call’s text chat, like a robot reading a story.</p>
+					<p class="lbl" data-i18n="sos.lblSteps">Step by step</p><ol class="mini">
+					<li data-i18n="sos.c.tts.st0">Join a voice call first.</li>
+					<li data-i18n="sos.c.tts.st1">Type /tts. The bot joins you.</li>
+					<li data-i18n="sos.c.tts.st2">Write in the call’s own text chat. The bot reads it.</li>
+					</ol>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/parar-tts</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
-					  <p data-i18n="sos.c.pararTts">Tells the reading robot to leave the call.</p>
+					<div class="cmd-head"><code class="cmd-name">/parar-tts</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.pararTts">Tells the reading robot to leave the call.</p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/ignorar-tts</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
-					  <p data-i18n="sos.c.ignorarTts">Don’t want the robot to read your messages? Use this. Use it again to switch back.</p>
+					<div class="cmd-head"><code class="cmd-name">/ignorar-tts</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.ignorarTts">Don’t want the robot to read your messages? Use this. Use it again to switch back.</p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/nao-receber-dm</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
-					  <p data-i18n="sos.c.naoDm">The bot stops sending you private messages: reminders, deployments and notices.</p>
+					<div class="cmd-head"><code class="cmd-name">/nao-receber-dm</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.naoDm">The bot stops sending you private messages: reminders, deployment calls and notices.</p>
+					<p class="note"><span class="note-tag" data-i18n="sos.lblNote">Heads up</span> <span data-i18n="sos.c.naoDm.n0">That also means you can miss a deployment. Turn it back on with /receber-dm.</span></p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/receber-dm</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
-					  <p data-i18n="sos.c.simDm">Changed your mind? The bot starts sending you private messages again.</p>
+					<div class="cmd-head"><code class="cmd-name">/receber-dm</code><span class="who who-all" data-i18n="sos.whoAll">Anyone</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.simDm">Changed your mind? The bot starts sending you private messages again.</p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/dashboardlink</code><span class="who who-other" data-i18n="sos.whoPanel">Dashboard access</span></div>
-					  <p data-i18n="sos.c.dashlink">Gives you a secret code that works once, to log in to the staff website, dashboard.daeese.me. Only people who are allowed in the dashboard get one. Never show the code to anybody.</p>
+					<div class="cmd-head"><code class="cmd-name">/dashboardlink</code><span class="who who-other" data-i18n="sos.whoPanel">Dashboard access</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.dashlink">Gives you a secret code, like CORN-XXXXX-XXXXX, to log in to the staff website.</p>
+					<p class="lbl" data-i18n="sos.lblSteps">Step by step</p><ol class="mini">
+					<li data-i18n="sos.c.dashlink.st0">Type /dashboardlink. Only you see the answer.</li>
+					<li data-i18n="sos.c.dashlink.st1">Open dashboard.daeese.me and paste the code.</li>
+					</ol>
+					<div class="note"><p class="note-tag" data-i18n="sos.lblNote">Heads up</p><ul>
+					<li data-i18n="sos.c.dashlink.n0">The code works once and expires soon; the bot tells you when. Never show it to anybody: it is the key to your account on the website.</li>
+					<li data-i18n="sos.c.dashlink.n1">Only people with dashboard access get a code. Everyone else gets a polite no.</li>
+					</ul></div>
 					</li>
 				</ul>
 			</section>
+
 			<section class="group" id="staff" aria-labelledby="staff-t">
 				<h2 id="staff-t" data-i18n="sos.g.staff">Joining and messages (staff)</h2>
 				<ul class="cmds">
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/enlistuser</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.enlistuser">Signs someone else up for the regiment. The bot checks their Roblox account, gives them the roles, changes their nickname and writes it down in the log. It is /alistar-se, but a staff member does it for another person.</p>
-					  <p class="try"><span data-i18n="sos.try">Try:</span> <code>/enlistuser user: @someone roblox_username: Builderman</code></p>
+					<div class="cmd-head"><code class="cmd-name">/enlistuser</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.enlistuser">Signs someone else up for the regiment. It is /alistar-se, but a staff member does it for another person.</p>
+					<p class="lbl" data-i18n="sos.lblOpts">Options you can fill in</p><dl class="opts">
+					<div><dt><code>user</code></dt><dd data-i18n="sos.c.enlistuser.o0">the person on Discord.</dd></div>
+					<div><dt><code>roblox_username</code></dt><dd data-i18n="sos.c.enlistuser.o1">their Roblox name.</dd></div>
+					<div><dt><code>socialrole</code></dt><dd data-i18n="sos.c.enlistuser.o2">True also gives the social role.</dd></div>
+					</dl>
+					<p class="note"><span class="note-tag" data-i18n="sos.lblNote">Heads up</span> <span data-i18n="sos.c.enlistuser.n0">The same checks as /alistar-se still apply, and the blacklist always wins, even for staff.</span></p>
+					<p class="try"><span data-i18n="sos.try">Try:</span> <code>/enlistuser user: @someone roblox_username: Builderman</code></p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/blacklist adicionar</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.blAdd">Puts a Roblox account on the “not allowed” list. That account can’t join the regiment anymore, not even through a staff member. You can write why; only staff sees the reason.</p>
+					<div class="cmd-head"><code class="cmd-name">/blacklist adicionar</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.blAdd">Puts a Roblox account on the “not allowed” list. That account can’t join anymore, not through /alistar-se, /enlistuser or the dashboard.</p>
+					<p class="lbl" data-i18n="sos.lblOpts">Options you can fill in</p><dl class="opts">
+					<div><dt><code>roblox_username</code></dt><dd data-i18n="sos.c.blAdd.o0">the account to block.</dd></div>
+					<div><dt><code>motivo</code></dt><dd data-i18n="sos.c.blAdd.o1">why. Only staff ever sees it; the person just hears no.</dd></div>
+					</dl>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/blacklist remover</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.blRemove">Takes a Roblox account off the “not allowed” list, so it can join again.</p>
+					<div class="cmd-head"><code class="cmd-name">/blacklist remover</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.blRemove">Takes an account off the “not allowed” list, so it can join again.</p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/blacklist lista</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.blList">Shows every account on the “not allowed” list.</p>
+					<div class="cmd-head"><code class="cmd-name">/blacklist lista</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.blList">Shows every account on the “not allowed” list.</p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/dmreminder</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.dmreminder">Sends a private message to one person, or to everyone who has a role, like leaving a note in each person’s pocket. It has no game code.</p>
+					<div class="cmd-head"><code class="cmd-name">/dmreminder</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.dmreminder">Sends a private message to one person, or to everyone who has a role, like leaving a note in each person’s pocket. No game code.</p>
+					<p class="lbl" data-i18n="sos.lblOpts">Options you can fill in</p><dl class="opts">
+					<div><dt><code>role</code></dt><dd data-i18n="sos.c.dmreminder.o0">everyone with this role gets it.</dd></div>
+					<div><dt><code>user</code></dt><dd data-i18n="sos.c.dmreminder.o1">or just this one person.</dd></div>
+					<div><dt><code>message</code></dt><dd data-i18n="sos.c.dmreminder.o2">what the note says.</dd></div>
+					</dl>
+					<p class="note"><span class="note-tag" data-i18n="sos.lblNote">Heads up</span> <span data-i18n="sos.c.dmreminder.n0">The bot sends them one by one, slowly, so Discord doesn’t get angry. A message shows the progress and, at the end, who got it and who didn’t. People who used /nao-receber-dm are skipped.</span></p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/dmdeployment</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.dmdeploy">The same note in everyone’s pocket, but for a deployment, a time when the regiment plays together. This one can carry the game code.</p>
+					<div class="cmd-head"><code class="cmd-name">/dmdeployment</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.dmdeploy">The same note in everyone’s pocket, but to call people to a deployment, the time when the regiment plays together.</p>
+					<p class="lbl" data-i18n="sos.lblOpts">Options you can fill in</p><dl class="opts">
+					<div><dt><code>role / user</code></dt><dd data-i18n="sos.c.dmdeploy.o0">who gets it, like in /dmreminder.</dd></div>
+					<div><dt><code>code</code></dt><dd data-i18n="sos.c.dmdeploy.o1">the game code to put in the message.</dd></div>
+					<div><dt><code>message</code></dt><dd data-i18n="sos.c.dmdeploy.o2">extra instructions.</dd></div>
+					</dl>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/anuncio</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span><span class="who who-ai" data-i18n="sos.aiTag">Uses the AI</span></div>
-					  <p data-i18n="sos.c.anuncio">Write the main points, separated by ; and pick a channel. The bot’s AI turns them into a nice announcement and shows you how it looks before posting. You decide if it goes out.</p>
-					  <p class="try"><span data-i18n="sos.try">Try:</span> <code>/anuncio topicos: training on Saturday; bring your uniform canal: #announcements</code></p>
+					<div class="cmd-head"><code class="cmd-name">/anuncio</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span><span class="who who-other who-ai" data-i18n="sos.aiTag">Uses the AI</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.anuncio">You give the main points; the bot’s AI writes a nice announcement and shows it to you before posting.</p>
+					<p class="lbl" data-i18n="sos.lblOpts">Options you can fill in</p><dl class="opts">
+					<div><dt><code>topicos</code></dt><dd data-i18n="sos.c.anuncio.o0">the points, separated by ; (up to 1500 letters).</dd></div>
+					<div><dt><code>canal</code></dt><dd data-i18n="sos.c.anuncio.o1">where the announcement goes.</dd></div>
+					</dl>
+					<p class="note"><span class="note-tag" data-i18n="sos.lblNote">Heads up</span> <span data-i18n="sos.c.anuncio.n0">Nothing goes out until you click to post; there is a button to cancel too. The bot never pings anyone in it: no @everyone, no roles.</span></p>
+					<p class="try"><span data-i18n="sos.try">Try:</span> <code>/anuncio topicos: training on Saturday; bring your uniform canal: #announcements</code></p>
 					</li>
 				</ul>
 			</section>
+
 			<section class="group" id="audit" aria-labelledby="audit-t">
 				<h2 id="audit-t" data-i18n="sos.g.audit">Battle records and ranks (staff)</h2>
+				<div class="concept">
+					<h3 data-i18n="sos.aWhatT">What is the audit?</h3>
+					<p data-i18n="sos.aWhat">Think of a class notebook. Every soldier in the regiment has a line in it, and that line says:</p>
+					<ul class="dots">
+					<li data-i18n="sos.colName">Name: their Roblox name.</li>
+					<li data-i18n="sos.colK">Kills: how many enemies they knocked down.</li>
+					<li data-i18n="sos.colD">Deaths: how many times they died.</li>
+					<li data-i18n="sos.colA">Assists: how many times they helped knock someone down.</li>
+					<li data-i18n="sos.colB">Battles: how many battles they played.</li>
+					<li data-i18n="sos.colR">Rank: their title, like Private or Corporal.</li>
+					</ul>
+					<p data-i18n="sos.aWhat2">The /audit-… commands write in this notebook and read from it. Only people with the staff role can use them; everyone else gets “Permission denied”.</p>
+				</div>
+				<div class="concept">
+					<h3 data-i18n="sos.aRuleT">The golden rule: drafts first, notebook later</h3>
+					<p data-i18n="sos.aRule">The bot has two things: a drafts box, where new battles wait, and the real notebook. A battle you write down does not go straight into the notebook. It waits in the drafts box until someone copies it over clean.</p>
+					<div class="flow"><span class="step-box" data-i18n="sos.fl1">Battle ends</span><span class="arrow" aria-hidden="true">→</span><code class="step-cmd">/audit-add</code><span class="arrow" aria-hidden="true">→</span><span class="step-box" data-i18n="sos.fl3">drafts box</span><span class="arrow" aria-hidden="true">→</span><code class="step-cmd">/audit-push</code><span class="arrow" aria-hidden="true">→</span><span class="step-box" data-i18n="sos.fl5">notebook + spreadsheet + GitHub</span></div>
+				</div>
+				<div class="concept">
+					<h3 data-i18n="sos.aLadderT">The rank ladder</h3>
+					<p data-i18n="sos.aLadder">How many battles each rank needs. Some steps also need the regiment’s command to say yes. From Serjeant up, the bot doesn’t count battles at all.</p>
+					<div class="table-wrap"><table class="ladder">
+						<thead><tr><th scope="col" data-i18n="sos.ldRank">Rank</th><th scope="col" data-i18n="sos.ldBattles">Battles</th><th scope="col" data-i18n="sos.ldApprove">Command must approve?</th></tr></thead>
+						<tbody>
+						<tr><th scope="row">Fencible</th><td>1</td><td data-i18n="sos.ldNo">No</td></tr>
+						<tr><th scope="row">Regular</th><td>3</td><td data-i18n="sos.ldNo">No</td></tr>
+						<tr><th scope="row">Private</th><td>5</td><td data-i18n="sos.ldNo">No</td></tr>
+						<tr><th scope="row">Kingsman</th><td>10</td><td data-i18n="sos.ldYes">Yes</td></tr>
+						<tr><th scope="row">Lance Corporal</th><td>20</td><td data-i18n="sos.ldYes">Yes</td></tr>
+						<tr><th scope="row">Corporal</th><td>35</td><td data-i18n="sos.ldYes">Yes</td></tr>
+						<tr><th scope="row">Lance Serjeant</th><td><span data-i18n="sos.ldNoNum">no number, it is by contribution</span></td><td data-i18n="sos.ldYes">Yes</td></tr>
+						</tbody>
+					</table></div>
+				</div>
+				<h3 class="sub-h" data-i18n="sos.aCmdsT">The commands, one by one</h3>
 				<ul class="cmds">
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/audit-add</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.auditAdd">After a battle, paste the score list: each player’s name and their numbers. It waits in a line until someone publishes it with /audit-push.</p>
+					<div class="cmd-head"><code class="cmd-name">/audit-add</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.auditAdd">Writes down a battle in the drafts box.</p>
+					<p class="lbl" data-i18n="sos.lblSteps">Step by step</p><ol class="mini">
+					<li data-i18n="sos.c.auditAdd.st0">Type /audit-add. A box to write in opens.</li>
+					<li data-i18n="sos.c.auditAdd.st1">Paste the players like this: name kills deaths assists n. The n at the end means “this player is done”. One per line, or all on one line, both work.</li>
+					</ol>
+					<pre class="paste"><code>RafaOdebrecht 12 3 5 n
+Ana 1 2 3 n</code></pre>
+					<div class="note"><p class="note-tag" data-i18n="sos.lblNote">Heads up</p><ul>
+					<li data-i18n="sos.c.auditAdd.n0">Same name twice in one battle? The bot adds the numbers together and tells you.</li>
+					<li data-i18n="sos.c.auditAdd.n1">A wrong line? The bot says which one and why: a missing name, a negative number, a comma in the name.</li>
+					<li data-i18n="sos.c.auditAdd.n2">Nothing was right? If the AI is on, a “Converter com IA” button shows up. It only shows the fixed text; you check it, copy it and run /audit-add again.</li>
+					<li data-i18n="sos.c.auditAdd.n3">After this the battle is still only in the drafts box. Nobody got anything yet.</li>
+					</ul></div>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/audit-check</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.auditCheck">Opens the big notebook with everyone’s numbers. You can look at only one player, or put the list in a different order.</p>
-					  <p class="try"><span data-i18n="sos.try">Try:</span> <code>/audit-check jogador: Builderman</code></p>
+					<div class="cmd-head"><code class="cmd-name">/audit-push</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.auditPush">Copies everything in the drafts box into the notebook, clean. Each player in each battle gets +1 battle, and their kills, deaths and assists are added.</p>
+					<p class="lbl" data-i18n="sos.lblOpts">Options you can fill in</p><dl class="opts">
+					<div><dt><code>dry_run</code></dt><dd data-i18n="sos.c.auditPush.o0">True only shows what would happen and changes nothing. Use it when in doubt.</dd></div>
+					<div><dt><code>planilha</code></dt><dd data-i18n="sos.c.auditPush.o1">it writes to the regiment spreadsheet by default. False skips the spreadsheet.</dd></div>
+					</dl>
+					<div class="note"><p class="note-tag" data-i18n="sos.lblNote">Heads up</p><ul>
+					<li data-i18n="sos.c.auditPush.n0">It also keeps a copy on GitHub, which works like a safe.</li>
+					<li data-i18n="sos.c.auditPush.n1">If it fails, nothing is lost: the drafts stay in the box. Run it again; the bot never counts the same battle twice.</li>
+					</ul></div>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/audit-edit</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.auditEdit">Fixes a mistake in someone’s numbers, like using an eraser. It can also take a player out of the notebook.</p>
+					<div class="cmd-head"><code class="cmd-name">/audit-check</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.auditCheck">Opens the notebook: who is in it and everyone’s numbers.</p>
+					<p class="lbl" data-i18n="sos.lblOpts">Options you can fill in</p><dl class="opts">
+					<div><dt><code>jogador</code></dt><dd data-i18n="sos.c.auditCheck.o0">just one person. Spelled the name wrong? The bot asks “did you mean…”.</dd></div>
+					<div><dt><code>ordenar</code></dt><dd data-i18n="sos.c.auditCheck.o1">the order: Nome, Batalhas, Kills or K/D.</dd></div>
+					<div><dt><code>privado</code></dt><dd data-i18n="sos.c.auditCheck.o2">True means only you see the answer.</dd></div>
+					</dl>
+					<p class="try"><span data-i18n="sos.try">Try:</span> <code>/audit-check jogador: Builderman ordenar: Kills</code></p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/audit-push</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.auditPush">Publishes the notebook: it joins the lists that were waiting in line and saves everything on GitHub and on the regiment spreadsheet. With dry_run it only shows what it would do.</p>
+					<div class="cmd-head"><code class="cmd-name">/promocoes</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.promocoes">Counts battles and tells you who can already go up a rank, using the ladder above.</p>
+					<p class="lbl" data-i18n="sos.lblOpts">Options you can fill in</p><dl class="opts">
+					<div><dt><code>jogador</code></dt><dd data-i18n="sos.c.promocoes.o0">just one person.</dd></div>
+					<div><dt><code>privado</code></dt><dd data-i18n="sos.c.promocoes.o1">only you see it.</dd></div>
+					</dl>
+					<p class="note"><span class="note-tag" data-i18n="sos.lblNote">Heads up</span> <span data-i18n="sos.c.promocoes.n0">The bot only says “can”. The regiment’s command does the real promoting.</span></p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/audit-import</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.auditImport">Copies the numbers from the regiment spreadsheet into the bot’s notebook. By default it only shows what it would copy, so nothing breaks by accident.</p>
+					<div class="cmd-head"><code class="cmd-name">/audit-edit</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.auditEdit">Fixes a mistake in someone’s line, like an eraser, or takes the player out.</p>
+					<p class="lbl" data-i18n="sos.lblOpts">Options you can fill in</p><dl class="opts">
+					<div><dt><code>jogador</code></dt><dd data-i18n="sos.c.auditEdit.o0">who to fix. The bot suggests names while you type.</dd></div>
+					<div><dt><code>escopo</code></dt><dd data-i18n="sos.c.auditEdit.o1">where: the notebook (Auditoria consolidada) or the drafts box (Lotes pendentes).</dd></div>
+					<div><dt><code>remover</code></dt><dd data-i18n="sos.c.auditEdit.o2">True erases the player. The bot always asks first, with Remover and Cancelar buttons.</dd></div>
+					</dl>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/audit-logs</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.auditLogs">The notebook’s diary: who changed the battle records, and what they changed.</p>
+					<div class="cmd-head"><code class="cmd-name">/audit-setranks</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.auditSetranks">Gives a rank to many people at once.</p>
+					<p class="lbl" data-i18n="sos.lblSteps">Step by step</p><ol class="mini">
+					<li data-i18n="sos.c.auditSetranks.st0">Search for the players by name.</li>
+					<li data-i18n="sos.c.auditSetranks.st1">Pick up to 10 at once. You can mix people from different searches.</li>
+					<li data-i18n="sos.c.auditSetranks.st2">Write each one like this: name = rank.</li>
+					</ol>
+					<pre class="paste"><code>RafaOdebrecht = Serjeant Major</code></pre>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/audit-setranks</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.auditSetranks">Search for players and set the rank of up to 10 of them at once, with buttons.</p>
+					<div class="cmd-head"><code class="cmd-name">/audit-import</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.auditImport">Copies what is in the spreadsheet into the bot’s notebook.</p>
+					<p class="lbl" data-i18n="sos.lblOpts">Options you can fill in</p><dl class="opts">
+					<div><dt><code>dry_run</code></dt><dd data-i18n="sos.c.auditImport.o0">it starts in “only show” mode. False imports for real.</dd></div>
+					<div><dt><code>sobrescrever</code></dt><dd data-i18n="sos.c.auditImport.o1">True replaces the numbers of people already in the notebook with the spreadsheet’s. Dangerous: only if you are sure.</dd></div>
+					</dl>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/promocoes</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.promocoes">Does the math for you: who has done enough to go up a step on the regiment’s rank ladder.</p>
+					<div class="cmd-head"><code class="cmd-name">/audit-logs</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.auditLogs">The notebook’s diary: who did what, and when.</p>
+					<p class="lbl" data-i18n="sos.lblOpts">Options you can fill in</p><dl class="opts">
+					<div><dt><code>usuario</code></dt><dd data-i18n="sos.c.auditLogs.o0">only what one person did.</dd></div>
+					<div><dt><code>acao</code></dt><dd data-i18n="sos.c.auditLogs.o1">only one kind of thing: battle added, edit, removal, ranks, import or publish.</dd></div>
+					<div><dt><code>privado</code></dt><dd data-i18n="sos.c.auditLogs.o2">only you see it.</dd></div>
+					</dl>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/aplicar-promocoes</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.aplicar">Reads the promotions channel and really gives the new ranks on Discord, from Recruit up to Serjeant Major.</p>
+					<div class="cmd-head"><code class="cmd-name">/aplicar-promocoes</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.aplicar">Reads the promotions channel and really gives the new rank roles on Discord.</p>
+					<pre class="paste"><code>Corporal:
+@someone @someoneelse
+Serjeant: @another</code></pre>
+					<div class="note"><p class="note-tag" data-i18n="sos.lblNote">Heads up</p><ul>
+					<li data-i18n="sos.c.aplicar.n0">The message must look like the example: the rank name, then only mentions. A mention in the middle of a sentence doesn’t count; better a role given by hand than a wrong one.</li>
+					<li data-i18n="sos.c.aplicar.n1">Whoever already has that rank or a higher one is skipped. Whoever goes up loses the lower rank roles.</li>
+					<li data-i18n="sos.c.aplicar.n2">The first time, it reads the last 50 messages (quantidade changes it, up to 500). After that, only the new ones.</li>
+					</ul></div>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/exercito conferir</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.exConferir">Compares the ranks in the notebook with the ranks in the British Army group on Roblox and shows what doesn’t match.</p>
+					<div class="cmd-head"><code class="cmd-name">/exercito conferir</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.exConferir">Puts the ranks in the notebook next to the ranks in the British Army group on Roblox and shows what doesn’t match.</p>
+					<p class="note"><span class="note-tag" data-i18n="sos.lblNote">Heads up</span> <span data-i18n="sos.c.exConferir.n0">Ranks outside the army ladder, like Merc, are left out. Wait 30 seconds between uses.</span></p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/checkspreadsheetinfo</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.sheet">Looks up a name in the regiment spreadsheet and shows what is written there.</p>
-					  <p class="try"><span data-i18n="sos.try">Try:</span> <code>/checkspreadsheetinfo username: Builderman</code></p>
+					<div class="cmd-head"><code class="cmd-name">/checkspreadsheetinfo</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.sheet">Looks up a name in the regiment spreadsheet and shows what is written there.</p>
+					<p class="try"><span data-i18n="sos.try">Try:</span> <code>/checkspreadsheetinfo username: Builderman</code></p>
 					</li>
 				</ul>
+				<div class="concept trap">
+					<h3 data-i18n="sos.aTrapT">The catch: the spreadsheet is the boss</h3>
+					<p data-i18n="sos.aTrap">Every 5 minutes the bot looks at the spreadsheet on its own and copies it into its notebook. When the two disagree, the spreadsheet wins. That means:</p>
+					<ul class="dots">
+						<li data-i18n="sos.aTrap1">Changed a rank with /audit-setranks or /audit-edit but not in the spreadsheet? Within 5 minutes it goes back to what the spreadsheet says.</li>
+						<li data-i18n="sos.aTrap2">Someone who is not in the spreadsheet disappears from the bot’s notebook.</li>
+						<li data-i18n="sos.aTrap3">Drafts that haven’t gone through /audit-push don’t disappear. The bot adds them on top of the spreadsheet again.</li>
+					</ul>
+					<p class="strong" data-i18n="sos.aTrapSum">In short: fix ranks and mistakes in the spreadsheet too, or the bot undoes them.</p>
+				</div>
 			</section>
+
 			<section class="group" id="special" aria-labelledby="special-t">
 				<h2 id="special-t" data-i18n="sos.g.special">Special jobs</h2>
 				<ul class="cmds">
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/deployment</code><span class="who who-other" data-i18n="sos.whoDeploy">Deployment roles</span></div>
-					  <p data-i18n="sos.c.deployment">Posts the big “we are playing now!” message in the channel, calls the right roles and has buttons to join. You give it the game code.</p>
-					  <p class="try"><span data-i18n="sos.try">Try:</span> <code>/deployment codigo: ABC123</code></p>
+					<div class="cmd-head"><code class="cmd-name">/deployment</code><span class="who who-other" data-i18n="sos.whoDeploy">Deployment roles</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.deployment">Posts the big “we are playing now!” message: an announcement card, pings for the right roles and a Quick Launch button that opens the game.</p>
+					<p class="lbl" data-i18n="sos.lblOpts">Options you can fill in</p><dl class="opts">
+					<div><dt><code>codigo</code></dt><dd data-i18n="sos.c.deployment.o0">the code to get into the game.</dd></div>
+					</dl>
+					<p class="try"><span data-i18n="sos.try">Try:</span> <code>/deployment codigo: ABC123</code></p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/moderacao checar</code><span class="who who-other" data-i18n="sos.whoMod">Moderators</span></div>
-					  <p data-i18n="sos.c.modChecar">Looks at a member’s profile right now, and their Roblox bio and avatar if you give the name, to see if something is wrong. It doesn’t punish and doesn’t warn anybody.</p>
+					<div class="cmd-head"><code class="cmd-name">/moderacao checar</code><span class="who who-other" data-i18n="sos.whoMod">Moderators</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.modChecar">Looks at a member’s profile right now to see if something is wrong. It doesn’t punish and doesn’t warn anybody.</p>
+					<p class="lbl" data-i18n="sos.lblOpts">Options you can fill in</p><dl class="opts">
+					<div><dt><code>membro</code></dt><dd data-i18n="sos.c.modChecar.o0">who to look at.</dd></div>
+					<div><dt><code>roblox</code></dt><dd data-i18n="sos.c.modChecar.o1">their Roblox name, to look at the bio and the 3D avatar too.</dd></div>
+					</dl>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/moderacao status</code><span class="who who-other" data-i18n="sos.whoMod">Moderators</span></div>
-					  <p data-i18n="sos.c.modStatus">Shows how the profile checker is set up and what it found with the most certainty.</p>
+					<div class="cmd-head"><code class="cmd-name">/moderacao status</code><span class="who who-other" data-i18n="sos.whoMod">Moderators</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.modStatus">Shows how the profile checker is set up and what it found with the most certainty.</p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">-ia on, -ia off</code><span class="who who-other" data-i18n="sos.whoOwner">Bot owner</span></div>
-					  <p data-i18n="sos.c.ia">Typed as a normal message, not with a slash. Turns the bot’s AI brain on or off.</p>
+					<div class="cmd-head"><code class="cmd-name">-ia on / -ia off</code><span class="who who-other" data-i18n="sos.whoOwner">Bot owner</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.ia">Typed as a normal message, without the slash. Wakes up or puts to sleep the bot’s AI brain.</p>
 					</li>
 				</ul>
 			</section>
+
 			<section class="group" id="bot" aria-labelledby="bot-t">
 				<h2 id="bot-t" data-i18n="sos.g.bot">Peeking inside the bot (staff)</h2>
 				<ul class="cmds">
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/logs</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.logs">The bot’s diary: the last things it did and any errors. You can ask for only errors, or only lines with a word.</p>
-					  <p class="try"><span data-i18n="sos.try">Try:</span> <code>/logs quantidade: 50 nivel: error</code></p>
+					<div class="cmd-head"><code class="cmd-name">/logs</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.logs">The bot’s diary: the last things it did and any errors.</p>
+					<p class="lbl" data-i18n="sos.lblOpts">Options you can fill in</p><dl class="opts">
+					<div><dt><code>quantidade</code></dt><dd data-i18n="sos.c.logs.o0">how many lines, from 1 to 100. Empty means 25.</dd></div>
+					<div><dt><code>nivel</code></dt><dd data-i18n="sos.c.logs.o1">only one kind, like only errors.</dd></div>
+					<div><dt><code>filtro</code></dt><dd data-i18n="sos.c.logs.o2">only lines with this word.</dd></div>
+					</dl>
+					<p class="try"><span data-i18n="sos.try">Try:</span> <code>/logs quantidade: 50 filtro: audit</code></p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/llm-status</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.llm">Is the bot’s AI brain awake? Shows if it is on, which brain it uses and how much memory it takes.</p>
+					<div class="cmd-head"><code class="cmd-name">/llm-status</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.llm">Is the bot’s AI brain awake? Shows if it is on, which brain it uses and how much memory it takes.</p>
+					<p class="note"><span class="note-tag" data-i18n="sos.lblNote">Heads up</span> <span data-i18n="sos.c.llm.n0">The brain naps on its own when someone opens a heavy game on the bot’s computer. That is normal.</span></p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/messages</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.messages">Counts the messages the bot keeps in its box for reposting.</p>
+					<div class="cmd-head"><code class="cmd-name">/messages</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.messages">Counts the messages the bot keeps in its box for reposting.</p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">/repost</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.repost">Pulls a random message out of the box and posts it again, like pulling a paper out of a hat.</p>
+					<div class="cmd-head"><code class="cmd-name">/repost</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.repost">Pulls a random message out of the box and posts it again, like pulling a paper out of a hat.</p>
 					</li>
 					<li class="cmd">
-					  <div class="cmd-head"><code class="cmd-name">-osinfo</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
-					  <p data-i18n="sos.c.osinfo">Typed as a normal message, not with a slash. Shows information about the computer the bot lives on and its connection to Discord.</p>
+					<div class="cmd-head"><code class="cmd-name">-osinfo</code><span class="who who-staff" data-i18n="sos.whoStaff">Staff</span></div>
+					<p class="cmd-sum" data-i18n="sos.c.osinfo">Typed as a normal message, without the slash. Shows information about the computer the bot lives on and its connection to Discord.</p>
 					</li>
 				</ul>
+			</section>
+
+			<section class="group" id="cheat" aria-labelledby="cheat-t">
+				<h2 id="cheat-t" data-i18n="sos.cheatT">Cheat sheet</h2>
+				<div class="table-wrap"><table class="cheat">
+					<thead><tr><th scope="col" data-i18n="sos.cheatWant">I want to…</th><th scope="col" data-i18n="sos.cheatUse">Use</th></tr></thead>
+					<tbody>
+						<tr><td data-i18n="sos.cJoin">Join the regiment</td><td><code>/alistar-se</code></td></tr>
+						<tr><td data-i18n="sos.cSee">See my own numbers</td><td><code>/desempenho</code></td></tr>
+						<tr><td data-i18n="sos.cTr">Translate a message</td><td><code>Traduzir</code></td></tr>
+						<tr><td data-i18n="sos.cDm">Stop the bot’s DMs</td><td><code>/nao-receber-dm</code></td></tr>
+						<tr><td data-i18n="sos.cAdd">Write down a battle</td><td><code>/audit-add</code></td></tr>
+						<tr><td data-i18n="sos.cPush">Save it for real</td><td><code>/audit-push</code></td></tr>
+						<tr><td data-i18n="sos.cCheck">See the numbers</td><td><code>/audit-check</code></td></tr>
+						<tr><td data-i18n="sos.cPromo">Know who can go up</td><td><code>/promocoes</code></td></tr>
+						<tr><td data-i18n="sos.cEdit">Fix or erase someone</td><td><code>/audit-edit</code></td></tr>
+						<tr><td data-i18n="sos.cRanks">Give ranks to many people</td><td><code>/audit-setranks</code></td></tr>
+						<tr><td data-i18n="sos.cImport">Pull from the spreadsheet</td><td><code>/audit-import</code></td></tr>
+						<tr><td data-i18n="sos.cLogs">Find out who messed something up</td><td><code>/audit-logs</code></td></tr>
+						<tr><td data-i18n="sos.cCall">Call everyone to play</td><td><code>/dmdeployment</code></td></tr>
+					</tbody>
+				</table></div>
 			</section>
 
 			<footer class="footer">
@@ -352,6 +601,6 @@
 				<a href="../" data-i18n="sos.back">Back to ccore</a>
 			</footer>
 		</main>
-		<script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/ccore_sos.js?v=20261221-1"></script>
+		<script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/ccore_sos.js?v=20261221-2"></script>
 	</body>
 </html>
