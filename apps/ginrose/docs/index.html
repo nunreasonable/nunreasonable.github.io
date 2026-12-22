@@ -334,10 +334,10 @@ flatpak install --user me.daeese.apps.ginrose.flatpak</code></pre>
         <h3 data-i18n="ginrose.native">Native packages</h3>
         <div>
           <p data-i18n="ginrose.nativeText">Each release also has the same build as a distribution package, for those who would rather not use Flatpak. They need glibc 2.39, GTK 4.14 and libadwaita 1.6 or newer: Debian 13, Ubuntu 25.04, Fedora 42 or later, openSUSE Tumbleweed and Arch have them. Download the one for your distribution from the latest release, then run:</p>
-<pre tabindex="0"><code>sudo pacman -U ginrose-bin-26.1.4.0-1-x86_64.pkg.tar.zst   # Arch
-sudo apt install ./ginrose_26.1.4.0_amd64.deb              # Debian, Ubuntu
-sudo dnf install ./ginrose-26.1.4.0-1.x86_64.rpm           # Fedora
-sudo zypper install ./ginrose-26.1.4.0-1.x86_64.rpm        # openSUSE</code></pre>
+<pre tabindex="0"><code>sudo pacman -U ginrose-bin-26.1.5.0-1-x86_64.pkg.tar.zst   # Arch
+sudo apt install ./ginrose_26.1.5.0_amd64.deb              # Debian, Ubuntu
+sudo dnf install ./ginrose-26.1.5.0-1.x86_64.rpm           # Fedora
+sudo zypper install ./ginrose-26.1.5.0-1.x86_64.rpm        # openSUSE</code></pre>
           <p data-i18n="ginrose.d.tarball">Each release also has the same files as a tarball, for other distributions: unpack it and run this in its folder:</p>
 <pre tabindex="0"><code>sudo ./install-files.sh /</code></pre>
           <p data-i18n="ginrose.nativeRosemary">Rosemary is not part of these packages: Ginrose uses a rosemary on your PATH, such as the one in the AUR, or downloads one in its setup, which then needs SDL 3.4 and OpenAL. NixOS has a flake that builds Ginrose with Rosemary included, and Gentoo has an ebuild in rosemary-gentoo-overlay; both build from source.</p>
@@ -410,10 +410,10 @@ ginrose rosemary rosemary-ginrose-x86_64</code></pre>
           <p data-i18n="ginrose.d.launcher0">The launcher has five tabs, each for one subject:</p>
           <dl class="opts">
             <div><dt data-i18n="ginrose.d.tabPlayT">Play</dt><dd data-i18n="ginrose.d.tabPlay">The Roblox and Rosemary versions in use and the Play button, which becomes Stop while Roblox runs, also when a link from the browser started it. Open logs opens the log folder, and Uninstall removes what Ginrose installed.</dd></div>
-            <div><dt data-i18n="ginrose.d.tabGraphicsT">Graphics</dt><dd data-i18n="ginrose.d.tabGraphics">The GPU, the frame cap, the graphics quality, frame pacing, the performance switches and the performance panel.</dd></div>
+            <div><dt data-i18n="ginrose.d.tabGraphicsT">Graphics</dt><dd data-i18n="ginrose.d.tabGraphics">The GPU, the frame cap, the graphics quality, frame pacing, the performance switches, the performance panel, Smooth Motion and optional DLSS support (experimental).</dd></div>
             <div><dt data-i18n="ginrose.d.tabGameT">Game</dt><dd data-i18n="ginrose.d.tabGame">FastFlags, per-game profiles and the asset overlay.</dd></div>
             <div><dt data-i18n="ginrose.d.tabIntT">Integrations</dt><dd data-i18n="ginrose.d.tabInt">Discord, the server region notice and the Play buttons on roblox.com.</dd></div>
-            <div><dt data-i18n="ginrose.d.tabSysT">System</dt><dd data-i18n="ginrose.d.tabSys">Where Rosemary comes from, Roblox’s Update, Verify and Repair, input and window settings, the video wallpaper pause, the diagnostic, the settings file and the setup.</dd></div>
+            <div><dt data-i18n="ginrose.d.tabSysT">System</dt><dd data-i18n="ginrose.d.tabSys">Where Rosemary comes from, Roblox’s Update, Verify and Repair, input and window settings, the microphone, the video wallpaper pause, the diagnostic, the settings file and the setup.</dd></div>
           </dl>
         </div>
       </section>
@@ -428,6 +428,8 @@ ginrose rosemary rosemary-ginrose-x86_64</code></pre>
             <div><dt data-i18n="ginrose.d.gamemodeT">GameMode</dt><dd data-i18n="ginrose.d.gamemode">Registers Roblox with GameMode while it runs. GameMode itself has to be installed.</dd></div>
             <div><dt data-i18n="ginrose.d.mangoT">MangoHud</dt><dd data-i18n="ginrose.d.mango">Shows the MangoHud overlay over the game. MangoHud itself has to be installed.</dd></div>
             <div><dt data-i18n="ginrose.d.hudT">Performance panel</dt><dd data-i18n="ginrose.d.hud">Ginrose’s own panel over the game: the frame rate, frame times, Roblox’s CPU and memory, and the GPU’s load, memory and temperature, with the last 30 seconds of frame rate. Pick its corner under Position; Shift + F12 hides or shows it while you play. Needs ginrose-rosemary.</dd></div>
+            <div><dt data-i18n="ginrose.d.smoothT">Smooth Motion</dt><dd data-i18n="ginrose.d.smooth">The frame generation that is already in NVIDIA’s driver: the driver makes a frame between each two that Roblox draws, on a GeForce RTX 40 or newer. Nothing is downloaded. It adds a little input lag and helps most where Roblox draws less than half the monitor’s refresh rate.</dd></div>
+            <div><dt data-i18n="ginrose.d.dlssT">DLSS (experimental)</dt><dd data-i18n="ginrose.d.dlss">Optional DLSS support (experimental), off until you turn it on. Ginrose comes with none of NVIDIA’s files: turning it on the first time shows NVIDIA’s license, and its files are downloaded from NVIDIA once you accept it. It needs a C++ compiler and the Vulkan headers, and is not in the Flatpak. NVIDIA DLSS belongs to NVIDIA. Ginrose is not affiliated with NVIDIA or endorsed by it.</dd></div>
           </dl>
           <h4 data-i18n="ginrose.d.switchesT">Performance switches</h4>
           <p data-i18n="ginrose.d.switches0">They are off until you turn them on. Each sets one Rosemary setting, and a ginrose-rosemary older than the date given ignores it.</p>
@@ -510,6 +512,7 @@ asset_overlay/PlatformContent/pc/textures/sky/sky512_bk.tex</code></pre>
             <div><dt data-i18n="ginrose.d.inTitleT">Desktop’s title bar</dt><dd data-i18n="ginrose.d.inTitle">The desktop draws the window’s title bar, instead of Rosemary’s Mac-style one.</dd></div>
             <div><dt data-i18n="ginrose.d.inSymT">Symbol keys follow the keyboard layout</dt><dd data-i18n="ginrose.d.inSym">The key that types / opens the chat, as ABNT2’s beside Right Shift. Off, keys go by their place, as on a Mac: on ABNT2 that is ;. ginrose-rosemary built after December 9, 2026.</dd></div>
             <div><dt data-i18n="ginrose.d.inStackT">More stack for web windows</dt><dd data-i18n="ginrose.d.inStack">Opens each web window, such as a sign-in page, with more room for its GPU setup. For a web window that crashes as it opens. ginrose-rosemary built after December 11, 2026.</dd></div>
+            <div><dt data-i18n="ginrose.d.inMicT">Microphone</dt><dd data-i18n="ginrose.d.inMic">The microphone Roblox records from, for a default it does not find, such as a noise filter: choose the microphone the filter reads from. System default follows the desktop. ginrose-rosemary built after December 12, 2026.</dd></div>
             <div><dt data-i18n="ginrose.d.inWallT">Pause video wallpaper</dt><dd data-i18n="ginrose.d.inWall">In System → This machine, on native installs. Pauses an mpvpaper video wallpaper through its pause list while you play, so it stops decoding behind the game.</dd></div>
           </dl>
         </div>
@@ -601,7 +604,7 @@ sudo pacman -R ginrose-bin                        # Arch</code></pre>
           <p data-i18n="ginrose.d.verify0">Official builds come only from the releases on GitHub. Each release has SHA256SUMS; check a download against it before installing:</p>
 <pre tabindex="0"><code>sha256sum -c --ignore-missing SHA256SUMS</code></pre>
           <p data-i18n="ginrose.d.verify1">Releases are also built reproducibly, with the toolchain pinned and machine-specific paths dropped. From the source, verify-release.sh downloads a release, checks it, builds its tag and compares the released binary with the one it built:</p>
-<pre tabindex="0"><code>tools/verify-release.sh v26.1.4.0</code></pre>
+<pre tabindex="0"><code>tools/verify-release.sh v26.1.5.0</code></pre>
         </div>
       </section>
       <section class="man-sec" id="problems">
@@ -623,7 +626,7 @@ sudo pacman -R ginrose-bin                        # Arch</code></pre>
         </div>
       </section>
 
-      <p class="man-foot"><span>ginrose 26.1.4.0</span><span data-i18n="ginrose.d.manDate">December 18, 2026</span><span>GINROSE(1)</span></p>
+      <p class="man-foot"><span>ginrose 26.1.5.0</span><span data-i18n="ginrose.d.manDate">December 22, 2026</span><span>GINROSE(1)</span></p>
     </div>
   </section>
 
@@ -636,7 +639,7 @@ sudo pacman -R ginrose-bin                        # Arch</code></pre>
   </div>
 </footer>
 
-<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261218-2"></script>
+<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261222-1"></script>
 <script>/* Logo de Natal ate o fim de dezembro de 2026; depois volta sozinho ao normal. */if(new Date()>=new Date(2027,0,1))document.querySelectorAll("[data-xmas]").forEach(function(e){e[e.tagName==="LINK"?"href":"src"]=e.getAttribute("data-xmas")});</script>
 </body>
 </html>
