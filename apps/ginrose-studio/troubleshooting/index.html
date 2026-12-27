@@ -249,6 +249,7 @@ pre code{font:inherit}
           <p data-i18n="studio.troubleText">Known problems and what fixes them. Commands are shown for native installs; for the Flatpak, start them with flatpak run me.daeese.apps.ginrose.studio.</p>
           <div class="fixes">
             <details><summary><span data-i18n="studio.fixLinks">“Edit in Studio” or the browser login opens another app</span></summary><div class="fix"><p data-i18n="studio.fixLinks0">Another app is registered for Roblox Studio links. Make Ginrose Studio the handler; the browser login only comes back to Studio when it is:</p><pre tabindex="0"><code>xdg-mime default me.daeese.apps.ginrose.studio.editor.desktop x-scheme-handler/roblox-studio x-scheme-handler/roblox-studio-auth</code></pre></div></details>
+            <details><summary><span data-i18n="studio.fixGnome">Studio closes as a web window opens</span><span class="sys-tag">GNOME</span></summary><div class="fix"><p data-i18n="studio.fixGnome0">Something on GNOME loaded GTK 3 next to the GTK 4 of Studio’s web windows, and Studio crashed as the start page or the login opened (#15). Ginrose Studio 26.1.6.0 keeps GTK 3 out, also in the Flatpak: update to 26.1.6.0 or later. If a web window still closes Studio, open an issue with the log.</p><p><a href="https://github.com/nunreasonable/ginrose/issues" data-i18n="studio.fixGnomeLink">Open an issue ↗</a></p></div></details>
             <details><summary><span data-i18n="studio.fixProps">Studio closes when you scroll the Properties panel</span></summary><div class="fix"><p data-i18n="studio.fixProps0">Fixed in 26.0.6.0. Update Ginrose Studio.</p></div></details>
             <details><summary><span data-i18n="studio.fixDialogs">Dialogs open tiled at full size on Hyprland</span></summary><div class="fix"><p data-i18n="studio.fixDialogs0">Fixed in 26.0.5.0: Studio’s dialogs now tell the compositor which window they belong to, so tiling compositors float them. Update Ginrose Studio.</p></div></details>
             <details><summary><span data-i18n="studio.fixShortcuts">Shortcuts such as save or the tool keys don’t work</span></summary><div class="fix"><p data-i18n="studio.fixShortcuts0">On a Mac, Studio’s shortcuts use Command, and Super+number usually belongs to your desktop. With Control as Command on, which is the default, Ctrl acts as Command: Ctrl+S saves, Ctrl+D duplicates and Ctrl+1–4 select tools. Check that the option is on in Ginrose Studio’s settings.</p></div></details>
@@ -283,7 +284,7 @@ flatpak run me.daeese.apps.ginrose.studio repair   # Flatpak</code></pre></div><
         </div>
       </section>
 
-      <p class="man-foot"><span>ginrose-studio 26.1.4.0</span><span data-i18n="studio.manDate">December 9, 2026</span><span>GINROSE-STUDIO(1)</span></p>
+      <p class="man-foot"><span>ginrose-studio 26.1.6.0</span><span data-i18n="studio.manDate">December 9, 2026</span><span>GINROSE-STUDIO(1)</span></p>
     </div>
   </section>
 </main>
@@ -295,6 +296,6 @@ flatpak run me.daeese.apps.ginrose.studio repair   # Flatpak</code></pre></div><
   </div>
 </footer>
 
-<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose-studio.js?v=20261218-2"></script>
+<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose-studio.js?v=20261227-1"></script>
 </body>
 </html>

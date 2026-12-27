@@ -333,10 +333,10 @@ flatpak install --user me.daeese.apps.ginrose.studio.flatpak</code></pre>
         <h3 data-i18n="studio.native">Native packages</h3>
         <div>
           <p data-i18n="studio.nativeText">Each release also has the same build as a distribution package, for those who would rather not use Flatpak. They need glibc 2.39, GTK 4.14 and libadwaita 1.6 or newer: Debian 13, Ubuntu 25.04, Fedora 42 or later, openSUSE Tumbleweed and Arch have them. Download the one for your distribution from the latest release, then run:</p>
-<pre tabindex="0"><code>sudo pacman -U ginrose-studio-bin-26.1.4.0-1-x86_64.pkg.tar.zst   # Arch
-sudo apt install ./ginrose-studio_26.1.4.0_amd64.deb              # Debian, Ubuntu
-sudo dnf install ./ginrose-studio-26.1.4.0-1.x86_64.rpm           # Fedora
-sudo zypper install ./ginrose-studio-26.1.4.0-1.x86_64.rpm        # openSUSE</code></pre>
+<pre tabindex="0"><code>sudo pacman -U ginrose-studio-bin-26.1.6.0-1-x86_64.pkg.tar.zst   # Arch
+sudo apt install ./ginrose-studio_26.1.6.0_amd64.deb              # Debian, Ubuntu
+sudo dnf install ./ginrose-studio-26.1.6.0-1.x86_64.rpm           # Fedora
+sudo zypper install ./ginrose-studio-26.1.6.0-1.x86_64.rpm        # openSUSE</code></pre>
           <p data-i18n="studio.nativeRosemary">Rosemary is not part of these packages: Ginrose Studio uses a rosemary on your PATH, such as the one in the AUR, or downloads one in its setup, which then needs SDL 3.4 and OpenAL, and Studio's login needs WebKitGTK 6.0. NixOS has a flake that builds Ginrose Studio with Rosemary included, and Gentoo has an ebuild in rosemary-gentoo-overlay; both build from source.</p>
           <a href="https://github.com/nunreasonable/ginrose/tree/main/packaging" data-i18n="studio.packaging">Packaging recipes ↗</a>
         </div>
@@ -355,7 +355,7 @@ fetch -o - https://raw.githubusercontent.com/nunreasonable/ginrose/main/install.
         <div>
           <dl class="opts">
             <div><dt data-i18n="studio.d.updStudioT">Roblox Studio</dt><dd data-i18n="studio.d.updStudio">With Update automatically on, in System, Ginrose Studio checks for a new Studio before opening it, unless one is already running. Update, in System, or the update command does it by hand.</dd></div>
-            <div><dt data-i18n="studio.d.updAppT">Ginrose Studio</dt><dd data-i18n="studio.d.updApp">For the Flatpak, run the installer again, or download the newest .flatpak and install it. For a native package, install the newer package over the old one. Settings, Studio and the prefix stay.</dd></div>
+            <div><dt data-i18n="studio.d.updAppT">Ginrose Studio</dt><dd data-i18n="studio.d.updApp">On an install in your home folder, System → Ginrose Studio → Check for updates downloads the new version, checks it against the release’s SHA256SUMS and puts it in place; Restart opens it. Ginrose Studio also says when a new one is out as it opens. This works from 26.1.6.0 on, so an older install needs 26.1.6.0 by hand once. For the Flatpak, run the installer again, or download the newest .flatpak and install it. For a native package, install the newer package over the old one; there the button opens the release page. Settings, Studio and the prefix stay.</dd></div>
             <div><dt data-i18n="studio.d.updRmT">ginrose-rosemary</dt><dd data-i18n="studio.d.updRm">On a native install, System → Rosemary → Version lists its releases. Newest follows each new one; a version you pick stays until you change it.</dd></div>
           </dl>
         </div>
@@ -428,6 +428,7 @@ fetch -o - https://raw.githubusercontent.com/nunreasonable/ginrose/main/install.
             <div><dt data-i18n="studio.d.inPointerT">Keep the pointer in the window</dt><dd data-i18n="studio.d.inPointer">The pointer cannot leave the window that has focus.</dd></div>
             <div><dt data-i18n="studio.d.inTitleT">Desktop’s title bar</dt><dd data-i18n="studio.d.inTitle">The desktop draws the window’s title bar, instead of Rosemary’s Mac-style one.</dd></div>
             <div><dt data-i18n="studio.d.inSymT">Symbol keys follow the keyboard layout</dt><dd data-i18n="studio.d.inSym">Symbol keys type what your layout says, instead of going by their place as on a Mac.</dd></div>
+            <div><dt data-i18n="studio.d.inPadT">Controllers</dt><dd data-i18n="studio.d.inPad">Names the game controllers that are connected, and they vibrate. Only virtual controllers have tested this so far. From 26.1.6.0 on.</dd></div>
             <div><dt data-i18n="studio.d.inStackT">More stack for web windows</dt><dd data-i18n="studio.d.inStack">For a web window, such as the start page or the login, that crashes as it opens.</dd></div>
           </dl>
         </div>
@@ -499,7 +500,7 @@ sudo pacman -R ginrose-studio-bin               # Arch</code></pre>
         </div>
       </section>
 
-      <p class="man-foot"><span>ginrose-studio 26.1.4.0</span><span data-i18n="studio.d.manDate">December 18, 2026</span><span>GINROSE-STUDIO(1)</span></p>
+      <p class="man-foot"><span>ginrose-studio 26.1.6.0</span><span data-i18n="studio.d.manDate">December 27, 2026</span><span>GINROSE-STUDIO(1)</span></p>
     </div>
   </section>
 
@@ -512,6 +513,6 @@ sudo pacman -R ginrose-studio-bin               # Arch</code></pre>
   </div>
 </footer>
 
-<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose-studio.js?v=20261218-2"></script>
+<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose-studio.js?v=20261227-1"></script>
 </body>
 </html>

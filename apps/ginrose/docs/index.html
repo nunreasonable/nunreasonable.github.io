@@ -334,10 +334,10 @@ flatpak install --user me.daeese.apps.ginrose.flatpak</code></pre>
         <h3 data-i18n="ginrose.native">Native packages</h3>
         <div>
           <p data-i18n="ginrose.nativeText">Each release also has the same build as a distribution package, for those who would rather not use Flatpak. They need glibc 2.39, GTK 4.14 and libadwaita 1.6 or newer: Debian 13, Ubuntu 25.04, Fedora 42 or later, openSUSE Tumbleweed and Arch have them. Download the one for your distribution from the latest release, then run:</p>
-<pre tabindex="0"><code>sudo pacman -U ginrose-bin-26.1.5.1-1-x86_64.pkg.tar.zst   # Arch
-sudo apt install ./ginrose_26.1.5.1_amd64.deb              # Debian, Ubuntu
-sudo dnf install ./ginrose-26.1.5.1-1.x86_64.rpm           # Fedora
-sudo zypper install ./ginrose-26.1.5.1-1.x86_64.rpm        # openSUSE</code></pre>
+<pre tabindex="0"><code>sudo pacman -U ginrose-bin-26.1.6.0-1-x86_64.pkg.tar.zst   # Arch
+sudo apt install ./ginrose_26.1.6.0_amd64.deb              # Debian, Ubuntu
+sudo dnf install ./ginrose-26.1.6.0-1.x86_64.rpm           # Fedora
+sudo zypper install ./ginrose-26.1.6.0-1.x86_64.rpm        # openSUSE</code></pre>
           <p data-i18n="ginrose.d.tarball">Each release also has the same files as a tarball, for other distributions: unpack it and run this in its folder:</p>
 <pre tabindex="0"><code>sudo ./install-files.sh /</code></pre>
           <p data-i18n="ginrose.nativeRosemary">Rosemary is not part of these packages: Ginrose uses a rosemary on your PATH, such as the one in the AUR, or downloads one in its setup, which then needs SDL 3.4 and OpenAL. NixOS has a flake that builds Ginrose with Rosemary included, and Gentoo has an ebuild in rosemary-gentoo-overlay; both build from source.</p>
@@ -373,7 +373,7 @@ ftp -o - https://raw.githubusercontent.com/nunreasonable/ginrose/main/install.sh
         <div>
           <dl class="opts">
             <div><dt data-i18n="ginrose.d.updRobloxT">Roblox</dt><dd data-i18n="ginrose.d.updRoblox">With Update automatically on, in System, Ginrose checks for a new Roblox before every launch and downloads it. Update, in System, or the update command does it by hand.</dd></div>
-            <div><dt data-i18n="ginrose.d.updAppT">Ginrose</dt><dd data-i18n="ginrose.d.updApp">For the Flatpak, run the installer again, or download the newest .flatpak and install it. For a native package, install the newer package over the old one. Your settings, Roblox and the prefix stay.</dd></div>
+            <div><dt data-i18n="ginrose.d.updAppT">Ginrose</dt><dd data-i18n="ginrose.d.updApp">On an install in your home folder, System → Ginrose → Check for updates downloads the new version, checks it against the release’s SHA256SUMS and puts it in place; Restart opens it. Ginrose also says when a new one is out as it opens. This works from 26.1.6.0 on, so an older install needs 26.1.6.0 by hand once. For the Flatpak, run the installer again, or download the newest .flatpak and install it. For a native package, install the newer package over the old one; there the button opens the release page. Your settings, Roblox and the prefix stay.</dd></div>
             <div><dt data-i18n="ginrose.d.updRmT">ginrose-rosemary</dt><dd data-i18n="ginrose.d.updRm">On a native install, System → Rosemary → Version lists its releases. Newest follows each new one, and Ginrose says when one is out as it opens; Update gets it. A version you pick stays until you change it, and a release that needs a newer Ginrose says so. The Flatpak and the Nix package run the Rosemary they come with.</dd></div>
           </dl>
         </div>
@@ -513,6 +513,7 @@ asset_overlay/PlatformContent/pc/textures/sky/sky512_bk.tex</code></pre>
             <div><dt data-i18n="ginrose.d.inSymT">Symbol keys follow the keyboard layout</dt><dd data-i18n="ginrose.d.inSym">The key that types / opens the chat, as ABNT2’s beside Right Shift. Off, keys go by their place, as on a Mac: on ABNT2 that is ;. ginrose-rosemary built after December 9, 2026.</dd></div>
             <div><dt data-i18n="ginrose.d.inStackT">More stack for web windows</dt><dd data-i18n="ginrose.d.inStack">Opens each web window, such as a sign-in page, with more room for its GPU setup. For a web window that crashes as it opens. ginrose-rosemary built after December 11, 2026.</dd></div>
             <div><dt data-i18n="ginrose.d.inMicT">Microphone</dt><dd data-i18n="ginrose.d.inMic">The microphone Roblox records from, for a default it does not find, such as a noise filter: choose the microphone the filter reads from. System default follows the desktop. ginrose-rosemary built after December 12, 2026.</dd></div>
+            <div><dt data-i18n="ginrose.d.inPadT">Controllers</dt><dd data-i18n="ginrose.d.inPad">Lists the game controllers that are connected. A controller also works in the launcher: the D-pad or the left stick moves, A presses, B closes, LB and RB change the tab, and Start starts Roblox. In Roblox, one press counts once and controllers vibrate. Only virtual controllers have tested this so far. From 26.1.6.0 on.</dd></div>
             <div><dt data-i18n="ginrose.d.inWallT">Pause video wallpaper</dt><dd data-i18n="ginrose.d.inWall">In System → This machine, on native installs. Pauses an mpvpaper video wallpaper through its pause list while you play, so it stops decoding behind the game.</dd></div>
           </dl>
         </div>
@@ -558,7 +559,7 @@ asset_overlay/PlatformContent/pc/textures/sky/sky512_bk.tex</code></pre>
         <div>
           <p data-i18n="ginrose.d.files0">Ginrose keeps everything in your home folder, in the usual XDG places. The Flatpak keeps the same folders inside ~/.var/app/me.daeese.apps.ginrose.</p>
           <dl class="opts">
-            <div><dt><code>~/.config/ginrose/</code></dt><dd data-i18n="ginrose.d.fConfig">config.json, the settings, and channel, when an account is on a test channel.</dd></div>
+            <div><dt><code>~/.config/ginrose/</code></dt><dd data-i18n="ginrose.d.fConfig">config.json, the settings, and channel, when you follow a test channel.</dd></div>
             <div><dt><code>~/.local/share/ginrose/versions/</code></dt><dd data-i18n="ginrose.d.fVersions">The Roblox client, as downloaded from Roblox.</dd></div>
             <div><dt><code>~/.local/share/ginrose/prefix/</code></dt><dd data-i18n="ginrose.d.fPrefix">Rosemary’s prefix, with the Mac system files and Roblox’s own saved data.</dd></div>
             <div><dt><code>~/.local/share/ginrose/rosemary/</code></dt><dd data-i18n="ginrose.d.fRosemary">The Rosemary Ginrose downloaded, on a native install.</dd></div>
@@ -572,7 +573,7 @@ asset_overlay/PlatformContent/pc/textures/sky/sky512_bk.tex</code></pre>
       <section class="man-sec" id="channels">
         <h3 data-i18n="ginrose.d.channelTitle">Deployment channels</h3>
         <div>
-          <p data-i18n="ginrose.d.channel0">Roblox sometimes puts an account on a deployment channel other than LIVE and force-updates it to that channel’s build, which a LIVE install can’t do inside Rosemary. Write the channel’s name, as Roblox’s logs show it, to the channel file in Ginrose’s config folder, or set GINROSE_CHANNEL, then update. Remove the file once the account is back on LIVE.</p>
+          <p data-i18n="ginrose.d.channel0">Roblox sometimes puts an account on a deployment channel other than LIVE and force-updates it to that channel’s build, which can’t be done inside Rosemary. From 26.1.6.0 on, Ginrose clears that channel before each launch, so Roblox starts with the LIVE build. To follow the channel instead, write its name, as Roblox’s logs show it, to the channel file in Ginrose’s config folder, or set GINROSE_CHANNEL, then update. Roblox refuses this for private channels. Remove the file once the account is back on LIVE.</p>
 <pre tabindex="0"><code>echo channel-name &gt; ~/.config/ginrose/channel
 # Flatpak: ~/.var/app/me.daeese.apps.ginrose/config/ginrose/channel
 ginrose update</code></pre>
@@ -604,7 +605,7 @@ sudo pacman -R ginrose-bin                        # Arch</code></pre>
           <p data-i18n="ginrose.d.verify0">Official builds come only from the releases on GitHub. Each release has SHA256SUMS; check a download against it before installing:</p>
 <pre tabindex="0"><code>sha256sum -c --ignore-missing SHA256SUMS</code></pre>
           <p data-i18n="ginrose.d.verify1">Releases are also built reproducibly, with the toolchain pinned and machine-specific paths dropped. From the source, verify-release.sh downloads a release, checks it, builds its tag and compares the released binary with the one it built:</p>
-<pre tabindex="0"><code>tools/verify-release.sh v26.1.5.1</code></pre>
+<pre tabindex="0"><code>tools/verify-release.sh v26.1.6.0</code></pre>
         </div>
       </section>
       <section class="man-sec" id="problems">
@@ -626,7 +627,7 @@ sudo pacman -R ginrose-bin                        # Arch</code></pre>
         </div>
       </section>
 
-      <p class="man-foot"><span>ginrose 26.1.5.1</span><span data-i18n="ginrose.d.manDate">December 22, 2026</span><span>GINROSE(1)</span></p>
+      <p class="man-foot"><span>ginrose 26.1.6.0</span><span data-i18n="ginrose.d.manDate">December 27, 2026</span><span>GINROSE(1)</span></p>
     </div>
   </section>
 
@@ -639,7 +640,7 @@ sudo pacman -R ginrose-bin                        # Arch</code></pre>
   </div>
 </footer>
 
-<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261222-2"></script>
+<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261227-1"></script>
 <script>/* Logo de Natal ate o fim de dezembro de 2026; depois volta sozinho ao normal. */if(new Date()>=new Date(2027,0,1))document.querySelectorAll("[data-xmas]").forEach(function(e){e[e.tagName==="LINK"?"href":"src"]=e.getAttribute("data-xmas")});</script>
 </body>
 </html>

@@ -257,7 +257,7 @@ flatpak run me.daeese.apps.ginrose status   # Flatpak</code></pre></div></detail
             <details><summary><span data-i18n="ginrose.fixFps">More FPS in games that run above the refresh rate (recommended)</span></summary><div class="fix"><p data-i18n="ginrose.fixFps0">Turn on Wait longer before sleeping on the setup’s Advanced page, or add it under extra_env in the settings file. A thread that waits for another one then spins a little longer before it sleeps: about 30% more frames per second on one test machine, for a little more CPU. It needs Ginrose’s Rosemary built after December 3, 2026; older builds ignore it.</p><pre tabindex="0"><code>"extra_env": {
   "ROSEMARY_ULOCK_SPINS": "10000"
 }</code></pre></div></details>
-            <details><summary><span data-i18n="ginrose.fixChannel">Roblox put your account on a test channel</span></summary><div class="fix"><p data-i18n="ginrose.fixChannel0">When Roblox moves an account off LIVE, the client has to come from that channel. Write the channel name, as Roblox’s logs show it, to the channel file in Ginrose’s config folder, then update. Delete the file when you are back on LIVE.</p><pre tabindex="0"><code>echo channel-name > ~/.config/ginrose/channel
+            <details><summary><span data-i18n="ginrose.fixChannel">Roblox put your account on a test channel</span></summary><div class="fix"><p data-i18n="ginrose.fixChannel0">Roblox closed right after it started, to update itself to a test channel’s build, which can’t work here. From 26.1.6.0 on, Ginrose clears that channel before each launch, so Roblox starts with the LIVE build: update if it still closes. To follow the channel instead, write its name, as Roblox’s logs show it, to the channel file in Ginrose’s config folder, then update. Roblox refuses this for private channels. Delete the file when you are back on LIVE.</p><pre tabindex="0"><code>echo channel-name > ~/.config/ginrose/channel
 # Flatpak: ~/.var/app/me.daeese.apps.ginrose/config/ginrose/channel
 ginrose update</code></pre></div></details>
             <details><summary><span data-i18n="ginrose.fixVideo">Videos in experiences stay blank</span></summary><div class="fix"><p data-i18n="ginrose.fixVideo0">Video playback needs FFmpeg 8 (libavcodec.so.62). The Flatpak gets it from the runtime’s codecs extension; on a native install, install FFmpeg 8 from your distribution. Without it, videos stay blank instead of crashing the game.</p></div></details>
@@ -296,7 +296,7 @@ ginrose update</code></pre></div></details>
         </div>
       </section>
 
-      <p class="man-foot"><span>ginrose 26.1.5.1</span><span data-i18n="ginrose.manDate">December 11, 2026</span><span>GINROSE(1)</span></p>
+      <p class="man-foot"><span>ginrose 26.1.6.0</span><span data-i18n="ginrose.manDate">December 11, 2026</span><span>GINROSE(1)</span></p>
     </div>
   </section>
 </main>
@@ -308,7 +308,7 @@ ginrose update</code></pre></div></details>
   </div>
 </footer>
 
-<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261222-2"></script>
+<script type="module" src="../../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261227-1"></script>
 <script>/* Logo de Natal ate o fim de dezembro de 2026; depois volta sozinho ao normal. */if(new Date()>=new Date(2027,0,1))document.querySelectorAll("[data-xmas]").forEach(function(e){e[e.tagName==="LINK"?"href":"src"]=e.getAttribute("data-xmas")});</script>
 </body>
 </html>
