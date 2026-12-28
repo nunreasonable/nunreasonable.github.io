@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DLSS and FSR in Ginrose · daeese</title>
+    <meta name="description" content="How Ginrose got upscaling and frame generation for the Roblox Mac client, when the client draws no motion vectors: the camera read from its shaders, optical flow for the rest, DLSS first and FSR 3.1 after." />
+    <link rel="canonical" href="https://daeese.me/blog/dlss-and-fsr-in-ginrose/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="daeese.me" />
+    <meta property="og:title" content="DLSS and FSR in Ginrose · daeese" />
+    <meta property="og:description" content="How Ginrose got upscaling and frame generation for the Roblox Mac client, when the client draws no motion vectors: the camera read from its shaders, optical flow for the rest, DLSS first and FSR 3.1 after." />
+    <meta property="og:url" content="https://daeese.me/blog/dlss-and-fsr-in-ginrose/" />
+    <meta property="og:image" content="https://daeese.me/filearchive/og-banner.png?v=5" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ff2d62" />
+    <link rel="icon" type="image/svg+xml" href="../../filearchive/brand/favicon.svg?v=20261015" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../filearchive/favicon-180.png?v=20261015" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../filearchive/i18n/i18n.css" />
+    <link rel="stylesheet" href="../blog.css?v=20261129-4" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-brand" href="../../">daeese<span>.</span></a>
+      <div class="nav-end">
+        <nav class="nav-links" aria-label="Sections" data-i18n-attr="aria-label:blog.nav.label">
+          <a href="../../#work" data-i18n="blog.nav.work">Work</a>
+          <a href="../" data-i18n="blog.nav.blog">Blog</a>
+        </nav>
+        <div data-i18n-switcher></div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <article class="post">
+        <a class="post-back" href="../" data-i18n="blog.allPosts">← All posts</a>
+        <div class="meta">
+          <time datetime="2026-12-28" data-i18n="blog.upscale.date">December 28, 2026</time>
+          <ul class="tags"><li data-i18n="blog.tag.ginrose">Ginrose</li><li data-i18n="blog.tag.rosemary">Rosemary</li><li data-i18n="blog.tag.performance">Performance</li></ul>
+        </div>
+        <h1 data-i18n="blog.upscale.title">DLSS and FSR in Ginrose</h1>
+        <p class="dek" data-i18n="blog.upscale.dek">How Ginrose got upscaling and frame generation for the Roblox Mac client, when the client draws no motion vectors: the camera read from its shaders, optical flow for the rest, DLSS first and FSR 3.1 after.</p>
+
+        <div class="post-body">
+          <p data-i18n="blog.upscale.p0">Ginrose runs the official Roblox client for macOS on Linux and FreeBSD, through Rosemary, which turns its Metal calls into Vulkan. In December, Rosemary learned two things the client was never built for there: drawing the scene smaller and scaling it up, and making frames in between the real ones. NVIDIA DLSS came first, AMD FSR 3.1 after. This is how it went, in the order it happened, with what went wrong on the way.</p>
+          <p data-i18n="blog.upscale.p1">None of this is affiliated with, endorsed by or supported by Roblox, NVIDIA or AMD. Nothing in the Roblox client is changed: everything happens in Rosemary, on its way from Metal to Vulkan.</p>
+
+          <h2 data-i18n="blog.upscale.h0">What the client gives, and what it doesn’t</h2>
+          <p data-i18n="blog.upscale.p2">The starting point was the school in Gakuran, where the GPU needs at most 6 ms a frame and the CPU is the limit. On a 200 Hz monitor, that made frame generation the more useful half. Both techniques need the same inputs: the frame, its depth, and a motion vector for every pixel, saying where that pixel was a frame ago.</p>
+          <p data-i18n="blog.upscale.p3">A log of every pass in a Roblox frame showed full-resolution depth, but no motion vector pass. The Mac client does carry the shaders for a motion buffer, the one used for VR, but flags the client does not let anyone change keep them off, and forcing them on was never an option. So the motion had to come from somewhere else.</p>
+          <p data-i18n="blog.upscale.p4">The camera turned out to be easy to find. Roblox’s shaders name their uniforms, and the first vertex buffer holds a 992-byte Globals struct with ViewProjection at offset 0. It is an array of two, one per eye, since desktop and VR share the shader; on the desktop the second is zero, so Rosemary keeps the previous frame’s matrix itself. Depth is reversed and infinite, with the near plane at about 0.1 studs.</p>
+
+          <h2 data-i18n="blog.upscale.h1">Moving the last frame with the camera</h2>
+          <p data-i18n="blog.upscale.p5">With depth and both cameras, any pixel of the current frame can be traced back to where it was in the previous one. The first test did only that, on frames captured from the game with the camera turning, and compared the result with the real frame. The numbers here and below are PSNR in decibels: higher means closer to the real frame. They are measured offline, on frames captured from one game, and they are not frame rates.</p>
+          <p data-i18n="blog.upscale.p6">Over three pairs of frames, reprojecting gave 44.6, 41.4 and 43.3 dB, against 35.8, 33.7 and 37.2 dB for leaving the previous frame where it was: 6 to 9 dB better. What was left wrong was the player’s character, which moves with the camera rather than with the world, the strip of screen coming into view, and thin lines.</p>
+          <figure><img src="reproject.webp" width="1280" height="632" loading="lazy" alt="Four panels of a school hallway in Gakuran: the frame, its depth in grey, a bright difference image where nothing was moved, and a mostly black difference image after reprojecting with the camera." data-i18n-attr="alt:blog.upscale.fig0alt" /><figcaption data-i18n="blog.upscale.fig0">Top: the frame and its depth. Bottom: what differs from the previous frame left in place, and what still differs after moving it with the camera. Darker is closer.</figcaption></figure>
+
+          <h2 data-i18n="blog.upscale.h2">Motion for what moves on its own</h2>
+          <p data-i18n="blog.upscale.p7">The camera explains the walls, not the people. For those, NVIDIA GPUs have an optical flow engine, separate from the shaders, that compares two frames and reports how blocks of pixels moved. Alone it was not good enough: on the still scenery, where the camera is the truth, its median error was 0.2 to 0.7 pixels, but in a fast turn the worst tenth was off by up to 19 pixels and the worst hundredth by up to 141, mostly on smooth dark walls.</p>
+          <p data-i18n="blog.upscale.p8">So the camera comes first, and the flow only fills in. A pixel takes the flow’s motion when the flow explains it much better than the camera does, when its 5×5 neighbours agree, and when the flow forwards and the flow backwards cancel out, which drops the edges that appear from behind a pillar. On the player’s character, that took the motion from 22–26 dB with the camera alone to 37–39 dB.</p>
+          <figure>
+<figcaption data-i18n="blog.upscale.cap0">Optical flow cost on an RTX 5060 Ti at 1920×949</figcaption>
+<div class="chart-table"><table>
+<thead><tr><th scope="col" data-i18n="blog.upscale.c0">Grid and speed</th><th scope="col" data-i18n="blog.upscale.c1">Time</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="blog.upscale.c2">1×1, slow</th><td>7.7 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.upscale.c3">2×2, medium</th><td>2.1 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.upscale.c4">4×4, medium, both ways (chosen)</th><td>1.3 ms</td></tr>
+<tr><th scope="row" data-i18n="blog.upscale.c5">4×4, fast</th><td>0.5 ms</td></tr>
+</tbody></table></div>
+          </figure>
+          <p data-i18n="blog.upscale.p9">The 4×4 grid gave almost the quality of 1×1. Building the vectors from the camera and the flow takes another 0.5 ms. One trap on the way: the flow engine writes its vectors in a fixed-point format that this driver does not convert when a shader reads it, so −384 came back as NaN. Reading the same memory as integers and dividing by 32 fixed it.</p>
+          <figure><img src="motion.webp" width="1280" height="316" loading="lazy" alt="Two color maps of the motion in the hallway, with the player’s character and a few lines in white." data-i18n-attr="alt:blog.upscale.fig1alt" /><figcaption data-i18n="blog.upscale.fig1">The motion chosen for two captured frames. Color is direction and brightness is speed. White is where the optical flow replaced the camera’s motion: the character and a few edges.</figcaption></figure>
+
+          <h2 data-i18n="blog.upscale.h3">DLSS frame generation</h2>
+          <p data-i18n="blog.upscale.p10">NVIDIA’s license for its SDKs was read in full before any of this went public. Ginrose ships nothing from NVIDIA: a player who turns the option on is shown NVIDIA’s license, and the files come straight from NVIDIA’s own repository, pinned to one version and checked. The SDK’s library cannot become part of a GPL project, so the small bridge that talks to it is compiled on the player’s machine, from those downloads.</p>
+          <p data-i18n="blog.upscale.p11">Offline first. Given two captured frames 171 ms apart and the motion from the step above, DLSS frame generation made the frame in between with no ghosting on the character or the lockers, 38.35 dB against the first frame and 38.37 dB against the second, right in the middle.</p>
+          <figure><img src="dlss-fg.webp" width="1600" height="370" loading="lazy" alt="Three views of the same hallway with a character and lockers: the first frame, the frame DLSS made, and the second frame." data-i18n-attr="alt:blog.upscale.fig2alt" /><figcaption data-i18n="blog.upscale.fig2">The first captured frame, the frame DLSS frame generation made, and the second captured frame.</figcaption></figure>
+          <p data-i18n="blog.upscale.p12">In the game, the frame pacing is Rosemary’s: every frame gets a time, and the made frames fill the gap between real ones. The first version counted its own waiting as part of the gap and dragged the real frames down to 36 a second at 4×. Once that was fixed:</p>
+<div class="tiles">
+<div class="tile"><span class="tile-label" data-i18n="blog.upscale.t0">4×, real frames a second</span><span class="tile-value">62–64</span></div>
+<div class="tile"><span class="tile-label" data-i18n="blog.upscale.t1">4×, made frames a second</span><span class="tile-value">187–191</span></div>
+<div class="tile"><span class="tile-label" data-i18n="blog.upscale.t2">3×, real frames a second</span><span class="tile-value">84–93</span></div>
+<div class="tile"><span class="tile-label" data-i18n="blog.upscale.t3">3×, made frames a second</span><span class="tile-value">167–185</span></div>
+</div>
+
+          <h2 data-i18n="blog.upscale.h4">DLSS upscaling, and a shadow in the corner</h2>
+          <p data-i18n="blog.upscale.p13">DLSS without frame generation goes in at the last resolve of the scene, before the interface is drawn, so text stays sharp. The first try in the game was blurry, worse in motion. The jitter was right; the motion was not, because the camera alone says nothing about a body that walks. Each pixel now picks between the camera’s motion and staying still on screen, and where neither explains it, the game’s own image is kept. A body walking on its own went from 14.3 to 21.3 dB, for 0.43 ms.</p>
+          <p data-i18n="blog.upscale.p14">To draw smaller, the scene goes into a part of the game’s own textures: 67%, 58% or 50%. Roblox already has a constant for the fraction of the image in use, which 60 of its fragment shaders read, water and glass among them, and Rosemary hands them a copy with the right value.</p>
+          <figure>
+<figcaption data-i18n="blog.upscale.cap1">Scenery in fast motion, offline, in dB (higher is closer to the full-size frame)</figcaption>
+<div class="chart-table"><table>
+<thead><tr><th scope="col" data-i18n="blog.upscale.c6">Drawn at</th><th scope="col" data-i18n="blog.upscale.c7">Just stretched</th><th scope="col" data-i18n="blog.upscale.c8">FSR 3.1</th><th scope="col">DLSS</th></tr></thead><tbody>
+<tr><th scope="row">67%</th><td>20.2</td><td>20.0</td><td>23.5</td></tr>
+<tr><th scope="row">58%</th><td>18.9</td><td>19.3</td><td>20.9</td></tr>
+<tr><th scope="row">50%</th><td>17.6</td><td>18.0</td><td>19.4</td></tr>
+</tbody></table></div>
+          </figure>
+          <p data-i18n="blog.upscale.p15">DLSS costs about 1.0 to 1.2 ms on the RTX 5060 Ti. On that machine the GPU sat at 27% without it, so drawing smaller gave no measured gain in frame rate there: the CPU was the limit. Upscaling pays off when the GPU is the limit, on a weaker card or at 4K.</p>
+          <p data-i18n="blog.upscale.p16">Then a bug. In Performance mode, a half-size copy of the shading showed up in the top-left corner of the screen. My first guess, a trail left by DLSS, was wrong; a player had it right: the game’s shadows, in another corner. The first fix missed too. Capturing the frame pass by pass showed the shading right in every pass of its own, and wrong only in the last draw of the scene, which covers the screen and reads the whole texture inside a window that had already been shrunk, so it was shrunk twice. Now a draw whose position comes only from its vertices, with no camera, keeps the full window and only the cut gets smaller. That was confirmed in the game at Performance, Balanced and Quality.</p>
+
+          <h2 data-i18n="blog.upscale.h5">FSR 3.1, with no download</h2>
+          <p data-i18n="blog.upscale.p17">AMD FSR 3.1 comes from AMD’s FidelityFX SDK 1.1.4, whose code is under the MIT license, so it can live inside Rosemary itself: seven compute passes and twenty images, nothing for the player to download, and nothing that asks for an NVIDIA card. It uses the same camera, the same motion and the same smaller drawing made for DLSS. It is FSR 3.1, not FSR 1 and not FSR 4.</p>
+          <p data-i18n="blog.upscale.p18">The table above already has its numbers. With the camera calm, FSR gains more: 21.6 to 23.0 dB at 67%, 20.3 to 21.2 at 58% and 18.9 to 19.6 at 50%. In fast motion it gains almost nothing. DLSS has the better picture in both; FSR is the lighter one on the GPU.</p>
+          <figure>
+<figcaption data-i18n="blog.upscale.cap2">Upscaling cost on an RTX 5060 Ti at 1920×949</figcaption>
+<div class="chart-table"><table>
+<thead><tr><th scope="col" data-i18n="blog.upscale.c6">Drawn at</th><th scope="col" data-i18n="blog.upscale.c8">FSR 3.1</th><th scope="col">DLSS</th></tr></thead><tbody>
+<tr><th scope="row">100%</th><td>0.63 ms</td><td rowspan="4" data-i18n="blog.upscale.c9">about 1.0–1.2 ms</td></tr>
+<tr><th scope="row">67%</th><td>0.45 ms</td></tr>
+<tr><th scope="row">58%</th><td>0.41 ms</td></tr>
+<tr><th scope="row">50%</th><td>0.38 ms</td></tr>
+</tbody></table></div>
+          </figure>
+          <p data-i18n="blog.upscale.p19">The same map that tells DLSS which pixels not to trust goes to FSR as its reactive mask, and it fixes what moves on its own: a walking body at 50% went from 14.6 to 17.3 dB.</p>
+
+          <h2 data-i18n="blog.upscale.h6">FSR frame generation</h2>
+          <p data-i18n="blog.upscale.p20">FSR 3.1 also makes frames: one between every two real ones, 2×, with AMD’s seven optical flow passes and ten interpolation passes, plus one of ours. AMD’s search shader only ran on GPUs with subgroups of 32 or 64 threads; it now uses shared memory instead, so it is made to run on any GPU. It was tested on the RTX 5060 Ti only, not yet on AMD or Intel.</p>
+          <p data-i18n="blog.upscale.p21">Our pass picks, for each pixel, between the camera, staying still on screen and AMD’s optical flow. Against the real frame, with the camera moving 17 pixels a frame, the scenery went from 21.8 dB for a simple blend to 38.5 dB, and a body walking on its own from 23.5 to 41.6 dB (21.6 without the flow). With the camera much faster, the interface went from 16 to 40 dB once AMD’s passes were told that what stays still is in front. Repeating patterns such as fences fool the flow, so it is only listened to when the camera misses by more than half of the local detail: 12.5 to 21.6 dB.</p>
+          <p data-i18n="blog.upscale.p22">It costs 1.4 ms at 1920×949. At 3440×1309 it went from 4.5 to 3.3 ms by replacing a pass that only cleared images with the GPU’s own clear. In the game it works, confirmed by a player.</p>
+
+          <h2 data-i18n="blog.upscale.h7">Where it stands</h2>
+          <ul>
+            <li data-i18n="blog.upscale.l0">DLSS, both upscaling and frame generation at 2×, 3× and 4×, is in the stable Ginrose, in Graphics. It is experimental, for NVIDIA cards only, off until you turn it on, and not in the Flatpak. You download NVIDIA’s files from NVIDIA; Ginrose does not ship them.</li>
+            <li data-i18n="blog.upscale.l1">FSR 3.1, upscaling and 2× frame generation, comes first in Ginrose Arthemis 26.0.0.5, the test launcher, a pre-release that is not recommended for use. It is planned for a stable release later, with no date yet.</li>
+          </ul>
+          <p data-i18n="blog.upscale.p23">Both still have weak spots: the edges of things that move, repeating patterns such as fences, and frame generation adds a little delay to the mouse, since a made frame has to wait for the real one after it. The numbers in this post come from one game and one RTX 5060 Ti, so other games and other cards may do better or worse.</p>
+          <p data-i18n="blog.upscale.p24">NVIDIA DLSS belongs to NVIDIA. AMD FSR belongs to AMD and comes from the FidelityFX SDK under the MIT license. Ginrose is not affiliated with, endorsed by or supported by Roblox, NVIDIA or AMD.</p>
+          <p><a href="../metal-off-the-main-thread/" data-i18n="blog.upscale.link0">Metal off the main thread</a></p>
+          <p><a href="https://apps.daeese.me/ginrose/" target="_blank" rel="noopener" data-i18n="blog.upscale.link1">Ginrose ↗</a></p>
+          <p><a href="https://github.com/nunreasonable/ginrose/releases/tag/arthemis-26.0.0.5" target="_blank" rel="noopener" data-i18n="blog.upscale.link2">Ginrose Arthemis 26.0.0.5, a test pre-release, not recommended for use ↗</a></p>
+          <p class="post-sign">daeese</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>daeese.me</span>
+        <a href="../../" data-i18n="blog.backHome">Back to daeese.me</a>
+      </div>
+    </footer>
+
+    <script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/blog.js?v=20261228-1"></script>
+  </body>
+</html>
