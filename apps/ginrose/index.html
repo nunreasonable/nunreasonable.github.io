@@ -626,6 +626,26 @@ fetch -o - https://raw.githubusercontent.com/nunreasonable/ginrose/main/install.
         </section>
       </div>
 
+      <!-- Experimento no Windows: temporario, fora do Ginrose. Atualizar quando o Roblox abrir no Windows. -->
+      <section class="ar-band ar-win" aria-labelledby="ar-w-title">
+        <h2 id="ar-w-title" data-i18n="arthemis.wTitle">Separate sheet: the Windows experiment</h2>
+        <p data-i18n="arthemis.w0">A separate experiment runs the Roblox Mac client on Windows, on top of Rosemary’s Windows port. It is not part of Ginrose Arthemis: Ginrose itself stays Linux and BSD only.</p>
+        <div class="ar-tested">
+          <p class="ar-tested-cap" id="ar-w-cap" data-i18n="arthemis.wCap">Windows test build</p>
+          <dl aria-labelledby="ar-w-cap">
+          <dt data-i18n="arthemis.wkBuild">Build</dt><dd class="yes">WinArthemis-Test-26.0.0.1</dd>
+          <dt data-i18n="arthemis.wkOpens">Roblox opens</dt><dd data-i18n="arthemis.wNot">not yet</dd>
+          <dt data-i18n="arthemis.wkSupport">Support</dt><dd data-i18n="arthemis.wNone">none</dd>
+          </dl>
+        </div>
+        <p data-i18n="arthemis.w1">Roblox does not run on Windows yet. Test build 26.0.0.1 stops at startup with “Failed to initialize crash reporter”. In the code in development, tested only under Wine, Roblox now gets past that and reaches its interface, without signing in. It has not been tried on real Windows, and that build is not released yet.</p>
+        <p data-i18n="arthemis.w2">Getting this far meant adding fork, Mach messages between processes and file attributes to the Windows port.</p>
+        <p><span data-i18n="arthemis.w3a">It is a temporary measure, for security, after</span> <a href="https://www.techpowerup.com/356230/roblox-games-exposed-players-to-alleged-rce-vulnerability" data-i18n="arthemis.w3b">reports of a flaw in Roblox’s Windows client</a> <span data-i18n="arthemis.w3c">that would let a malicious game run code outside its sandbox. The reports are not confirmed. The experiment will not be kept or distributed forever.</span></p>
+        <p data-i18n="arthemis.w4">Rosemary is not a sandbox: the game runs with the permissions of your Windows user, and the reports do not say whether the Mac client is affected. It is meant for a few testers, with no support, and not for general use. If it works, the next build will be called WinNikkhea-26.0.0.1.</p>
+        <p><a href="https://github.com/nunreasonable/ginrose-rosemary/releases/tag/WinArthemis-Test-26.0.0.1" data-i18n="arthemis.wLink0">WinArthemis Test 26.0.0.1, a test pre-release that does not open Roblox yet ↗</a></p>
+        <p><a href="https://github.com/microlift/rosemary/pull/382" data-i18n="arthemis.wLink1">Rosemary’s Windows port upstream ↗</a></p>
+      </section>
+
       <section class="ar-band" aria-labelledby="ar-n-title">
         <h2 id="ar-n-title" data-i18n="arthemis.nTitle">General notes: installing</h2>
         <ol class="ar-steps">
@@ -720,7 +740,7 @@ ginrose-arthemis install-desktop</code></pre><button class="copy" type="button" 
   }
 })();
 </script>
-<script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261228-1"></script>
+<script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261229-1"></script>
 <script>/* Logo de Natal ate o fim de dezembro de 2026; depois volta sozinho ao normal. */if(new Date()>=new Date(2027,0,1))document.querySelectorAll("[data-xmas]").forEach(function(e){e[e.tagName==="LINK"?"href":"src"]=e.getAttribute("data-xmas")});</script>
 <script>
 /* Ginrose Arthemis: #arthemis troca a pagina inteira. O CSS (:target) ja faz a troca sem JS;

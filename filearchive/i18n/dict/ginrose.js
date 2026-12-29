@@ -453,5 +453,21 @@ export const pt = {
   "arthemis.stamp": "Não aprovado para uso",
   "arthemis.dl": "Baixar 26.0.0.5",
   "arthemis.notes": "Notas da release ↗",
-  "arthemis.legal": "O FSR é copyright da Advanced Micro Devices, Inc., sob licença MIT. NVIDIA DLSS pertence à NVIDIA. O Ginrose não é afiliado à NVIDIA nem endossado por ela. Também não é afiliado à AMD nem à Roblox Corporation, nem endossado por elas."
+  "arthemis.legal": "O FSR é copyright da Advanced Micro Devices, Inc., sob licença MIT. NVIDIA DLSS pertence à NVIDIA. O Ginrose não é afiliado à NVIDIA nem endossado por ela. Também não é afiliado à AMD nem à Roblox Corporation, nem endossado por elas.",
+  "arthemis.wTitle": "Prancha à parte: o experimento no Windows",
+  "arthemis.w0": "Um experimento à parte roda o cliente Mac do Roblox no Windows, por cima do port de Windows do Rosemary. Ele não faz parte do Ginrose Arthemis: o Ginrose continua só para Linux e BSD.",
+  "arthemis.wCap": "Versão de teste para Windows",
+  "arthemis.wkBuild": "Versão",
+  "arthemis.wkOpens": "Roblox abre",
+  "arthemis.wNot": "ainda não",
+  "arthemis.wkSupport": "Suporte",
+  "arthemis.wNone": "nenhum",
+  "arthemis.w1": "O Roblox ainda não roda no Windows. A versão de teste 26.0.0.1 para logo no começo com “Failed to initialize crash reporter”. No código em desenvolvimento, testado só no Wine, o Roblox já passa desse ponto e chega à interface, sem entrar na conta. Ainda não foi testado num Windows de verdade, e essa versão ainda não foi publicada.",
+  "arthemis.w2": "Para chegar até aqui, o port de Windows ganhou fork, mensagens Mach entre processos e atributos de arquivos.",
+  "arthemis.w3a": "É uma medida temporária, por segurança, depois de",
+  "arthemis.w3b": "relatos de uma falha no cliente do Roblox para Windows",
+  "arthemis.w3c": "que deixaria um jogo malicioso rodar código fora do sandbox. Os relatos não foram confirmados. O experimento não será mantido nem distribuído para sempre.",
+  "arthemis.w4": "O Rosemary não é um sandbox: o jogo roda com as permissões do seu usuário do Windows, e os relatos não dizem se o cliente de Mac é afetado. É para poucos testadores, sem suporte, e não para uso geral. Se der certo, a próxima versão passa a se chamar WinNikkhea-26.0.0.1.",
+  "arthemis.wLink0": "WinArthemis Test 26.0.0.1, pré-lançamento de teste que ainda não abre o Roblox ↗",
+  "arthemis.wLink1": "O port de Windows no Rosemary original ↗"
 };
