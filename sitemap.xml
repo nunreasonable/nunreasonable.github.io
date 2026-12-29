@@ -16,6 +16,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://daeese.me/blog/easy-until-it-isnt/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://daeese.me/blog/dlss-and-fsr-in-ginrose/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>

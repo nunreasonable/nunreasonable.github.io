@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Easy until it isn’t · daeese</title>
+    <meta name="description" content="A volume Windows left dirty, a mount that only explained itself in dmesg, and why the trouble with modern Windows isn’t that it’s simple but that it’s quiet." />
+    <link rel="canonical" href="https://daeese.me/blog/easy-until-it-isnt/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="daeese.me" />
+    <meta property="og:title" content="Easy until it isn’t · daeese" />
+    <meta property="og:description" content="A volume Windows left dirty, a mount that only explained itself in dmesg, and why the trouble with modern Windows isn’t that it’s simple but that it’s quiet." />
+    <meta property="og:url" content="https://daeese.me/blog/easy-until-it-isnt/" />
+    <meta property="og:image" content="https://daeese.me/filearchive/og-banner.png?v=5" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ff2d62" />
+    <link rel="icon" type="image/svg+xml" href="../../filearchive/brand/favicon.svg?v=20261015" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../filearchive/favicon-180.png?v=20261015" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../filearchive/i18n/i18n.css" />
+    <link rel="stylesheet" href="../blog.css?v=20261129-4" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-brand" href="../../">daeese<span>.</span></a>
+      <div class="nav-end">
+        <nav class="nav-links" aria-label="Sections" data-i18n-attr="aria-label:blog.nav.label">
+          <a href="../../#work" data-i18n="blog.nav.work">Work</a>
+          <a href="../" data-i18n="blog.nav.blog">Blog</a>
+        </nav>
+        <div data-i18n-switcher></div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <article class="post">
+        <a class="post-back" href="../" data-i18n="blog.allPosts">← All posts</a>
+        <div class="meta">
+          <time datetime="2026-12-29" data-i18n="blog.quiet.date">December 29, 2026</time>
+          <ul class="tags"><li data-i18n="blog.tag.windows">Windows</li><li data-i18n="blog.tag.linux">Linux</li></ul>
+        </div>
+        <h1 data-i18n="blog.quiet.title">Easy until it isn’t</h1>
+        <p class="dek" data-i18n="blog.quiet.dek">A volume Windows left dirty, a mount that only explained itself in dmesg, and why the trouble with modern Windows isn’t that it’s simple but that it’s quiet.</p>
+
+        <div class="post-body">
+          <p><span data-i18n="blog.quiet.a0a">On December 27, my Gentoo machine refused to mount</span> <code>/d</code><span data-i18n="blog.quiet.a0b">, the NTFS RAID 0 volume it shares with Windows.</span> <code>mount</code> <span data-i18n="blog.quiet.a0c">gave me the line everyone who has used Linux for a while has seen:</span></p>
+          <pre tabindex="0"><code>wrong fs type, bad option, bad superblock…</code></pre>
+          <p><span data-i18n="blog.quiet.a1a">On its own, that says nothing: it lists every way a mount can fail. But it isn’t the end of the trail. One look at</span> <code>dmesg</code> <span data-i18n="blog.quiet.a1b">gave the real reason:</span></p>
+          <pre tabindex="0"><code>ntfs3: volume is dirty and "force" flag is not set</code></pre>
+          <p><span data-i18n="blog.quiet.a2a">The volume was dirty because Windows had never really shut down. Fast Startup is</span> <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/fast-startup-causes-system-hibernation-shutdown-fail" target="_blank" rel="noopener" data-i18n="blog.quiet.a2b">enabled by default</a><span data-i18n="blog.quiet.a2c">, and with it on, shutting down logs the sessions off and then hibernates: the kernel session isn’t closed, it’s saved to disk. The NTFS volume stays marked as in use, and the Linux driver, rightly, won’t mount a volume that another system may still think it holds.</span></p>
+          <p><span data-i18n="blog.quiet.a3a">The fix took two commands on the Windows side. First</span> <code>powercfg /h off</code><span data-i18n="blog.quiet.a3b">, which</span> <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/disable-and-re-enable-hibernation" target="_blank" rel="noopener" data-i18n="blog.quiet.a3c">turns hibernation off</a><span data-i18n="blog.quiet.a3d">, and Fast Startup with it, since Fast Startup</span> <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/distinguishing-fast-startup-from-wake-from-hibernation" target="_blank" rel="noopener" data-i18n="blog.quiet.a3e">works by saving a hibernation file</a><span data-i18n="blog.quiet.a3f">. Then</span> <code>chkdsk /f</code><span data-i18n="blog.quiet.a3g">. It found 0 bad sectors, but it did clean up corrupted data attributes on about 15 file records. The dirty flag wasn’t only a formality: there was something to repair.</span></p>
+          <p data-i18n="blog.quiet.p0">Meanwhile, in another window, a Windows MSI installer had been sitting on “Preparing to install…” for 15 minutes. No progress, no reason, nothing pointing anywhere. One system told me exactly what was wrong, in one line, once I knew where to look. The other never told me anything.</p>
+          <p data-i18n="blog.quiet.p1">That contrast is the whole argument of this post, and it isn’t the usual one. The problem with Windows isn’t that it’s simple. It’s that it’s opaque. Simple and transparent can live together; modern Windows chose simple and closed. The ease doesn’t make anyone worse with computers. What it does is take away every occasion to learn, so when something breaks outside the script, there’s no way to know why, and no tool to fix it.</p>
+
+          <h2 data-i18n="blog.quiet.h0">When friction was the teacher</h2>
+          <p data-i18n="blog.quiet.p2">On Windows 95 and 98, a lot of things didn’t set themselves up. You installed drivers by hand, you sorted out IRQ conflicts when two cards wanted the same line, and when none of that worked you called the friend who “knew computers”. The box came with an introductory booklet, but the real teachers were relatives, magazines and forums.</p>
+          <p data-i18n="blog.quiet.p3">Fixing things built intuition. The next problem that looked like the last one, you knew where to dig. Nobody sat down to learn how an operating system works; the machine kept asking questions, and the answers piled up.</p>
+          <p data-i18n="blog.quiet.p4">Desktop Linux is roughly there today. A lot of it ships unconfigured, or configured for somebody else’s machine. Once it’s set up properly it works, often better than Windows on the same hardware, but getting there teaches you the way the 90s did.</p>
+
+          <h2 data-i18n="blog.quiet.h1">The golden age wasn’t</h2>
+          <p><span data-i18n="blog.quiet.a4a">That nostalgia needs to be kept honest, because the golden age of Windows wasn’t that golden. When XP came out, many people’s first reaction to its blue taskbar and green Start button was to</span> <a href="https://www.tomshardware.com/software/windows/40-years-of-windows-how-windows-xp-changed-everything" target="_blank" rel="noopener" data-i18n="blog.quiet.a4b">call it a “Fisher-Price” interface</a><span data-i18n="blog.quiet.a4c">, and its default theme was</span> <a href="https://en.wikipedia.org/wiki/Windows_XP" target="_blank" rel="noopener" data-i18n="blog.quiet.a4d">criticized for a childish look</a><span data-i18n="blog.quiet.a4e">. It took years, and a Service Pack 2 that Computerworld later called</span> <a href="https://www.computerworld.com/article/1450836/r-i-p-windows-xp-sp2-2.html" target="_blank" rel="noopener" data-i18n="blog.quiet.a4f">Microsoft’s most significant service pack</a><span data-i18n="blog.quiet.a4g">, before XP became the version people refused to leave.</span></p>
+          <p><span data-i18n="blog.quiet.a5a">Windows 98 is the better story. On April 20, 1998, a beta of it</span> <a href="https://www.theregister.com/2018/04/20/windows_98_comdex_bsod_video/" target="_blank" rel="noopener" data-i18n="blog.quiet.a5b">crashed live on stage at COMDEX</a><span data-i18n="blog.quiet.a5c">, in Bill Gates’s keynote, when Chris Capossela plugged in a USB scanner to show off plug and play. After the jeers and applause, Gates said,</span> <a href="https://en.wikipedia.org/wiki/Windows_98" target="_blank" rel="noopener" data-i18n="blog.quiet.a5d">as Wikipedia records it</a><span data-i18n="blog.quiet.a5e">: “That must be why we’re not shipping Windows 98 yet.”</span></p>
+          <p data-i18n="blog.quiet.p5">The point isn’t that old Windows worked better. It didn’t. The point is that it made you learn.</p>
+
+          <h2 data-i18n="blog.quiet.h2">Fluent in apps</h2>
+          <p data-i18n="blog.quiet.p6">Today, when something goes wrong on Windows, what it offers is a troubleshooter: one click, a progress bar, and, in my experience, rarely a fix and never an explanation. When it does fix something, it doesn’t say what it changed, so the next time you’re back to the same button.</p>
+          <p data-i18n="blog.quiet.p7">To be fair, Windows still keeps a lot of what you’d need. Event Viewer, Reliability Monitor and the logs are all there. What’s missing is anything that sends you to them at the moment you need them. Whatever that MSI installer was waiting on was probably written down somewhere; nothing on screen said where.</p>
+          <p><span data-i18n="blog.quiet.a6a">The result is a lot of people who are fluent in apps and have never had to understand the machine. A friend of mine has used a PC since he was 15 and didn’t know how to see which CPU he has. It’s three steps:</span> <code>Ctrl+Shift+Esc</code><span data-i18n="blog.quiet.a6b">, the Performance tab, CPU. Nothing had ever asked him to know.</span></p>
+          <p><span data-i18n="blog.quiet.a7a">Teachers see it from the other side. In 2021, Monica Chin wrote in The Verge about</span> <a href="https://www.theverge.com/22684730/students-file-folder-directory-structure-education-gen-z" target="_blank" rel="noopener" data-i18n="blog.quiet.a7b">professors whose students didn’t grasp files and folders</a><span data-i18n="blog.quiet.a7c">, because nothing they grew up with had ever needed them to. The “digital native” idea doesn’t hold up here. Growing up with a screen isn’t the same as understanding the computer behind it.</span></p>
+
+          <h2 data-i18n="blog.quiet.h3">Most people don’t want to know, and that’s fine</h2>
+          <p data-i18n="blog.quiet.p8">The fair counterpoint is a strong one. Most people don’t want to understand computers, the same way most drivers don’t want to understand engines, and they shouldn’t have to. Ease is a large part of why so many people are online at all. Someone who uses a PC for school, work and video calls and never opens a terminal is not doing anything wrong.</p>
+          <p data-i18n="blog.quiet.p9">So simplicity isn’t the enemy. The problem is when ease turns into a cage: the same design that keeps you from ever having to see the machine also keeps you from seeing it when it breaks. A car with no hood release is very easy to drive, right up to the day it stops.</p>
+
+          <h2 data-i18n="blog.quiet.h4">What a good easy would look like</h2>
+          <p data-i18n="blog.quiet.p10">None of this needs Windows to get harder. It needs it to get less quiet.</p>
+          <ul>
+            <li data-i18n="blog.quiet.l0">Errors that say what happened. “Volume is dirty” is about as short as “Something went wrong”, and it tells you where to go next.</li>
+            <li data-i18n="blog.quiet.l1">Defaults that don’t hide behaviour. Fast Startup is the perfect counterexample: a Shut down button that doesn’t shut down, on by default, with consequences for any other system that touches the disk, and not a word about it when you click.</li>
+            <li data-i18n="blog.quiet.l2">Fixes that show their work. A troubleshooter that ended with “I turned this off, and here is where” would teach someone to do it themselves the next time.</li>
+          </ul>
+          <p data-i18n="blog.quiet.p11">Linux doesn’t get this right by default either. Its first message to me was as useless as the installer’s silence. The real answer was one command away, and I only knew that command because I had needed it before. What Linux does get right is that the trail exists, and it’s the same trail every time.</p>
+          <p data-i18n="blog.quiet.p12">And it already covers both ends. Distributions like Linux Mint just work for people who only want to use the machine. Something like Gentoo is the 90s school by choice: you pay up front, building and configuring things yourself, but when it breaks, it tells you where.</p>
+          <p data-i18n="blog.quiet.p13">That’s the deal I’d want from any system, Windows included. Make it easy. Just don’t make it quiet.</p>
+          <p class="post-sign">daeese</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>daeese.me</span>
+        <a href="../../" data-i18n="blog.backHome">Back to daeese.me</a>
+      </div>
+    </footer>
+
+    <script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/blog.js?v=20261229-1"></script>
+  </body>
+</html>
