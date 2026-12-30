@@ -270,6 +270,7 @@ html:has(#arthemis:target) body,.is-arthemis body{background:var(--ar-paper)}
 .ar-details>section{padding:clamp(24px,4vw,44px) clamp(16px,3vw,32px);min-width:0}
 .ar-details>section+section{border-left:1px solid var(--ar-dim)}
 .ar-details .ar-draw{margin:4px 0 20px;max-width:440px}
+.ar-devs{display:block;width:min(220px,60%);height:auto;margin:0 0 18px}
 .ar-tested{margin:16px 0 14px;padding:12px 16px;border:1px dashed var(--ar-dim);max-width:420px}
 .ar-tested dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:0}
 .ar-tested dt{font-weight:500}
@@ -629,6 +630,7 @@ fetch -o - https://raw.githubusercontent.com/nunreasonable/ginrose/main/install.
       <!-- Experimento no Windows: temporario, fora do Ginrose. Atualizar quando o Roblox abrir no Windows. -->
       <section class="ar-band ar-win" aria-labelledby="ar-w-title">
         <h2 id="ar-w-title" data-i18n="arthemis.wTitle">Separate sheet: the Windows experiment</h2>
+        <img class="ar-devs" src="assets/ginrose-devs-ink.webp" width="960" height="233" alt="powered by ginrose devs" loading="lazy" decoding="async" />
         <p data-i18n="arthemis.w0">A separate experiment runs the Roblox Mac client on Windows, on top of Rosemary’s Windows port. It is not part of Ginrose Arthemis: Ginrose itself stays Linux and BSD only.</p>
         <div class="ar-tested">
           <p class="ar-tested-cap" id="ar-w-cap" data-i18n="arthemis.wCap">Windows test build</p>
