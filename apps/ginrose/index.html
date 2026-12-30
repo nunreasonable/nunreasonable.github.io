@@ -270,6 +270,13 @@ html:has(#arthemis:target) body,.is-arthemis body{background:var(--ar-paper)}
 .ar-details>section{padding:clamp(24px,4vw,44px) clamp(16px,3vw,32px);min-width:0}
 .ar-details>section+section{border-left:1px solid var(--ar-dim)}
 .ar-details .ar-draw{margin:4px 0 20px;max-width:440px}
+.ar-win-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px clamp(24px,4vw,48px);align-items:start}
+.ar-win-get{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ar-win-get .ar-tested{margin:0 0 6px}
+.ar-win-get p{margin:0;font-size:15px}
+.ar-sha code{display:block;font-size:12px;overflow-wrap:anywhere;color:var(--ar-dim-text)}
+.ar-win-list{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
+@media (max-width:860px){.ar-win-grid{grid-template-columns:minmax(0,1fr)}}
 .ar-devs{display:block;width:min(220px,60%);height:auto;margin:0 0 18px}
 .ar-tested{margin:16px 0 14px;padding:12px 16px;border:1px dashed var(--ar-dim);max-width:420px}
 .ar-tested dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:0}
@@ -631,21 +638,36 @@ fetch -o - https://raw.githubusercontent.com/nunreasonable/ginrose/main/install.
       <section class="ar-band ar-win" aria-labelledby="ar-w-title">
         <h2 id="ar-w-title" data-i18n="arthemis.wTitle">Separate sheet: the Windows experiment</h2>
         <img class="ar-devs" src="assets/ginrose-devs-ink.webp" width="960" height="233" alt="powered by ginrose devs" loading="lazy" decoding="async" />
-        <p data-i18n="arthemis.w0">A separate experiment runs the Roblox Mac client on Windows, on top of Rosemary’s Windows port. It is not part of Ginrose Arthemis: Ginrose itself stays Linux and BSD only.</p>
-        <div class="ar-tested">
-          <p class="ar-tested-cap" id="ar-w-cap" data-i18n="arthemis.wCap">Windows test build</p>
-          <dl aria-labelledby="ar-w-cap">
-          <dt data-i18n="arthemis.wkBuild">Build</dt><dd class="yes">WinArthemis-Test-26.0.0.1</dd>
-          <dt data-i18n="arthemis.wkOpens">Roblox opens</dt><dd data-i18n="arthemis.wNot">not yet</dd>
-          <dt data-i18n="arthemis.wkSupport">Support</dt><dd data-i18n="arthemis.wNone">none</dd>
-          </dl>
+        <div class="ar-win-grid">
+          <div class="ar-win-text">
+            <p data-i18n="arthemis.w0">A separate experiment runs the Roblox Mac client on Windows, on top of Rosemary’s Windows port. It is not part of Ginrose Arthemis: Ginrose itself stays Linux and BSD only.</p>
+            <p><span data-i18n="arthemis.w3a">It is a temporary measure, for security, after</span> <a href="https://www.techpowerup.com/356230/roblox-games-exposed-players-to-alleged-rce-vulnerability" data-i18n="arthemis.w3b">reports of a flaw in Roblox’s Windows client</a> <span data-i18n="arthemis.w3c">that would let a malicious game run code outside its sandbox. The reports are not confirmed. The experiment will not be kept or distributed forever.</span></p>
+            <p data-i18n="arthemis.w4">Rosemary is not a sandbox: the game runs with the permissions of your Windows user, and the reports do not say whether the Mac client is affected. This is not a general release and not part of Ginrose: it is for a few testers during the current problem, with no support. It is not made or endorsed by Roblox.</p>
+            <p data-i18n="arthemis.w1">On a real Windows 11 PC, Roblox opens, signs in and stays in games. It was tested on one PC only, with an i5-12600K and an RTX 5060 Ti. There, test build 26.0.0.7, which has the same Rosemary, ran at about 57 fps with drops to 28–50, used about 4.9 GB of RAM, and was slow for a few seconds when joining a game.</p>
+            <p data-i18n="arthemis.w2">Getting this far meant adding fork, Mach messages between processes and file attributes to the Windows port.</p>
+            <ul class="ar-win-list">
+              <li data-i18n="arthemis.wl0">Needs Windows 10 1803 or newer, a GPU driver with Vulkan, and the Visual C++ Redistributable x64.</li>
+              <li data-i18n="arthemis.wl1">The setup is a .exe with a window. It downloads the Mac files and Roblox from Roblox’s own servers, checks Roblox’s signature and translates it: a few minutes the first time, and about 5 GB of disk. It comes with an uninstaller.</li>
+              <li data-i18n="arthemis.wl2">Windows may ask for administrator permission once, for symbolic links. The setup is not signed, so SmartScreen warns about it.</li>
+              <li data-i18n="arthemis.wl3">Not tested yet: uninstalling from start to finish, and installing on a clean PC.</li>
+            </ul>
+          </div>
+          <div class="ar-win-get">
+            <div class="ar-tested">
+              <p class="ar-tested-cap" id="ar-w-cap" data-i18n="arthemis.wCap">Windows build</p>
+              <dl aria-labelledby="ar-w-cap">
+              <dt data-i18n="arthemis.wkBuild">Build</dt><dd class="yes">WinArthemis-Stable26.0.1.0</dd>
+              <dt data-i18n="arthemis.wkOpens">Tested on</dt><dd class="yes" data-i18n="arthemis.wTested">one Windows 11 PC</dd>
+              <dt data-i18n="arthemis.wkSupport">Support</dt><dd data-i18n="arthemis.wNone">none</dd>
+              </dl>
+            </div>
+            <a class="ar-dl" href="win/WinArthemis-Stable26.0.1.0-Setup.exe"><span data-i18n="arthemis.wDl">Download for Windows</span><small>.exe · 20.7 MB</small></a>
+            <p><a href="win/WinArthemis-Stable26.0.1.0-source.zip" data-i18n="arthemis.wSrc">Source code, GPL-3.0-or-later (.zip, 544 KB)</a></p>
+            <p><a href="win/SHA256SUMS">SHA256SUMS</a></p>
+            <p class="ar-sha"><code>a79c7d03e0eb516501feb90e378611c50d662fdf48dcb7880260534f29090bd0</code></p>
+            <p><a href="https://github.com/microlift/rosemary/pull/382" data-i18n="arthemis.wLink1">Rosemary’s Windows port upstream ↗</a></p>
+          </div>
         </div>
-        <p data-i18n="arthemis.w1">Roblox does not run on Windows yet. Test build 26.0.0.1 stops at startup with “Failed to initialize crash reporter”. In the code in development, tested only under Wine, Roblox now gets past that and reaches its interface, without signing in. It has not been tried on real Windows, and that build is not released yet.</p>
-        <p data-i18n="arthemis.w2">Getting this far meant adding fork, Mach messages between processes and file attributes to the Windows port.</p>
-        <p><span data-i18n="arthemis.w3a">It is a temporary measure, for security, after</span> <a href="https://www.techpowerup.com/356230/roblox-games-exposed-players-to-alleged-rce-vulnerability" data-i18n="arthemis.w3b">reports of a flaw in Roblox’s Windows client</a> <span data-i18n="arthemis.w3c">that would let a malicious game run code outside its sandbox. The reports are not confirmed. The experiment will not be kept or distributed forever.</span></p>
-        <p data-i18n="arthemis.w4">Rosemary is not a sandbox: the game runs with the permissions of your Windows user, and the reports do not say whether the Mac client is affected. It is meant for a few testers, with no support, and not for general use. If it works, the next build will be called WinNikkhea-26.0.0.1.</p>
-        <p><a href="https://github.com/nunreasonable/ginrose-rosemary/releases/tag/WinArthemis-Test-26.0.0.1" data-i18n="arthemis.wLink0">WinArthemis Test 26.0.0.1, a test pre-release that does not open Roblox yet ↗</a></p>
-        <p><a href="https://github.com/microlift/rosemary/pull/382" data-i18n="arthemis.wLink1">Rosemary’s Windows port upstream ↗</a></p>
       </section>
 
       <section class="ar-band" aria-labelledby="ar-n-title">
@@ -742,7 +764,7 @@ ginrose-arthemis install-desktop</code></pre><button class="copy" type="button" 
   }
 })();
 </script>
-<script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261229-1"></script>
+<script type="module" src="../../filearchive/i18n/i18n.js" data-dict="dict/ginrose.js?v=20261230-1"></script>
 <script>/* Logo de Natal ate o fim de dezembro de 2026; depois volta sozinho ao normal. */if(new Date()>=new Date(2027,0,1))document.querySelectorAll("[data-xmas]").forEach(function(e){e[e.tagName==="LINK"?"href":"src"]=e.getAttribute("data-xmas")});</script>
 <script>
 /* Ginrose Arthemis: #arthemis troca a pagina inteira. O CSS (:target) ja faz a troca sem JS;
